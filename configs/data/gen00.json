@@ -1,0 +1,67 @@
+{
+  "dataset_id": "DATASET-0001",
+  "seed": 20261202,
+  "target_bytes_per_language": 55000000,
+  "minimum_bytes": 100000000,
+  "transfer_limit_bytes": 2000000000,
+  "storage_limit_bytes": 5000000000,
+  "max_documents_per_shard": 80000,
+  "batch_rows": 128,
+  "output_shard_rows": 1500,
+  "retries": 3,
+  "weights": [
+    90,
+    5,
+    5
+  ],
+  "filters": {
+    "min_bytes": 400,
+    "max_bytes": 131072,
+    "min_letters_fraction": 0.48,
+    "min_language_hits": 8,
+    "min_language_share": 0.85,
+    "max_repeated_line_share": 0.4,
+    "max_url_count": 12,
+    "near_similarity": 0.85,
+    "near_length_ratio": 0.85,
+    "near_sketch_size": 24
+  },
+  "sources": [
+    {
+      "source_id": "wikimedia-wikipedia",
+      "repository": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "snapshot": "20231101",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Wikipedia contributors; article URL and history",
+      "card_url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "shards": [
+        {
+          "language": "en",
+          "path": "20231101.en/train-00009-of-00041.parquet",
+          "size": 227378231,
+          "sha256": "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b"
+        },
+        {
+          "language": "en",
+          "path": "20231101.en/train-00031-of-00041.parquet",
+          "size": 215470925,
+          "sha256": "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e"
+        },
+        {
+          "language": "es",
+          "path": "20231101.es/train-00004-of-00013.parquet",
+          "size": 167675285,
+          "sha256": "09fcc5eb122edc35fb507935643995999e01cc286f1968d14a5a71f24d2a7cf8"
+        },
+        {
+          "language": "es",
+          "path": "20231101.es/train-00010-of-00013.parquet",
+          "size": 166744631,
+          "sha256": "48f8b81fdbab9008c0634b52abb0818f6732bfdbd1b289f526075bd935aa8c38"
+        }
+      ]
+    }
+  ]
+}
