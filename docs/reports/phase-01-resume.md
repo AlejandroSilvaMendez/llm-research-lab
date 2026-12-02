@@ -6,7 +6,9 @@ La elevación UAC se completó. El instalador activó `VirtualMachinePlatform` e
 
 El log local `artifacts/wsl-install/20261202T2227080737Z.log` registra la salida de WSL. La primera versión del script propagó el código 0 de la instalación porque no reconocía el texto de reinicio devuelto. Se ajustó el detector para clasificar ese mensaje con código 3010. La FASE 01 sigue abierta.
 
-Al reanudar, comprueba el nuevo arranque y ejecuta `wsl.exe --version` y `wsl.exe --list --verbose`. Si Ubuntu todavía no aparece, ejecuta de nuevo el instalador y abre Ubuntu para crear el usuario. A continuación verifica el entorno Linux, configura ROCm y ejecuta las pruebas CPU y GPU. Driver Windows observado en esta sesión: `32.0.31044.16`.
+Con autorización del propietario, Windows reinició a las 14:30:20 PST. WSL 3.0.5.0 respondió tras arrancar. Se completó la instalación separada de Ubuntu 24.04, registrada como WSL 2. Desde Linux se comprobó el kernel `6.18.58.1-microsoft-standard-WSL2` y la presencia de `/dev/dxg`. El controlador Windows observado fue `32.0.31044.16`. La comprobación posterior quedó en `artifacts/wsl-install/post-reboot-verification.log`.
+
+La etapa APT base devolvió 0 e instaló o actualizó Python 3.12.3, Git 2.43.0, pip, venv y herramientas de compilación. El usuario completó el asistente interactivo y Windows registró el usuario Linux estándar con UID 1000. Con ello se desbloqueó la etapa APT de ROCm.
 
 ## Procedimiento administrativo
 
@@ -27,3 +29,5 @@ La opción `--no-launch` permite crear el usuario de Ubuntu en una sesión inter
 AMD sigue documentando Ubuntu 24.04 para ROCDXG y la RX 9060 XT para ROCDXG 1.2.0 con ROCm 7.2.x. La compatibilidad efectiva del controlador encontrado se comprueba tras arrancar Ubuntu. [AMD · Radeon en WSL](https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/wsl/howto_wsl.html) · [ROCDXG · matriz](https://github.com/ROCm/librocdxg#wsl-compatibility-matrix).
 
 Continúa con [Entorno y punto de reanudación](../06_environment_strategy.md). [Microsoft · instalación](https://learn.microsoft.com/en-us/windows/wsl/install) · [Microsoft · opciones de WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands#install).
+
+El script `scripts/linux/install_wsl_dependencies.sh` admite las etapas `base` y `rocm` para el Ubuntu recién instalado. Usa la invocación administrativa oficial `wsl.exe -d Ubuntu-24.04 -u root --exec bash <ruta-WSL-del-script> <etapa>` desde la cuenta Windows propietaria de esa distribución. Registra ambos flujos de salida y el código por etapa en `artifacts/wsl-install/`. La etapa ROCm exige `/dev/dxg` y DXCore, verifica la suma del puente y simula la transacción APT antes de instalar.

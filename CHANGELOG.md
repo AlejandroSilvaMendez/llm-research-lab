@@ -3,6 +3,7 @@
 ## 2026-12-02
 
 - Preparación de la reanudación administrativa de WSL 2 y Ubuntu 24.04 con UAC, logs locales y registro del punto de reinicio.
+- Verificación de Ubuntu 24.04 en WSL 2 y preparación de las dependencias APT para el laboratorio AMD.
 
 - Constitución de llm-research-lab, protocolo experimental y registros de arquitectura.
 - Auditoría Windows y selección documentada de una combinación WSL, AMD y PyTorch.
