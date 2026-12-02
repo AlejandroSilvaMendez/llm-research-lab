@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- Tokenizer Engine v0.1, evaluación bilingüe reproducible y elección de BPE de 8.192 IDs para GEN-00.
+
 - Referencia canónica para Claude Code y protocolo de relevo con Codex sobre el checkout WSL compartido.
 
 - Registrada la aprobación de dirección técnica de FASE 02 para investigación local GEN-00 y las condiciones para una futura FASE 03.

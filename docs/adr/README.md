@@ -4,3 +4,4 @@ Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguri
 
 - [0001 · Código inicial, entorno de entrenamiento y respaldo CPU](0001-local-lab.md)
 - [0002 · Data Engine local](0002-data-engine.md)
+- [0003 · Tokenizador byte-level BPE](0003-byte-bpe.md)
