@@ -23,6 +23,10 @@ Dirección técnica aprobó FASE 02 para investigación local GEN-00 con limitac
 
 FASE 03 espera autorización explícita del propietario. Una vez autorizada, comparar BPE a nivel de bytes con 4.096, 8.192 y 16.384 vocablos, ajustados solo en `train` y comparados en `validation`. Reservar `test` para evaluación final. Medir compresión por idioma, round-trip y coste paramétrico. Guardar hash del corpus, semillas, versiones y artefactos localmente. La comparación excluye entrenamiento neuronal. El corpus sigue privado y sus derechos se revisarán antes de distribuir o comercializar corpus o pesos. La telemetría térmica y el benchmark del Transformer quedan como puertas para entrenamiento prolongado.
 
+## Relevo entre agentes
+
+2 de diciembre de 2026. Codex preparó el protocolo a partir de 27331229fc7574e9bcc16874d0302a5b7dcfecd2. El cambio añade el import de AGENTS.md para Claude Code y el relevo bidireccional con bloqueo local. La autorización se limita a la colaboración y la documentación. FASE 03 sigue pendiente. No hay una tarea incompleta ni una corrida transferida por este cambio. [Procedimiento y campos de entrega](AGENT_HANDOFF.md)
+
 ## Historial por fase
 
 - [FASE 00 · Fundación](PHASE-00.md)

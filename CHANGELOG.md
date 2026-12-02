@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- Referencia canónica para Claude Code y protocolo de relevo con Codex sobre el checkout WSL compartido.
+
 - Registrada la aprobación de dirección técnica de FASE 02 para investigación local GEN-00 y las condiciones para una futura FASE 03.
 
 - Estado central, handoffs por fase, índice experimental y protocolo de colaboración sobre GitHub privado.

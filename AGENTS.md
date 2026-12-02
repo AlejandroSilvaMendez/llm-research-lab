@@ -10,6 +10,11 @@ Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a mo
 - Registra decisiones significativas como ADR. Actualiza documentación y CHANGELOG.
 - Conserva compatibilidad con formatos y llamadas anteriores cuando sea razonable.
 - Solicita autorización antes de operaciones destructivas o cambios sensibles. Respeta las restricciones del acta. No incluyas credenciales, datasets privados ni checkpoints masivos en commits.
+
+## Alternancia entre agentes
+
+Codex y Claude Code usan estas instrucciones canónicas. Antes de editar, sigue el [protocolo de relevo](docs/communication/AGENT_HANDOFF.md) para comprobar el estado del proyecto, el alcance autorizado y el SHA inicial, y adquirir el bloqueo del checkout. Reutiliza el entorno WSL validado. Justifica cualquier reinstalación o repetición de trabajo.
+
 ## Cierre y sincronización de cada fase
 
 1. Ejecuta las pruebas correspondientes y revisa los criterios de aceptación.

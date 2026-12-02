@@ -9,6 +9,7 @@ Laboratorio local para construir un LLM de propósito general con pesos iniciali
 | 02 · Data Engine | Aprobada para investigación local GEN-00, con limitaciones. |
 
 - [Estado central](PROJECT_STATUS.md), [entrega a dirección](docs/communication/HANDOFF.md) e [índice experimental](experiments/INDEX.md).
+- [Relevo entre Codex y Claude Code](docs/communication/AGENT_HANDOFF.md).
 - [Acta del proyecto](PROJECT_CHARTER.md), [requisitos funcionales](docs/01_functional_requirements.md) y [hoja de ruta](ROADMAP.md).
 - [Reanudación de WSL, Ubuntu y ROCm](docs/06_environment_strategy.md) y [matriz de compatibilidad](docs/research/amd-wsl-compatibility.md).
 - [Inventario Windows](docs/05_hardware_inventory.md), [auditoría inicial](docs/reports/phase-00-01.md) y [aceptación de FASE 01](docs/reports/phase-01-resume.md).

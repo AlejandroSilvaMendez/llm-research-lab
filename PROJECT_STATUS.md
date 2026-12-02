@@ -22,6 +22,8 @@ Windows 11 Pro con Ubuntu 24.04.5 sobre WSL 2. El checkout de desarrollo y entre
 
 Python 3.12.3, PyTorch AMD 2.9.1, ROCm 7.2.1 y ROCDXG 1.2.0 en el entorno GPU. El Data Engine v0.1 usa HTTPS, SQLite, SHA-256 y PyArrow 26.0.1 en un entorno separado. Incluye adquisición de fuentes fijadas, filtros de privacidad y calidad, deduplicación y almacenamiento Parquet. La lectura de documentos admite proyección y selección de idioma. [Entorno](docs/06_environment_strategy.md) · [Arquitectura](docs/03_system_architecture.md) · [ADR de datos](docs/adr/0002-data-engine.md)
 
+Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y los entornos validados. El trabajo alternado usa un responsable y un bloqueo de escritura por checkout. [Protocolo de relevo](docs/communication/AGENT_HANDOFF.md)
+
 ## Evidencia verificada
 
 - En FASE 01, 24 pasos de AdamW en la Radeon redujeron la pérdida FP32 de 1,327543 a 0,002540. Pasaron FP16 y BF16 mixtas, 4 casos de benchmark CPU y 12 de GPU. [Informe AMD](docs/reports/phase-01-resume.md)
