@@ -1,0 +1,11 @@
+# Índice de experimentos
+
+Todos los identificadores de commit abreviados corresponden a la historia saneada de colaboración. Los artefactos pesados residen en Ubuntu y los informes enlazados contienen configuración y limitaciones. Ninguna fila entrena pesos de GEN-00.
+
+| ID | Generación o destino | Hipótesis, configuración y datos | Resultados y métricas | Conclusión | Commit | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| EXP-2026-12-02-001 | Infraestructura previa a GEN-00 | CPU FP32 con PyTorch 2.9.1, semilla 20261202 y tensores sintéticos. Validar arnés y control de backend | 24 pasos, pérdida 1,316212 → 0,004066, recuperación de checkpoint y 4 casos CPU | Arneses funcionales en CPU y rechazo de wheel sin HIP al pedir GPU | `2f9f49d` | Verificado. [Evidencia](../docs/reports/phase-00-01.md) |
+| EXP-2026-12-02-002 | Infraestructura previa a GEN-00 | RX 9060 XT, ROCm 7.2.1 e HIP en WSL 2. MLP sintética y semilla 20261202 | 24 pasos, pérdida FP32 1,327543 → 0,002540, FP16 mixta y BF16 mixta completas, 4 benchmarks CPU y 12 GPU | Backend GPU verificado para la carga sintética | `e566cf8` | Verificado. [Evidencia](../docs/reports/phase-01-resume.md) |
+| EXP-DATA-001 | Preparación GEN-00 | Fixtures offline, transacción por lote y reanudación. Validar normalización, filtros y corrupción | Pasaron 12 nuevos casos en la corrida específica | Avanzar al piloto | `4ff470a` | Verificado. [Evidencia](../docs/reports/phase-02.md) |
+| EXP-DATA-002 | Preparación GEN-00 | Semilla 20261202 y piloto en Wikipedia EN/ES, un fragmento por idioma | 2.213 documentos, 7.999.735 bytes limpios, 20,507 s | Adquisición real y trazabilidad suficientes para la corrida final | `4ff470a` | Verificado. [Evidencia](../docs/reports/phase-02.md) |
+| EXP-DATA-003 | Preparación GEN-00 | Cuatro fragmentos fijados, semilla 20261202 y partición de documentos por bytes. Validar umbral de 100 MB y reproducibilidad | 34.718 documentos, 109.999.554 bytes limpios, 101,351 s y hash lógico repetido | Corpus utilizable para interfaz del tokenizador. Puerta de auditoría de dirección pendiente | `4ff470a` | Verificado localmente. [Evidencia](../docs/reports/dataset-0001-audit.md) |

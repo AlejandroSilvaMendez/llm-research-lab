@@ -1,0 +1,274 @@
+{
+  "artifact_kind": "publicable_aggregate_summary",
+  "config": {
+    "batch_rows": 128,
+    "dataset_id": "DATASET-0001",
+    "filters": {
+      "max_bytes": 131072,
+      "max_repeated_line_share": 0.4,
+      "max_url_count": 12,
+      "min_bytes": 400,
+      "min_language_hits": 8,
+      "min_language_share": 0.85,
+      "min_letters_fraction": 0.48,
+      "near_length_ratio": 0.85,
+      "near_similarity": 0.85,
+      "near_sketch_size": 24
+    },
+    "max_documents_per_shard": 80000,
+    "minimum_bytes": 100000000,
+    "output_shard_rows": 1500,
+    "retries": 3,
+    "seed": 20261202,
+    "sources": [
+      {
+        "attribution": "Wikipedia contributors; article URL and history",
+        "card_url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+        "license": "CC-BY-SA-3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "repository": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "shards": [
+          {
+            "language": "en",
+            "path": "20231101.en/train-00009-of-00041.parquet",
+            "sha256": "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b",
+            "size": 227378231
+          },
+          {
+            "language": "en",
+            "path": "20231101.en/train-00031-of-00041.parquet",
+            "sha256": "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e",
+            "size": 215470925
+          },
+          {
+            "language": "es",
+            "path": "20231101.es/train-00004-of-00013.parquet",
+            "sha256": "09fcc5eb122edc35fb507935643995999e01cc286f1968d14a5a71f24d2a7cf8",
+            "size": 167675285
+          },
+          {
+            "language": "es",
+            "path": "20231101.es/train-00010-of-00013.parquet",
+            "sha256": "48f8b81fdbab9008c0634b52abb0818f6732bfdbd1b289f526075bd935aa8c38",
+            "size": 166744631
+          }
+        ],
+        "snapshot": "20231101",
+        "source_id": "wikimedia-wikipedia"
+      }
+    ],
+    "storage_limit_bytes": 5000000000,
+    "target_bytes_per_language": 55000000,
+    "transfer_limit_bytes": 2000000000,
+    "weights": [
+      90,
+      5,
+      5
+    ]
+  },
+  "config_sha256": "e5ea66971e65a77e8a31b015a8eada8bd5243bc1077101f9e2c018714286f36d",
+  "dataset_id": "DATASET-0001",
+  "local_build_commit": "34ba0cfc22fb83075ec70ed0ed820fe42a586a0a",
+  "logical_sha256": "b8c163ca96652ba32c833d2c91f607f156c0b52237e8eff07de673e9c7537798",
+  "processing_order": [
+    "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b",
+    "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e",
+    "09fcc5eb122edc35fb507935643995999e01cc286f1968d14a5a71f24d2a7cf8",
+    "48f8b81fdbab9008c0634b52abb0818f6732bfdbd1b289f526075bd935aa8c38"
+  ],
+  "processing_version": "0.1.0",
+  "published_equivalent_commit": "4ff470abd5d9b0a6ede48c61bfe669a035274cd1",
+  "pyarrow_version": "26.0.1",
+  "python_version": "3.12.3",
+  "resources": {
+    "elapsed_seconds": 101.351,
+    "largest_input_batch_rows": 128,
+    "peak_rss_bytes": 151654400,
+    "response_body_bytes_cumulative": 777269072,
+    "response_body_bytes_this_run": 382215556,
+    "storage_bytes_with_staging": 1098218397
+  },
+  "schema_version": 1,
+  "seed": 20261202,
+  "shards": [
+    {
+      "bytes": 2251260,
+      "path": "test/part-00000.parquet",
+      "rows": 1500,
+      "sha256": "27d17c7fac9f6e9ea80335912366a2dd1328c7f7c492e541977a6c40c0e354e9",
+      "split": "test"
+    },
+    {
+      "bytes": 291725,
+      "path": "test/part-00001.parquet",
+      "rows": 232,
+      "sha256": "c7d6282112c1d0fde024e26b7a5e27946097eb62a76020cc24fad57d12f0a8c0",
+      "split": "test"
+    },
+    {
+      "bytes": 2100177,
+      "path": "train/part-00000.parquet",
+      "rows": 1500,
+      "sha256": "ed2cb3f7aaf8ad40589f2b8dd78b53cc4d744482d27d3d5f0d1ebb421e10593d",
+      "split": "train"
+    },
+    {
+      "bytes": 2172005,
+      "path": "train/part-00001.parquet",
+      "rows": 1500,
+      "sha256": "c6d2be520577ae31e36863fe53f69595ee55e7cb7292e92534dfbeb48ef3a2dd",
+      "split": "train"
+    },
+    {
+      "bytes": 2264320,
+      "path": "train/part-00002.parquet",
+      "rows": 1500,
+      "sha256": "aa6df172ef25df0587e909bc26f27079b8cc716c6aa56f3dd886104087997bb0",
+      "split": "train"
+    },
+    {
+      "bytes": 2121916,
+      "path": "train/part-00003.parquet",
+      "rows": 1500,
+      "sha256": "4561bc50e15d7b77bcd3abb94ca7ca7b3c90311bd489a23668d4b42edfa2a2b3",
+      "split": "train"
+    },
+    {
+      "bytes": 2266388,
+      "path": "train/part-00004.parquet",
+      "rows": 1500,
+      "sha256": "aa5451984d4b9c75f4b95bcd2879123c85a776272b851232d0c0eea877e56013",
+      "split": "train"
+    },
+    {
+      "bytes": 2157651,
+      "path": "train/part-00005.parquet",
+      "rows": 1500,
+      "sha256": "70e2cd95797640387d24fe5c963b315cc3770496ee71ffd11dc1a4ac4c5159bd",
+      "split": "train"
+    },
+    {
+      "bytes": 2228104,
+      "path": "train/part-00006.parquet",
+      "rows": 1500,
+      "sha256": "355492ec0ba1f75422a0b5d7fc5f9693dfcdf7360b3283c0fab4fa20e63eb0fd",
+      "split": "train"
+    },
+    {
+      "bytes": 2098214,
+      "path": "train/part-00007.parquet",
+      "rows": 1500,
+      "sha256": "52ab7bf24b108f8101da24a4b96a6b2dd31260985f623682cce045a358373b7b",
+      "split": "train"
+    },
+    {
+      "bytes": 2233222,
+      "path": "train/part-00008.parquet",
+      "rows": 1500,
+      "sha256": "9df98eda18b5b1284f9d6f74e45c138bfe9091f7cb024a14d72761b1a5e104fd",
+      "split": "train"
+    },
+    {
+      "bytes": 2169745,
+      "path": "train/part-00009.parquet",
+      "rows": 1500,
+      "sha256": "baa6ea34a7a5283700547f5f4833627b0c2108204f8a08f0e2eef7ca92de3c5e",
+      "split": "train"
+    },
+    {
+      "bytes": 2183765,
+      "path": "train/part-00010.parquet",
+      "rows": 1500,
+      "sha256": "17c3f96e7134d07926b9972493c2e935d92537f85aab4fb7fe79367ff6bfed4e",
+      "split": "train"
+    },
+    {
+      "bytes": 2208994,
+      "path": "train/part-00011.parquet",
+      "rows": 1500,
+      "sha256": "5def80c5dd3e7d7d8bc2038698ce672e783fb31c20b78a155800c8b0177e565e",
+      "split": "train"
+    },
+    {
+      "bytes": 2154759,
+      "path": "train/part-00012.parquet",
+      "rows": 1500,
+      "sha256": "c0e1c1906388b05b3f9d64850f5e2e34548a2f115f742744ffc178a2fd47cd8e",
+      "split": "train"
+    },
+    {
+      "bytes": 2198339,
+      "path": "train/part-00013.parquet",
+      "rows": 1500,
+      "sha256": "7ff61ea014fe8efe302bb2a781c99373d36c891b34c8352189286ab6f72893be",
+      "split": "train"
+    },
+    {
+      "bytes": 2298649,
+      "path": "train/part-00014.parquet",
+      "rows": 1500,
+      "sha256": "ae911da7d746943f015db2039f419cd5fdb536b710581284a51c26a170cb9291",
+      "split": "train"
+    },
+    {
+      "bytes": 2172221,
+      "path": "train/part-00015.parquet",
+      "rows": 1500,
+      "sha256": "f0aab97fb759d9860c8e3a90c15f322d738c5b57a3afbd056d929e723034d3eb",
+      "split": "train"
+    },
+    {
+      "bytes": 2085259,
+      "path": "train/part-00016.parquet",
+      "rows": 1500,
+      "sha256": "5fcdef056b7b6b19818d3f70938ed1226b168de7ab5162dfb0b0174a1750cf64",
+      "split": "train"
+    },
+    {
+      "bytes": 2269300,
+      "path": "train/part-00017.parquet",
+      "rows": 1500,
+      "sha256": "80e21cacde6d7bf1b807e586d27858521ed01589db07a7770c867f94b996e90f",
+      "split": "train"
+    },
+    {
+      "bytes": 2119244,
+      "path": "train/part-00018.parquet",
+      "rows": 1500,
+      "sha256": "2edada7c23c23ba71cb4f1db97dcaffedc8c11b2bdbde87bffaab417b97e2615",
+      "split": "train"
+    },
+    {
+      "bytes": 2223178,
+      "path": "train/part-00019.parquet",
+      "rows": 1500,
+      "sha256": "d67ad3104ce1579d9651c8575b14e523d03ae8a5151baf31cd84f6f0c850ce0d",
+      "split": "train"
+    },
+    {
+      "bytes": 1944160,
+      "path": "train/part-00020.parquet",
+      "rows": 1380,
+      "sha256": "5bbd6a8cf4f04debe1502f5c92e5352cab6c1ee1e942a2e7659a55b247d78b2b",
+      "split": "train"
+    },
+    {
+      "bytes": 2337844,
+      "path": "validation/part-00000.parquet",
+      "rows": 1500,
+      "sha256": "1652a3b51d269c71e6d9377ea06ce0008eccd7855377926622449375c20897a5",
+      "split": "validation"
+    },
+    {
+      "bytes": 159665,
+      "path": "validation/part-00001.parquet",
+      "rows": 106,
+      "sha256": "0198ab8e6146cd535b4c6b367261198c88f49cef911c7a0a5c4f4d11c43fd420",
+      "split": "validation"
+    }
+  ],
+  "sources_sha256": "ab8be19701588b6a850cc4d6fcf1644ff87fb7e5edfdfcfcfb5f974c9de0b429",
+  "sqlite_version": "3.45.1",
+  "statistics_sha256": "e133f6b1c831a60425844d9603acd3fe66b6d488eed4fcd87ebbfb31a187b3b7"
+}

@@ -27,7 +27,7 @@ En Ubuntu, con privilegios del usuario mediante sudo, revisa la transacción APT
 sudo apt update
 sudo apt install git python3.12 python3.12-venv python3-pip curl wget build-essential pkg-config ca-certificates
 mkdir -p "$HOME/src"
-git clone --no-local -- "$WINDOWS_LAB_CHECKOUT" "$HOME/src/llm-research-lab"
+git clone https://github.com/AlejandroSilvaMendez/llm-research-lab.git "$HOME/src/llm-research-lab"
 cd "$HOME/src/llm-research-lab"
 mkdir -p artifacts datasets checkpoints logs tmp .cache experiments/runs
 bash scripts/linux/check_environment.sh
@@ -35,7 +35,7 @@ bash scripts/linux/setup_environment.sh
 explorer.exe .
 ```
 
-Usa un destino nuevo. Si el clon ya existe, entra en él y revisa su estado antes de actualizarlo. El clon local conserva código, configuración e historial. Desde Windows usa `\\wsl.localhost\Ubuntu-24.04\home\<usuario>\src\llm-research-lab`. Abre ese checkout para trabajar directamente en ext4. El remoto `origin` del clon apunta al repositorio Windows local.
+Usa un destino nuevo. Si el clon ya existe, entra en él y revisa su estado antes de actualizarlo. El clon local conserva código, configuración e historial. Desde Windows usa `\\wsl.localhost\Ubuntu-24.04\home\<usuario>\src\llm-research-lab`. Abre ese checkout para trabajar directamente en ext4. El remoto `origin` del clon apunta al GitHub privado. [Protocolo de sincronización](communication/SYNC.md).
 
 Código en `src/`, `scripts/` y `tests/`. Documentación y resultados revisados en `docs/`. Datos, checkpoints, logs, resultados crudos, entornos, cachés y temporales permanecen como archivos locales excluidos de Git. La plantilla de experimentos se versiona y las corridas voluminosas se guardan en `experiments/runs/`. Vigila espacio real del host y del VHDX con la política de recursos. [Guía de ubicaciones de Microsoft](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#file-storage).
 

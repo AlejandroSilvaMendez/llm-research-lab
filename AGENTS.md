@@ -1,6 +1,6 @@
 # Instrucciones permanentes para agentes
 
-Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 02. Ubuntu en ext4 es el checkout canónico. Actualiza la copia local de Windows solo mediante fast-forward desde Ubuntu.
+Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 02. Ubuntu en ext4 es el checkout canónico. GitHub privado es la referencia central. Usa la copia local de Windows como espejo mediante fast-forward.
 
 - Escribe código, identificadores y configuración en inglés y documentación de proyecto principalmente en español.
 - Justifica dependencias nuevas y fija las versiones demostradas. Usa entornos aislados.
@@ -10,3 +10,14 @@ Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a mo
 - Registra decisiones significativas como ADR. Actualiza documentación y CHANGELOG.
 - Conserva compatibilidad con formatos y llamadas anteriores cuando sea razonable.
 - Solicita autorización antes de operaciones destructivas o cambios sensibles. Respeta las restricciones del acta. No incluyas credenciales, datasets privados ni checkpoints masivos en commits.
+## Cierre y sincronización de cada fase
+
+1. Ejecuta las pruebas correspondientes y revisa los criterios de aceptación.
+2. Actualiza documentación, PROJECT_STATUS, HANDOFF, historial de entregas, índice de experimentos y CHANGELOG.
+3. Revisa Git, los objetos alcanzables, secretos, rutas personales, licencias y archivos grandes.
+4. Crea un commit descriptivo. Para una fase bloqueada, publica solo los cambios coherentes y revisados y registra lo pendiente.
+5. Confirma la visibilidad privada de GitHub y realiza push de main con el refspec explícito del protocolo.
+6. Verifica de nuevo la visibilidad y que el commit remoto coincida con el local.
+7. Entrega un informe con enlaces a GitHub y espera autorización explícita para la fase siguiente.
+
+Usa el [protocolo de sincronización](docs/communication/SYNC.md). Las referencias de archivo original son de uso local. Evita enviar todas las ramas o espejos al remoto.

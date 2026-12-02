@@ -1,0 +1,38 @@
+[
+  {
+    "attribution": "Wikipedia contributors; article URL and history",
+    "card_url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+    "license": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "repository": "wikimedia/wikipedia",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "shards": [
+      {
+        "language": "en",
+        "path": "20231101.en/train-00009-of-00041.parquet",
+        "sha256": "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b",
+        "size": 227378231
+      },
+      {
+        "language": "en",
+        "path": "20231101.en/train-00031-of-00041.parquet",
+        "sha256": "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e",
+        "size": 215470925
+      },
+      {
+        "language": "es",
+        "path": "20231101.es/train-00004-of-00013.parquet",
+        "sha256": "09fcc5eb122edc35fb507935643995999e01cc286f1968d14a5a71f24d2a7cf8",
+        "size": 167675285
+      },
+      {
+        "language": "es",
+        "path": "20231101.es/train-00010-of-00013.parquet",
+        "sha256": "48f8b81fdbab9008c0634b52abb0818f6732bfdbd1b289f526075bd935aa8c38",
+        "size": 166744631
+      }
+    ],
+    "snapshot": "20231101",
+    "source_id": "wikimedia-wikipedia"
+  }
+]

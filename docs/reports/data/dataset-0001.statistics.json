@@ -1,0 +1,203 @@
+{
+  "acquired_documents": 53579,
+  "clean_bytes": 109999554,
+  "distributions": {
+    "domain": {
+      "en.wikipedia.org": {
+        "clean_bytes": 54999606,
+        "documents": 17399
+      },
+      "es.wikipedia.org": {
+        "clean_bytes": 54999948,
+        "documents": 17319
+      }
+    },
+    "language": {
+      "en": {
+        "clean_bytes": 54999606,
+        "documents": 17399
+      },
+      "es": {
+        "clean_bytes": 54999948,
+        "documents": 17319
+      }
+    },
+    "license": {
+      "CC-BY-SA-3.0": {
+        "clean_bytes": 109999554,
+        "documents": 34718
+      }
+    },
+    "source_id": {
+      "wikimedia-wikipedia": {
+        "clean_bytes": 109999554,
+        "documents": 34718
+      }
+    },
+    "source_shard": {
+      "20231101.en/train-00009-of-00041.parquet": {
+        "clean_bytes": 27499702,
+        "documents": 7679
+      },
+      "20231101.en/train-00031-of-00041.parquet": {
+        "clean_bytes": 27499904,
+        "documents": 9720
+      },
+      "20231101.es/train-00004-of-00013.parquet": {
+        "clean_bytes": 27499984,
+        "documents": 9048
+      },
+      "20231101.es/train-00010-of-00013.parquet": {
+        "clean_bytes": 27499964,
+        "documents": 8271
+      }
+    },
+    "split": {
+      "test": {
+        "clean_bytes": 5525769,
+        "documents": 1732
+      },
+      "train": {
+        "clean_bytes": 99002289,
+        "documents": 31380
+      },
+      "validation": {
+        "clean_bytes": 5471496,
+        "documents": 1606
+      }
+    },
+    "split_language": {
+      "test:en": {
+        "clean_bytes": 2750678,
+        "documents": 883
+      },
+      "test:es": {
+        "clean_bytes": 2775091,
+        "documents": 849
+      },
+      "train:en": {
+        "clean_bytes": 49500957,
+        "documents": 15736
+      },
+      "train:es": {
+        "clean_bytes": 49501332,
+        "documents": 15644
+      },
+      "validation:en": {
+        "clean_bytes": 2747971,
+        "documents": 780
+      },
+      "validation:es": {
+        "clean_bytes": 2723525,
+        "documents": 826
+      }
+    }
+  },
+  "documents": 34718,
+  "normalization_flags": {
+    "control_characters": 2,
+    "trailing_spaces_or_empty_edges": 26526
+  },
+  "raw_bytes_processed": 122952419,
+  "rejected_documents": 18861,
+  "rejection_reasons": {
+    "ambiguous_or_bilingual": 4217,
+    "corrupt_text": 1,
+    "html_residue": 38,
+    "language_disagreement": 7,
+    "link_density": 32,
+    "near_duplicate": 1719,
+    "potential_sensitive_personal_data": 71,
+    "repeated_lines": 49,
+    "shard_quota": 67,
+    "symbol_ratio": 7,
+    "too_long": 3,
+    "too_short": 12650
+  },
+  "source_progress": {
+    "09fcc5eb122edc35fb507935643995999e01cc286f1968d14a5a71f24d2a7cf8": {
+      "accepted": 9048,
+      "acquired": 17536,
+      "batches": 141,
+      "clean_bytes": 27499984,
+      "complete": true,
+      "raw_bytes": 34660747,
+      "rejected": {
+        "ambiguous_or_bilingual": 3179,
+        "corrupt_text": 1,
+        "html_residue": 22,
+        "language_disagreement": 7,
+        "link_density": 11,
+        "near_duplicate": 767,
+        "potential_sensitive_personal_data": 47,
+        "repeated_lines": 1,
+        "shard_quota": 28,
+        "symbol_ratio": 1,
+        "too_long": 1,
+        "too_short": 4423
+      }
+    },
+    "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b": {
+      "accepted": 7679,
+      "acquired": 9145,
+      "batches": 74,
+      "clean_bytes": 27499702,
+      "complete": true,
+      "raw_bytes": 28313750,
+      "rejected": {
+        "ambiguous_or_bilingual": 244,
+        "html_residue": 3,
+        "link_density": 4,
+        "near_duplicate": 51,
+        "potential_sensitive_personal_data": 2,
+        "repeated_lines": 7,
+        "shard_quota": 2,
+        "symbol_ratio": 3,
+        "too_short": 1150
+      }
+    },
+    "48f8b81fdbab9008c0634b52abb0818f6732bfdbd1b289f526075bd935aa8c38": {
+      "accepted": 8271,
+      "acquired": 13595,
+      "batches": 109,
+      "clean_bytes": 27499964,
+      "complete": true,
+      "raw_bytes": 30634809,
+      "rejected": {
+        "ambiguous_or_bilingual": 367,
+        "html_residue": 12,
+        "link_density": 15,
+        "near_duplicate": 841,
+        "potential_sensitive_personal_data": 21,
+        "shard_quota": 34,
+        "symbol_ratio": 1,
+        "too_short": 4033
+      }
+    },
+    "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e": {
+      "accepted": 9720,
+      "acquired": 13303,
+      "batches": 107,
+      "clean_bytes": 27499904,
+      "complete": true,
+      "raw_bytes": 29343113,
+      "rejected": {
+        "ambiguous_or_bilingual": 427,
+        "html_residue": 1,
+        "link_density": 2,
+        "near_duplicate": 60,
+        "potential_sensitive_personal_data": 1,
+        "repeated_lines": 41,
+        "shard_quota": 3,
+        "symbol_ratio": 2,
+        "too_long": 2,
+        "too_short": 3044
+      }
+    }
+  },
+  "stored_parquet_bytes": 50710104,
+  "text_size_bytes": {
+    "mean": 3168.3724292874012,
+    "median": 1683.0
+  }
+}

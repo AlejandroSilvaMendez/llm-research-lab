@@ -1,0 +1,9 @@
+# Revisión previa al primer push
+
+Revisión del 2 de diciembre de 2026. Se inspeccionaron los seis commits de laboratorio y los árboles de la línea de colaboración. Por autorización del propietario se saneó una ruta personal en la copia. La referencia local original se preserva. El primer push usa solo `main`. Los informes contienen especificaciones del laboratorio de manera intencional. Se dejan fuera diagnósticos crudos, nombres locales de usuario y rutas de perfil.
+
+Se contrastaron inventario de objetos, exclusiones y patrones de credenciales. Las expresiones de detección del Data Engine y los ejemplos ficticios de pruebas se revisan en contexto. El escaneo reduce riesgo y no sustituye una revisión de contenido.
+
+Las dependencias se referencian con versiones, URLs oficiales y hashes. Los wheels, paquetes AMD y contenidos de terceros permanecen fuera del repositorio. PyArrow usa Apache-2.0. La licencia de PyTorch y las de los componentes AMD se consultan en su distribución oficial. El código del laboratorio queda en acceso privado y el repositorio no concede licencias nuevas sobre datos ni software de terceros. [Apache Arrow](https://github.com/apache/arrow/blob/main/LICENSE.txt) · [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) · [AMD ROCm](https://github.com/ROCm/ROCm/blob/develop/LICENSE) · [Gobernanza del corpus](../07_data_governance.md)
+
+La evidencia de DATASET-0001 se limita a un resumen del manifiesto y a cifras agregadas. No contiene textos, IDs de artículos, URLs individuales, nombres de usuarios locales, secretos ni rutas del equipo. Conserva hashes de insumos y fragmentos, las revisiones de las fuentes, la configuración y los números medidos. [Resumen del manifiesto](../reports/data/dataset-0001.manifest.json) · [Estadísticas publicables](../reports/data/dataset-0001.statistics.json)

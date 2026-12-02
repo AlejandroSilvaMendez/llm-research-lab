@@ -2,6 +2,9 @@
 
 ## 2026-12-02
 
+- Estado central, handoffs por fase, índice experimental y protocolo de colaboración sobre GitHub privado.
+- Resúmenes publicables de DATASET-0001 y saneamiento de una ruta de usuario en la copia del historial.
+
 - Data Engine v0.1, adquisición Wikipedia acotada, corpus bilingüe DATASET-0001 y validación reproducible.
 - Ubuntu ext4 como checkout canónico y Windows como espejo de código y documentación.
 
