@@ -10,7 +10,7 @@ from llm_lab.data.acquisition import cache_path, fetch, read_json, registry, sha
 from llm_lab.data.catalog import make_catalog, remember
 from llm_lab.data.document import Rejected, digest, identify, normalize, quality
 from llm_lab.data.pipeline import build, check_config
-from llm_lab.data.storage import documents, validate
+from llm_lab.data.storage import audit_near_duplicates, documents, validate
 
 BASE = {
     "en": "The history of this region was recorded in a series of books and maps with notes "
@@ -217,6 +217,10 @@ def test_fixture_pipeline_integrity_and_resume(config, tmp_path, monkeypatch):
     assert result == replay
     dataset = root / cfg["dataset_id"]
     assert validate(dataset) == result
+    assert audit_near_duplicates(dataset) == {
+        "documents_checked": result["documents"],
+        "duplicates": 0,
+    }
     stats = read_json(dataset / "statistics.json")
     assert stats["rejection_reasons"]["exact_duplicate"] > 0
     assert stats["rejection_reasons"]["corrupt_text"] > 0

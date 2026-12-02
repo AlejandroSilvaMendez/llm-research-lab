@@ -1,6 +1,6 @@
 # Instrucciones permanentes para agentes
 
-Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 01.
+Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 02. Ubuntu en ext4 es el checkout canónico. Actualiza la copia local de Windows solo mediante fast-forward desde Ubuntu.
 
 - Escribe código, identificadores y configuración en inglés y documentación de proyecto principalmente en español.
 - Justifica dependencias nuevas y fija las versiones demostradas. Usa entornos aislados.

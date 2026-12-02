@@ -10,7 +10,7 @@ from pathlib import Path
 from .acquisition import read_json, registry
 from .catalog import stable_seed
 from .pipeline import build, load_config
-from .storage import SPLITS, documents, validate
+from .storage import SPLITS, audit_near_duplicates, documents, validate
 
 LOG = logging.getLogger(__name__)
 
@@ -48,6 +48,8 @@ def main():
     for command in ("validate", "stats", "sample"):
         action = sub.add_parser(command)
         action.add_argument("dataset", type=Path)
+        if command == "validate":
+            action.add_argument("--near", action="store_true", help="Recheck near duplicates")
         if command == "sample":
             action.add_argument("--split", choices=SPLITS, default="train")
             action.add_argument("--language", choices=("en", "es"))
@@ -82,7 +84,10 @@ def main():
             else:
                 output(build(args.root, config, resume=args.command == "resume"))
         elif args.command == "validate":
-            output(validate(args.dataset))
+            result = validate(args.dataset)
+            if args.near:
+                result["near_duplicate_audit"] = audit_near_duplicates(args.dataset)
+            output(result)
         elif args.command == "stats":
             output(read_json(args.dataset / "statistics.json"))
         else:

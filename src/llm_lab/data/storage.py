@@ -3,13 +3,14 @@
 import hashlib
 import statistics
 from collections import Counter, defaultdict
+from contextlib import closing
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .acquisition import guard_storage, read_json, registry, sha256
-from .catalog import rows_for_split
-from .document import SCHEMA, VERSION, digest
+from .catalog import make_catalog, remember, rows_for_split
+from .document import SCHEMA, VERSION, WORD, Rejected, digest, sketch
 
 SPLITS = ("train", "validation", "test")
 
@@ -212,6 +213,24 @@ def validate(dataset):
         "splits": dict(counts),
         "logical_sha256": logical.hexdigest(),
     }
+
+
+def audit_near_duplicates(dataset):
+    """Reconstruct only the fingerprint index, independently of the staging database."""
+    config = read_json(dataset / "manifest.json")["config"]
+    filters = config["filters"]
+    columns = ["document_id", "content_sha256", "normalized_size_bytes", "language", "text"]
+    checked = 0
+    with closing(make_catalog(":memory:")) as db:
+        for split in SPLITS:
+            for row in documents(dataset, split, columns=columns):
+                keys = sketch(WORD.findall(row.pop("text").casefold()), filters["near_sketch_size"])
+                try:
+                    remember(db, row, keys, config["seed"], filters)
+                except Rejected as error:
+                    raise ValueError(f"Unexpected duplicate during final audit: {error}") from error
+                checked += 1
+    return {"documents_checked": checked, "duplicates": 0}
 
 
 def write_card(path, dataset_id, stats):

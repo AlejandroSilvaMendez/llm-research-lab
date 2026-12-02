@@ -13,4 +13,4 @@
 | 08 | Primer modelo conversacional | Postentrenamiento propio y evaluación diferenciada |
 | 09 | Revisión científica | Decisión basada en evidencia sobre GEN-01 |
 
-La apertura de FASE 02 requiere autorización explícita. Las metas de tamaño y las puertas de escalado están en [generaciones](docs/12_generation_roadmap.md).
+La FASE 02 se completó con DATASET-0001. La apertura de FASE 03 requiere autorización explícita. Las metas de tamaño y las puertas de escalado están en [generaciones](docs/12_generation_roadmap.md).

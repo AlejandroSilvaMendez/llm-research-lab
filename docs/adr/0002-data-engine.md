@@ -1,0 +1,13 @@
+# ADR 0002 · Data Engine local
+
+Estado aceptado el 2 de diciembre de 2026. El checkout canónico vive en ext4 de Ubuntu WSL. La copia Windows se trata como espejo local de código y documentación, actualizado mediante fast-forward desde Ubuntu. Solo Ubuntu adquiere y procesa datos. No se publican los cambios.
+
+Se seleccionó el derivado Parquet de Wikipedia en inglés y español con revisión y objetos fijados. Descargar cuatro fragmentos identificados y comprobar su SHA-256 permite medir los bytes HTTP y reusar la caché en el piloto. El streaming de Hugging Face también permite iteración incremental, pero la transferencia y la granularidad de caché dependen del adaptador. pyarrow 26.0.1 es la única dependencia nueva del motor. Lee lotes y escribe Parquet con Zstandard integrado. No se requiere Hugging Face Datasets, Polars ni una dependencia separada de Zstandard.
+
+La identificación lingüística verifica metadatos con listas de palabras funcionales explícitas. Se eligió una decisión conservadora que puede excluir texto válido. fastText o un detector equivalente podría cubrir más idiomas y registros. Su uso implicaría evaluar pesos, licencia, rendimiento y calidad en textos breves. No se usan pesos de clasificación en esta versión.
+
+SQLite conserva progreso, unicidad y candidatos de deduplicación. SHA-256 cubre duplicados exactos. Para similitud se eligió un sketch bottom-k de 24 hashes CRC32 de shingles de cuatro palabras, con un índice invertido de candidatos. Frente a SimHash con bandas, el sketch aproxima el solapamiento de frases y tolera inserciones. Frente a MinHash con permutaciones y LSH por bandas, reutiliza un único hash por shingle y simplifica el prototipo. Acepta coincidencias con Jaccard estimado ≥0,85, longitud relativa ≥0,85 y mismo idioma. Solo se compara contra candidatos que compartan claves. Se conserva el primer representante en orden sembrado. La relación no es transitiva. Colisiones, textos cortos, fórmulas, cambios de idioma y paráfrasis limitan la detección.
+
+La partición por punto medio de bytes en un orden de IDs sembrado proporciona 90/5/5 aproximado en cada idioma. Los documentos se conservan íntegros. SHA-256 por fragmento verifica integridad binaria y el hash lógico excluye timestamps. Una transacción SQLite por lote y publicación atómica de directorio permiten continuar después de interrupciones. Se descarta solo la base temporal de staging propia tras validar y publicar.
+
+Revisar la decisión si el corpus necesita otras procedencias, cambia el umbral de similitud o se propone distribuir datos. Los conjuntos reservados son internos y no sustituyen una evaluación externa.

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "processing_version": "0.1.0",
+  "dataset_id": "DATASET-XXXX",
+  "run_id": "generated identifier",
+  "git_commit": "clean commit SHA",
+  "config_sha256": "SHA-256 of canonical JSON",
+  "config": {},
+  "seed": 0,
+  "python_version": "x.y.z",
+  "pyarrow_version": "x.y.z",
+  "sqlite_version": "x.y.z",
+  "processing_order": [],
+  "logical_sha256": "content and split SHA-256",
+  "statistics_sha256": "SHA-256",
+  "sources_sha256": "SHA-256",
+  "started": "UTC ISO 8601",
+  "finished": "UTC ISO 8601",
+  "resources": {},
+  "shards": [
+    {
+      "path": "train/part-00000.parquet",
+      "split": "train",
+      "rows": 0,
+      "bytes": 0,
+      "sha256": "SHA-256"
+    }
+  ]
+}

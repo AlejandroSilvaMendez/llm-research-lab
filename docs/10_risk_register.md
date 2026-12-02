@@ -11,3 +11,4 @@
 | Dependencias cambian y se pierde reproducibilidad | Medio | Congelar entorno validado y registrar paquetes y procedencia |
 | Licencias, PII y contaminación de futuros datos | Alto | Manifiestos, particiones reservadas y revisión |
 | Extrapolar benchmark a un LLM futuro | Medio | Publicar dimensiones, backend y límites de inferencia |
+| Temperatura y rendimiento con Transformer real | Alto antes de GEN-00 prolongado | Verificar telemetría térmica en Windows/WSL y medir el Transformer experimental con límites de RAM, VRAM, duración y concurrencia |

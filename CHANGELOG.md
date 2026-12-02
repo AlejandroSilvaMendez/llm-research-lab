@@ -2,6 +2,9 @@
 
 ## 2026-12-02
 
+- Data Engine v0.1, adquisición Wikipedia acotada, corpus bilingüe DATASET-0001 y validación reproducible.
+- Ubuntu ext4 como checkout canónico y Windows como espejo de código y documentación.
+
 - Preparación de la reanudación administrativa de WSL 2 y Ubuntu 24.04 con UAC, logs locales y registro del punto de reinicio.
 - Verificación de Ubuntu 24.04 en WSL 2 y preparación de las dependencias APT para el laboratorio AMD.
 - Validación del entrenamiento AMD en FP32, FP16 mixto y BF16 mixto, benchmarks CPU/GPU y registro de las versiones exactas.
