@@ -1,6 +1,6 @@
 # Entrega vigente a dirección técnica
 
-**2 de diciembre de 2026 · Infraestructura de colaboración y entrega de FASE 02.**
+**2 de diciembre de 2026 · Recepción de la auditoría de FASE 02.**
 
 ## Objetivo autorizado y trabajo
 
@@ -12,14 +12,16 @@ La publicación usa una copia saneada de los seis commits existentes. Con autori
 
 Data Engine produjo 109.999.554 bytes limpios en 34.718 documentos. La validación verificó integridad, unicidad y particiones. Una reconstrucción confirmó el hash lógico. Pasaron 15 pruebas, Ruff y pip check. La comprobación HIP posterior enumeró la RX 9060 XT. El prototipo mezcla español e inglés por bytes y no usa modelos profesores. [Informe técnico](../reports/phase-02.md) · [Auditoría](../reports/dataset-0001-audit.md)
 
-## Problemas, limitaciones y auditoría solicitada
+## Resultado de la auditoría y condiciones
 
-- Revisar la licencia declarada del snapshot, atribución y excepciones por artículo.
-- Auditar el balance temático, la heurística lingüística y las limitaciones de los filtros sensibles y de similitud.
+Dirección técnica aprobó FASE 02 para investigación local GEN-00 con limitaciones. Contrastó remotamente el código y la evidencia publicada. Las ejecuciones y la reconstrucción siguen siendo mediciones locales del laboratorio. [Decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467) · [Acuse de recibo](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361722567)
+
+- Conservar la licencia declarada del snapshot y la atribución por artículo. Revisar las excepciones antes de distribuir.
+- Registrar la cobertura enciclopédica y los límites de identificación lingüística, privacidad por patrones y similitud monolingüe.
 - Confirmar que el tokenizador consume solo `train` y que se preservan validation y test.
 - Confirmar la privacidad y el hash remoto conforme al [protocolo de sincronización](SYNC.md). Los datos fuente, credenciales, binarios y logs permanecen fuera de Git.
 
-La ejecución de FASE 02 está verificada. Su aprobación por dirección técnica y el inicio de FASE 03 siguen pendientes. Una vez autorizada, la siguiente fase deberá medir vocabulario, cobertura real y round-trip bilingüe. La telemetría térmica y el benchmark del Transformer quedan como puertas para el entrenamiento prolongado.
+FASE 03 espera autorización explícita del propietario. Una vez autorizada, comparar BPE a nivel de bytes con 4.096, 8.192 y 16.384 vocablos, ajustados solo en `train` y comparados en `validation`. Reservar `test` para evaluación final. Medir compresión por idioma, round-trip y coste paramétrico. Guardar hash del corpus, semillas, versiones y artefactos localmente. La comparación excluye entrenamiento neuronal. El corpus sigue privado y sus derechos se revisarán antes de distribuir o comercializar corpus o pesos. La telemetría térmica y el benchmark del Transformer quedan como puertas para entrenamiento prolongado.
 
 ## Historial por fase
 

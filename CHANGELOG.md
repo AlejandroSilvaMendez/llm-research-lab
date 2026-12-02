@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- Registrada la aprobación de dirección técnica de FASE 02 para investigación local GEN-00 y las condiciones para una futura FASE 03.
+
 - Estado central, handoffs por fase, índice experimental y protocolo de colaboración sobre GitHub privado.
 - Resúmenes publicables de DATASET-0001 y saneamiento de una ruta de usuario en la copia del historial.
 

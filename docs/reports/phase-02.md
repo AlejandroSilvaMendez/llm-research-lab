@@ -1,6 +1,6 @@
 # Aceptación de FASE 02 · Data Engine v0.1
 
-**Ejecución técnica verificada. Auditoría de dirección técnica pendiente.** DATASET-0001 supera el mínimo de 100 MB de texto UTF-8 limpio, con trazabilidad por documento, controles de calidad y privacidad, dos idiomas equilibrados y conjuntos independientes. Se construyó con el checkout de Ubuntu sobre ext4 y el commit local original `34ba0cfc22fb83075ec70ed0ed820fe42a586a0a`. Su equivalente en la historia saneada es `4ff470a`. Se verificó una repetición lógica completa desde el commit de construcción.
+**Aprobada por dirección técnica para investigación local GEN-00, con limitaciones.** La revisión remota se basó en evidencia local reportada. [Decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467) DATASET-0001 supera el mínimo de 100 MB de texto UTF-8 limpio, con trazabilidad por documento, controles de calidad y privacidad, dos idiomas equilibrados y conjuntos independientes. Se construyó con el checkout de Ubuntu sobre ext4 y el commit local original `34ba0cfc22fb83075ec70ed0ed820fe42a586a0a`. Su equivalente en la historia saneada es `4ff470a`. Se verificó una repetición lógica completa desde el commit de construcción.
 
 ## Implementación
 

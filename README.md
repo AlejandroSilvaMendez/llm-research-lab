@@ -6,7 +6,7 @@ Laboratorio local para construir un LLM de propósito general con pesos iniciali
 | --- | --- |
 | 00 · Project Foundation | Aprobada |
 | 01 · Computational Laboratory | Aprobada. Entrenamiento verificado en la Radeon RX 9060 XT con WSL 2. |
-| 02 · Data Engine | Ejecución técnica verificada y reproducida. Auditoría de dirección pendiente. |
+| 02 · Data Engine | Aprobada para investigación local GEN-00, con limitaciones. |
 
 - [Estado central](PROJECT_STATUS.md), [entrega a dirección](docs/communication/HANDOFF.md) e [índice experimental](experiments/INDEX.md).
 - [Acta del proyecto](PROJECT_CHARTER.md), [requisitos funcionales](docs/01_functional_requirements.md) y [hoja de ruta](ROADMAP.md).
