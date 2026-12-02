@@ -2,13 +2,13 @@
 
 ## Arrancar WSL 2
 
-La sesión de auditoría no está elevada y WSL no está instalado. Guarda el trabajo abierto. En PowerShell con **Ejecutar como administrador**, ejecuta:
+Usa el [instalador con elevación y registro](reports/phase-01-resume.md). El comando oficial que ejecuta es:
 
 ```powershell
-wsl.exe --install -d Ubuntu-24.04
+wsl.exe --install -d Ubuntu-24.04 --no-launch
 ```
 
-Reinicia Windows si lo solicita. Abre Ubuntu 24.04 desde Inicio, o ejecuta `wsl.exe -d Ubuntu-24.04`, y crea el usuario Linux cuando se solicite. Si tras el reinicio la distribución no aparece y WSL sí responde, usa `wsl.exe --install -d Ubuntu-24.04` de nuevo. Desde la raíz del repositorio, ejecuta las comprobaciones:
+Si Windows solicita reiniciar, guarda el trabajo y solicita autorización. Después, abre Ubuntu 24.04 y crea el usuario Linux cuando se solicite. Si tras el reinicio la distribución sigue pendiente y WSL responde, repite el instalador con registro. Desde la raíz del repositorio, ejecuta las comprobaciones:
 
 ```powershell
 wsl.exe --version
@@ -82,6 +82,7 @@ La variable de detección es la opción oficial de AMD para este runtime. Si `ro
   .venv/bin/python scripts/diagnostics/system_report.py --output "$run/system.json"
   .venv/bin/python scripts/diagnostics/gpu_smoke_test.py | tee "$run/smoke.jsonl"
   .venv/bin/python scripts/diagnostics/benchmark.py --output "$run/benchmark"
+  .venv/bin/python scripts/diagnostics/benchmark.py --device cpu --output "$run/benchmark-cpu"
   .venv/bin/python -m ruff check
   .venv/bin/python -m pytest
   .venv/bin/python -m pip freeze --all > "$run/packages-pip.txt"
