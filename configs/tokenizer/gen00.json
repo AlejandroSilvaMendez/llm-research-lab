@@ -1,0 +1,24 @@
+{
+  "dataset_id": "DATASET-0001",
+  "dataset_path": "datasets/data-engine/DATASET-0001",
+  "published_manifest": "docs/reports/data/dataset-0001.manifest.json",
+  "corpus_logical_sha256": "b8c163ca96652ba32c833d2c91f607f156c0b52237e8eff07de673e9c7537798",
+  "vocab_sizes": [
+    4096,
+    8192,
+    16384
+  ],
+  "min_frequency": 2,
+  "batch_size": 128,
+  "rayon_threads": 4,
+  "embedding_dimensions": [
+    128,
+    192,
+    256
+  ],
+  "reference_contexts": [
+    256,
+    512,
+    1024
+  ]
+}
