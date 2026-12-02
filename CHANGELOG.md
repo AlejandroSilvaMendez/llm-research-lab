@@ -4,6 +4,7 @@
 
 - Preparación de la reanudación administrativa de WSL 2 y Ubuntu 24.04 con UAC, logs locales y registro del punto de reinicio.
 - Verificación de Ubuntu 24.04 en WSL 2 y preparación de las dependencias APT para el laboratorio AMD.
+- Validación del entrenamiento AMD en FP32, FP16 mixto y BF16 mixto, benchmarks CPU/GPU y registro de las versiones exactas.
 
 - Constitución de llm-research-lab, protocolo experimental y registros de arquitectura.
 - Auditoría Windows y selección documentada de una combinación WSL, AMD y PyTorch.

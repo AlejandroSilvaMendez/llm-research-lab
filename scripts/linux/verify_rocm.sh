@@ -11,7 +11,8 @@ fi
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 gpu_name="${LLM_LAB_GPU_NAME:-Radeon RX 9060 XT}"
-export PATH="/opt/rocm/bin:$PATH"
+export PATH="/opt/rocm-7.2.1/bin:$PATH"
+export LD_LIBRARY_PATH="/opt/rocm-7.2.1/lib:/opt/rocm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export HSA_ENABLE_DXG_DETECTION=1
 
 fail() { printf 'FAIL %s\n' "$*" >&2; exit 1; }

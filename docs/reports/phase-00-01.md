@@ -2,6 +2,8 @@
 
 Fecha de ejecución 2026-12-02, hora de Los Ángeles. Repositorio local `llm-research-lab`.
 
+Este informe conserva la auditoría inicial. La [validación AMD posterior](phase-01-resume.md) registra la aceptación de FASE 01.
+
 ## Estado general
 
 | Fase | Estado | Criterio |

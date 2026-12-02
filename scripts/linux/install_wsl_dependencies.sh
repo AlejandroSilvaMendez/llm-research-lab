@@ -50,17 +50,20 @@ printf '%s  %s\n' 3ed9526719290cd8f590150dad8ea0f234fa779bea6a4c9a8449d7ae6b8cfb
     "$bridge" | sha256sum -c -
 apt_install "$stage/$registration"
 apt-get update
-apt-cache policy rocm-hip-runtime rocminfo
-for package in rocm-hip-runtime rocminfo; do
-    apt-cache madison "$package" | awk -F '|' '
+packages=(rocm-hip-runtime rocminfo miopen-hip hipblas hipblaslt hipfft hiprand
+          hipsolver hipsparse hipsparselt rccl rocblas rocsolver roctracer)
+versions=()
+apt-cache policy "${packages[@]}"
+for package in "${packages[@]}"; do
+    version="$(apt-cache madison "$package" | awk -F '|' '
         $3 ~ /https:\/\/repo\.radeon\.com\/rocm\/apt\/7\.2\.1 / && !found {
             gsub(/^[ \t]+|[ \t]+$/, "", $2)
             print $2
             found = 1
         }
         END { exit !found }
-    ' > "$stage/$package.version"
+    ')"
+    versions+=("$package=$version")
 done
-apt_install "rocm-hip-runtime=$(cat "$stage/rocm-hip-runtime.version")" \
-    "rocminfo=$(cat "$stage/rocminfo.version")" "$stage/$bridge"
+apt_install "${versions[@]}" "$stage/$bridge"
 ldconfig

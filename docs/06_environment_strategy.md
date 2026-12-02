@@ -41,33 +41,14 @@ Código en `src/`, `scripts/` y `tests/`. Documentación y resultados revisados 
 
 ## Instalar el espacio de usuario AMD
 
-Revisa la [matriz](research/amd-wsl-compatibility.md) y comprueba el puente del host antes de instalar. Los comandos se ejecutan en la nueva distribución Ubuntu 24.04. Si hay una instalación ROCm previa, inventaría primero sus repositorios y paquetes. Este procedimiento instala librerías en Ubuntu y conserva el controlador de Windows.
+Revisa la [matriz](research/amd-wsl-compatibility.md) y comprueba el puente del host antes de instalar. Si hay una instalación ROCm previa, inventaría primero sus repositorios y paquetes. Desde el checkout de Ubuntu, ejecuta el instalador administrativo con registro y conserva su código de salida:
 
 ```bash
-cd "$HOME/src/llm-research-lab"
-(
-  set -euo pipefail
-  test -c /dev/dxg
-  test -r /usr/lib/wsl/lib/libdxcore.so
-  stage="$(mktemp -d "$PWD/tmp/amd.XXXXXXXX")"
-  curl -fL -o "$stage/amdgpu-install_7.2.1.70201-1_all.deb" \
-    https://repo.radeon.com/amdgpu-install/7.2.1/ubuntu/noble/amdgpu-install_7.2.1.70201-1_all.deb
-  curl -fL -o "$stage/rocdxg-roct_1.2.0_amd64.deb" \
-    https://github.com/ROCm/librocdxg/releases/download/v1.2.0/rocdxg-roct_1.2.0_amd64.deb
-  printf '%s  %s\n' \
-    3ed9526719290cd8f590150dad8ea0f234fa779bea6a4c9a8449d7ae6b8cfb6e \
-    "$stage/rocdxg-roct_1.2.0_amd64.deb" | sha256sum -c -
-  sudo apt install "$stage/amdgpu-install_7.2.1.70201-1_all.deb"
-  sudo apt update
-  apt-cache policy rocm-hip-runtime rocminfo
-  apt-get -s install rocm-hip-runtime rocminfo
-  sudo apt install rocm-hip-runtime rocminfo
-  sudo apt install "$stage/rocdxg-roct_1.2.0_amd64.deb"
-  sudo ldconfig
-)
+set -o pipefail
+sudo bash scripts/linux/install_wsl_dependencies.sh rocm 2>&1 | tee "logs/rocm-install-$(date -u +%Y%m%dT%H%M%SZ).log"
 ```
 
-Durante la revisión de APT confirma que ROCm procede del repositorio 7.2.1 y que el plan conserva el kernel y los controladores existentes. Usa solo la sección de alta del repositorio y paquetes de runtime de la guía AMD. Conserva las descargas en `tmp/` hasta registrarlas y limpiar el espacio con autorización. [AMD · alta del repositorio](https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.2.1/install/quick-start.html) · [AMD · paquetes de runtime](https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.2.1/install/install-methods/package-manager/package-manager-ubuntu.html#rocm-runtime-packages) · [Guía Radeon WSL](https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/wsl/howto_wsl.html).
+El script comprueba DXCore y `/dev/dxg`, verifica el digest del puente y simula cada instalación. Selecciona versiones del repositorio de ROCm 7.2.1 y conserva el controlador de Windows. [AMD · alta del repositorio](https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.2.1/install/quick-start.html) · [AMD · paquetes de runtime](https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.2.1/install/install-methods/package-manager/package-manager-ubuntu.html#rocm-runtime-packages) · [Guía Radeon WSL](https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/wsl/howto_wsl.html).
 
 La variable de detección es la opción oficial de AMD para este runtime. Si `rocminfo` falla, registra el error y verifica primero el driver del host y el puente. Solicita autorización antes de cualquier cambio al driver Windows. Tras revisar el presupuesto del equipo, ejecuta en este orden:
 
@@ -75,9 +56,10 @@ La variable de detección es la opción oficial de AMD para este runtime. Si `ro
 (
   set -euo pipefail
   export HSA_ENABLE_DXG_DETECTION=1
+  export LD_LIBRARY_PATH="/opt/rocm-7.2.1/lib:/opt/rocm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
   run="$(mktemp -d "$PWD/artifacts/wsl.XXXXXXXX")"
   bash scripts/linux/verify_rocm.sh --runtime-only | tee "$run/rocminfo.log"
-  bash scripts/linux/setup_environment.sh --with-rocm-wheel
+  .venv/bin/python -m pip install --require-virtualenv -r configs/environment/wsl-rocm.lock.txt
   bash scripts/linux/verify_rocm.sh | tee "$run/pytorch.log"
   .venv/bin/python scripts/diagnostics/system_report.py --output "$run/system.json"
   .venv/bin/python scripts/diagnostics/gpu_smoke_test.py | tee "$run/smoke.jsonl"
@@ -100,7 +82,7 @@ Detente si un paso falla y registra el error al formular la hipótesis. Tras val
 | Opcional | CMake si hay compilación, validación de tipos si crece una API, PyYAML si se necesita formato YAML, TensorBoard si aparecen series de entrenamiento. |
 | Futura | Datasets, PyArrow, Polars, zstandard y tqdm para procesamiento, Tokenizers en la fase de tokenización y SafeTensors al definir persistencia de modelos. |
 
-El entorno CPU validado está fijado en [windows-cpu.lock.txt](../configs/environment/windows-cpu.lock.txt). `base-wsl.in` usa pins candidatos y `pytorch-rocm.in` referencias AMD. El lock completo WSL queda pendiente de una instalación y ejecución exitosas. La prueba Windows reutilizó el Python 3.12.16 incluido en Codex. Para reproducirla con ese intérprete o un Python x64 equivalente:
+El entorno WSL resuelto está fijado en [wsl-rocm.lock.txt](../configs/environment/wsl-rocm.lock.txt), con los hashes de los wheels AMD. El entorno CPU validado está fijado en [windows-cpu.lock.txt](../configs/environment/windows-cpu.lock.txt). La prueba Windows reutilizó el Python 3.12.16 incluido en Codex. Para reproducirla con ese intérprete o un Python x64 equivalente:
 
 ```powershell
 & $python312 -m venv .venv-windows

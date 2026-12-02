@@ -85,13 +85,13 @@ def training_check(torch, device, dtype):
         autocast = torch.autocast(device.type, dtype=dtype) if mixed else nullcontext()
         with autocast:
             logits = model(inputs)
-            check_device(logits, device)
-            require(logits.dtype == dtype, f"Expected {dtype} logits; got {logits.dtype}")
-            loss = functional.cross_entropy(logits, labels)
+        check_device(logits, device)
+        require(logits.dtype == dtype, f"Expected {dtype} logits; got {logits.dtype}")
+        # ROCm autocast may leave cross-entropy in reduced precision. Compute the loss in FP32.
+        loss = functional.cross_entropy(logits.float(), labels)
         check_device(loss, device)
-        torch.testing.assert_close(
-            loss.detach(), functional.cross_entropy(logits.detach().float(), labels)
-        )
+        reference = functional.cross_entropy(logits.detach().float().cpu(), labels.cpu())
+        torch.testing.assert_close(loss.detach().cpu(), reference)
         value = loss.item()
         require(math.isfinite(value), "Non-finite loss")
         losses.append(value)
