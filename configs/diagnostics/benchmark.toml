@@ -1,0 +1,5 @@
+seed = 20261202
+repeats = 5
+matrix_size = 512
+batches = [1, 4]
+sequence_lengths = [32, 128]

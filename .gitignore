@@ -1,0 +1,34 @@
+# Local environments and caches
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets/
+
+# Local research data and output
+/datasets/
+/checkpoints/
+/artifacts/
+/logs/
+/tmp/
+/experiments/runs/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.parquet
+*.arrow
+*.jsonl
+*.vhdx

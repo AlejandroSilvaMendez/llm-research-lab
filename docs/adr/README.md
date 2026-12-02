@@ -1,0 +1,5 @@
+# Decisiones de arquitectura
+
+Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguridad operativa, datos o interfaces. Registra contexto, fecha, estado, alternativas, decisión, consecuencias y condición de revisión. Una decisión reemplazada se enlaza con su sucesora.
+
+- [0001 · Código inicial, entorno de entrenamiento y respaldo CPU](0001-local-lab.md)

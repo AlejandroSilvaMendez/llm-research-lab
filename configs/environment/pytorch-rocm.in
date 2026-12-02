@@ -1,0 +1,4 @@
+# AMD Radeon 7.2.1 production wheel for Ubuntu 24.04 x86_64 and CPython 3.12.
+# WSL runtime and hardware validation are pending.
+torch @ https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.1/torch-2.9.1%2Brocm7.2.1.lw.gitff65f5bc-cp312-cp312-linux_x86_64.whl
+triton @ https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.1/triton-3.5.1%2Brocm7.2.1.gita272dfa8-cp312-cp312-linux_x86_64.whl

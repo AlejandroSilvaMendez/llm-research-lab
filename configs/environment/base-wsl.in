@@ -1,0 +1,6 @@
+# Candidate pins, verified in the Windows CPU environment only.
+filelock==4.2.4
+numpy==2.5.5
+psutil==7.2.2
+pytest==9.2.0
+ruff==0.17.6
