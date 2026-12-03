@@ -57,8 +57,11 @@ def listing(root):
     return sorted(path for path in root.iterdir() if path.name.startswith(PREFIX))
 
 
-def save(root, step, state, fingerprint, *, keep_last):
-    """Write into a temporary directory, flush, verify and rename. Then apply retention."""
+def save(root, step, state, fingerprint, *, keep_last, provenance=None):
+    """Write into a temporary directory, flush, verify and rename. Then apply retention.
+
+    `fingerprint` decides compatibility on resume; `provenance` is informational only.
+    """
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     final = root / name_for(step)
@@ -76,6 +79,7 @@ def save(root, step, state, fingerprint, *, keep_last):
             "state_sha256": sha256_file(staging / "state.pt"),
             "counters": state["counters"],
             "fingerprint": fingerprint,
+            "provenance": provenance or {},
         }
         (staging / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"

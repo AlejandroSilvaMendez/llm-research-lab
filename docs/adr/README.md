@@ -7,3 +7,4 @@ Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguri
 - [0003 · Tokenizador byte-level BPE](0003-byte-bpe.md)
 - [0004 · Decoder GEN-00](0004-decoder.md)
 - [0005 · Motor de preentrenamiento local](0005-training-engine.md)
+- [0006 · Endurecimiento tras la auditoría FASE 05.5](0006-audit-hardening.md)

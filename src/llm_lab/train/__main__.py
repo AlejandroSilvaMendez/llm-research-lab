@@ -37,6 +37,16 @@ def require_corpus_authorization(manifest, value):
         )
 
 
+def require_thermal_protection(manifest, device, config, telemetry):
+    """A GPU run on corpus data cannot start without enforced temperature telemetry."""
+    if manifest["kind"] != "corpus" or device != "gpu":
+        return
+    if not config.safety.require_telemetry or not telemetry:
+        raise ValueError(
+            "GPU training on corpus data requires safety.require_telemetry and --telemetry"
+        )
+
+
 def create_run(args):
     run = RunDirectory(args.run_dir)
     if run.run_file.exists():
@@ -64,10 +74,11 @@ def run_settings(run, args):
     config = TrainConfig.from_dict(settings["config"]).with_limits(
         max_steps=args.max_steps, max_seconds=args.max_seconds
     )
+    manifest = verify_cache(settings["cache"])
     require_corpus_authorization(
-        verify_cache(settings["cache"]),
-        args.authorize_corpus_training or settings["corpus_authorization"],
+        manifest, args.authorize_corpus_training or settings["corpus_authorization"]
     )
+    require_thermal_protection(manifest, settings["device"], config, args.telemetry)
     return settings, config
 
 
@@ -89,7 +100,12 @@ def execute(run, args, *, resume):
                     {"pid": os.getpid(), "session_id": os.getsid(0)},
                 )
                 trainer = Trainer(
-                    run, config, settings["cache"], settings["device"], telemetry=args.telemetry
+                    run,
+                    config,
+                    settings["cache"],
+                    settings["device"],
+                    telemetry=args.telemetry,
+                    allow_code_change=getattr(args, "allow_code_change", False),
                 )
                 trainer.fit(resume=resume)
             finally:
@@ -101,7 +117,19 @@ def execute(run, args, *, resume):
 
 
 def launch(run, args, *, resume):
-    """Start the trainer in its own session so that it outlives the launching shell."""
+    """Start the trainer in its own session so that it outlives the launching shell.
+
+    The launch lock covers the window before the child holds the run lock, so a concurrent
+    launcher can neither clear requests nor replace the status of a starting trainer.
+    """
+    try:
+        with FileLock(run.path / "launch.lock", timeout=0):
+            return _launch(run, args, resume=resume)
+    except Timeout:
+        raise ValueError("Another launcher is starting this run") from None
+
+
+def _launch(run, args, *, resume):
     if run.active():
         raise ValueError("This run already has an active process")
     run.clear(STOP_REQUEST)
@@ -112,6 +140,8 @@ def launch(run, args, *, resume):
     command = [sys.executable, "-m", "llm_lab.train", "_execute", "--run-dir", str(run.path)]
     if resume:
         command.append("--resume")
+    if getattr(args, "allow_code_change", False):
+        command.append("--allow-code-change")
     for flag, value in (
         ("--max-steps", args.max_steps),
         ("--max-seconds", args.max_seconds),
@@ -136,7 +166,8 @@ def launch(run, args, *, resume):
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         status = run.read_status()
-        if status["state"] in ("running", "paused", "completed", "stopped"):
+        own = status.get("pid") == process.pid
+        if own and status["state"] in ("running", "paused", "completed", "stopped"):
             emit({"launched": True, "pid": process.pid, "status": status})
             return 0
         if process.poll() is not None:
@@ -148,30 +179,67 @@ def launch(run, args, *, resume):
 
 def evaluate_run(args):
     """Deterministic validation without gradients, from the newest valid checkpoint."""
-    from . import checkpoint
-    from .batching import evaluation_plan
-    from .engine import Trainer, evaluate
-
     run = RunDirectory(args.run_dir)
     settings = json.loads(run.run_file.read_text(encoding="utf-8"))
     config = TrainConfig.from_dict(settings["config"])
-    trainer = Trainer(run, config, settings["cache"], settings["device"])
-    path, _, rejected = checkpoint.latest(run.checkpoints)
-    state = checkpoint.load(path, trainer.fingerprint())
+    # The same exclusions as training: no evaluation beside an active trainer of this run,
+    # one GPU workload per checkout, and the thermal guard between batches.
+    try:
+        with run.lock():
+            compute = FileLock(ROOT / "artifacts" / "diagnostic.lock", timeout=0)
+            if settings["device"] == "gpu":
+                (ROOT / "artifacts").mkdir(exist_ok=True)
+                compute.acquire()
+            try:
+                return _evaluate_checkpoint(run, settings, config, args)
+            finally:
+                if compute.is_locked:
+                    compute.release()
+    except Timeout:
+        raise ValueError(
+            "The run has an active process or another GPU workload holds the compute lock"
+        ) from None
+
+
+def _evaluate_checkpoint(run, settings, config, args):
+    from . import checkpoint
+    from .batching import evaluation_plan
+    from .engine import EvaluationInterrupted, Trainer, evaluate
+
+    trainer = Trainer(
+        run, config, settings["cache"], settings["device"], telemetry=args.telemetry
+    )
+    blocked = trainer.thermal.check()[0]
+    if blocked:
+        raise RuntimeError(f"Evaluation refused: {blocked}")
+    path, manifest, rejected = checkpoint.latest(run.checkpoints)
+    expected = trainer.fingerprint()
+    # Evaluation updates nothing, so a code change only needs to be reported.
+    expected["code"] = manifest["fingerprint"].get("code")
+    state = checkpoint.load(path, expected)
     trainer._build()
     trainer.model.load_state_dict(state["model"])
     plan = evaluation_plan(
         trainer.validation_set, config.microbatch, config.seed, args.max_batches
     )
-    result = evaluate(
-        trainer.model,
-        trainer.validation_set,
-        plan,
-        trainer.device,
-        config.precision,
-        config.batching.pad_multiple,
-    )
-    return {"checkpoint": path.name, "rejected_newer": len(rejected), **result}
+    try:
+        result = evaluate(
+            trainer.model,
+            trainer.validation_set,
+            plan,
+            trainer.device,
+            config.precision,
+            config.batching.pad_multiple,
+            guard=lambda: trainer.thermal.check()[0],
+        )
+    except EvaluationInterrupted as interrupted:
+        raise RuntimeError(f"Evaluation stopped: {interrupted.reason}") from None
+    return {
+        "checkpoint": path.name,
+        "rejected_newer": len(rejected),
+        "code_matches_checkpoint": expected["code"] == trainer.fingerprint()["code"],
+        **result,
+    }
 
 
 def parser():
@@ -201,12 +269,15 @@ def parser():
     action.add_argument("--cache", type=Path, required=True)
     action.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     action.add_argument("--detach", action="store_true")
+    code_change = "accept a checkpoint written by different trajectory code (logged)"
     action = commands.add_parser("resume", help="continue from the newest valid checkpoint")
     run_options(action)
     action.add_argument("--detach", action="store_true")
+    action.add_argument("--allow-code-change", action="store_true", help=code_change)
     action = commands.add_parser("_execute", help=argparse.SUPPRESS)
     run_options(action)
     action.add_argument("--resume", action="store_true")
+    action.add_argument("--allow-code-change", action="store_true", help=argparse.SUPPRESS)
 
     for name, text in (
         ("status", "show state and liveness"),
@@ -222,6 +293,7 @@ def parser():
     action = commands.add_parser("evaluate", help="validation loss of a run, no updates")
     action.add_argument("--run-dir", type=Path, required=True)
     action.add_argument("--max-batches", type=int)
+    action.add_argument("--telemetry", help="CSV written by the Windows GPU sampler")
     action = commands.add_parser("dry-run", help="read and forward real batches, no updates")
     action.add_argument("--cache", type=Path, required=True)
     action.add_argument("--config", type=Path, required=True)

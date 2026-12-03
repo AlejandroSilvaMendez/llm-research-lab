@@ -147,6 +147,8 @@ class TrainConfig:
         _positive_int("microbatch", self.microbatch)
         _positive_int("accumulation", self.accumulation)
         _number("grad_clip", self.grad_clip, low_open=True)
+        if self.schedule.min_lr > self.optimizer.lr:
+            raise ValueError("schedule.min_lr cannot exceed the peak optimizer.lr")
 
     @classmethod
     def from_dict(cls, data):

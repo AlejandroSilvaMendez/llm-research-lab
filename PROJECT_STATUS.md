@@ -1,10 +1,10 @@
 # Estado de llm-research-lab
 
-Actualizado el 2 de diciembre de 2026. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 3 de diciembre de 2026 con la auditoría FASE 05.5. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 
-Construir un modelo de lenguaje general con pesos inicializados desde cero, datos trazables y evaluación reproducible. GEN-00 es el primer objetivo. Dirección técnica [aprobó FASE 04](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557) para GEN-00 experimental. FASE 05 cumple sus criterios técnicos con límites declarados y queda disponible para auditoría. FASE 06 espera autorización del propietario.
+Construir un modelo de lenguaje general con pesos inicializados desde cero, datos trazables y evaluación reproducible. GEN-00 es el primer objetivo. Dirección técnica [aprobó FASE 04](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557) para GEN-00 experimental. FASE 05 cumple sus criterios técnicos con límites declarados. La auditoría independiente FASE 05.5 corrigió 7 defectos de gravedad alta o media y emitió un **GO condicionado** para el preentrenamiento. FASE 06 espera autorización del propietario. [Informe de auditoría](docs/reports/phase-05.5-audit.md)
 
 | Fase | Estado |
 | --- | --- |
@@ -13,7 +13,8 @@ Construir un modelo de lenguaje general con pesos inicializados desde cero, dato
 | 02 · Data Engine | Aprobada por dirección técnica para investigación local GEN-00, con limitaciones |
 | 03 · Tokenizador propio | Aprobada por dirección técnica para investigación local GEN-00 ([decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/2#issuecomment-7362252814)) |
 | 04 · Transformer experimental | Aprobada por dirección técnica para GEN-00 experimental ([decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557)) |
-| 05 · Motor de entrenamiento | Criterios técnicos cumplidos, auditoría de dirección pendiente |
+| 05 · Motor de entrenamiento | Criterios técnicos cumplidos; aceptada para auditoría ([issue #4](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/4)) |
+| 05.5 · Auditoría integral | Completada por Claude Code; GO condicionado, revisión de dirección pendiente ([issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5)) |
 | 06–09 | Pendientes. FASE 06 requiere autorización explícita |
 
 La auditoría contrastó remotamente documentación, código y métricas publicadas. Las pruebas y la reconstrucción se ejecutaron en el laboratorio local. Dirección técnica no las reejecutó de forma independiente.
@@ -39,10 +40,11 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 - En FASE 03, los tres BPE hicieron round-trip íntegro en train y validation. El de 8.192 emitió 29.052.609 tokens train y 1.584.070 validation. Una segunda corrida reprodujo su JSON. El conjunto test sigue reservado. [Resultados agregados](docs/reports/tokenizer/phase-03-results.json)
 - En FASE 04 pasaron 86 pruebas CPU, Ruff y pip check. La Radeon superó paridad, causalidad, padding y 30 pasos AdamW sintéticos en FP32 y BF16, y 48 casos de benchmark en 39,5 s de carga. A contexto 512 y lote 8, el paso completo alcanzó 23,7 ktok/s en FP32 y 68,9 ktok/s en BF16, con 1,2 a 1,4 GiB reservados. GPU máxima 55 °C. [Resultados](docs/reports/model/phase-04-results.json)
 - En FASE 05 pasaron 138 pruebas, Ruff y pip check. La caché real cubre 29.083.989 transiciones train y 1.585.676 validation sin abrir test. La reanudación fue idéntica bit a bit en CPU FP32 y en dos corridas GPU cortas. El dry-run real midió 4,0 % de padding y 169 ktok/s de forward sin actualizar pesos; el paso de entrenamiento sintético alcanzó 71 ktok/s. GPU máxima 59 °C en cargas cortas. [Resultados](docs/reports/training/phase-05-results.json)
+- En FASE 05.5, 11 sondas sobre `3a42899` reprodujeron 10 defectos; tras las correcciones no se reproduce ninguno. Pasaron 164 pruebas, Ruff y pip check. La reanudación sigue idéntica bit a bit en CPU FP32 y GPU BF16 con las mismas pérdidas que FASE 05. El muestreador independiente sobrevivió al shell del agente y su parada detuvo una corrida GPU con checkpoint. Corpus, tokenizador y caché real se verificaron de forma independiente; las referencias de conteo en validation son 7,399 (unigrama) y 5,585 (bigrama) nats. [Informe](docs/reports/phase-05.5-audit.md) · [Resultados](docs/reports/audit/phase-05.5-results.json)
 - Se conservan los detalles y métricas resumidas en el [índice experimental](experiments/INDEX.md). Las fuentes completas, logs y resultados pesados se conservan en el laboratorio.
 
 ## Condiciones para la siguiente fase
 
-- FASE 06 requiere autorización nueva. La [propuesta de configuración](configs/train/gen00-pretrain.json) estima unos 18 minutos de cómputo para 6.000 pasos; el rendimiento real de entrenamiento y la calidad no se han medido.
-- Antes de la corrida larga hay que decidir cómo se mantiene el muestreador de temperatura de Windows, hacer una prueba térmica gradual y evitar la suspensión del equipo. La temperatura de CPU sigue sin medir. [Guía](docs/training.md)
+- FASE 06 requiere autorización nueva. La [propuesta de configuración](configs/train/gen00-pretrain.json) estima unos 18 minutos de cómputo para 6.000 pasos; ahora conserva los 25 checkpoints de evaluación y limita cada sesión a 2.400 s. El rendimiento real de entrenamiento y la calidad no se han medido.
+- La auditoría dejó un muestreador de temperatura independiente del agente y un [protocolo de calibración](docs/reports/phase-05.5-audit.md#protocolo-recomendado-para-la-primera-corrida-real) con prueba térmica gradual y puertas de parada. Falta evitar la suspensión del equipo durante la corrida. La temperatura de CPU sigue sin medir. [Guía](docs/training.md)
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

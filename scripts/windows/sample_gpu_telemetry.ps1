@@ -1,13 +1,40 @@
 # Read-only GPU sensor sampling through the WDDM adapter performance query (no admin rights).
+# A reading of 0 (sensor unavailable) is never written: the trainer then sees stale telemetry
+# and stops with a checkpoint. -IdentityPath records the process, its end and the reason.
+# -KeepWslDistribution holds one wsl.exe client open while sampling, so that the distribution
+# stays up when no other client is attached; it is stopped when sampling ends.
 [CmdletBinding()]
 param(
     [string]$AdapterName = 'Radeon RX 9060 XT',
     [ValidateRange(1, 21600)][int]$DurationSeconds = 60,
     [ValidateRange(200, 10000)][int]$IntervalMilliseconds = 1000,
     [string]$OutputPath,
-    [string]$StopFile
+    [string]$StopFile,
+    [string]$IdentityPath,
+    [string]$KeepWslDistribution
 )
 $ErrorActionPreference = 'Stop'
+$identity = [ordered]@{
+    pid = $PID
+    started_utc = (Get-Date).ToUniversalTime().ToString('o')
+    duration_seconds = $DurationSeconds
+    interval_ms = $IntervalMilliseconds
+    output = $OutputPath
+    stop_file = $StopFile
+    keepalive_pid = $null
+    samples = 0
+    skipped_zero_readings = 0
+    ended_utc = $null
+    end_reason = 'running'
+}
+function Write-Identity {
+    if ($IdentityPath) {
+        $temporary = "$IdentityPath.tmp"
+        ($identity | ConvertTo-Json) | Out-File -FilePath $temporary -Encoding ascii
+        Move-Item -LiteralPath $temporary -Destination $IdentityPath -Force
+    }
+}
+Write-Identity
 
 Add-Type -TypeDefinition @'
 using System;
@@ -93,25 +120,49 @@ public static class WddmSensors
 }
 '@
 
-$handles = [WddmSensors]::Find($AdapterName)
-if ($handles.Count -lt 1) { throw "No WDDM adapter matches '$AdapterName'" }
-$handle = $null
-foreach ($candidate in $handles) {
-    $probe = New-Object WddmSensors+PerfData
-    if ([WddmSensors]::Read($candidate, [ref]$probe) -and $probe.TemperatureDeciCelsius -gt 0) { $handle = $candidate; break }
-}
-if ($null -eq $handle) { throw 'The driver reports no usable temperature for this adapter' }
+$keepalive = $null
+try {
+    $handles = [WddmSensors]::Find($AdapterName)
+    if ($handles.Count -lt 1) { throw "No WDDM adapter matches '$AdapterName'" }
+    $handle = $null
+    foreach ($candidate in $handles) {
+        $probe = New-Object WddmSensors+PerfData
+        if ([WddmSensors]::Read($candidate, [ref]$probe) -and $probe.TemperatureDeciCelsius -gt 0) { $handle = $candidate; break }
+    }
+    if ($null -eq $handle) { throw 'The driver reports no usable temperature for this adapter' }
 
-if ($OutputPath) { 'utc,temperature_c,fan_rpm,power_percent,memory_mhz' | Out-File -FilePath $OutputPath -Encoding ascii }
-$deadline = (Get-Date).AddSeconds($DurationSeconds)
-$culture = [Globalization.CultureInfo]::InvariantCulture
-while ((Get-Date) -lt $deadline) {
-    if ($StopFile -and (Test-Path -LiteralPath $StopFile)) { break }
-    $sample = New-Object WddmSensors+PerfData
-    if (-not [WddmSensors]::Read($handle, [ref]$sample)) { throw 'Sensor query failed' }
-    $line = [string]::Format($culture, '{0},{1:F1},{2},{3:F1},{4:F0}',
-        (Get-Date).ToUniversalTime().ToString('o'), ($sample.TemperatureDeciCelsius / 10.0), $sample.FanRpm,
-        ($sample.PowerTenthsPercent / 10.0), ($sample.MemoryFrequency / 1e6))
-    if ($OutputPath) { $line | Out-File -FilePath $OutputPath -Encoding ascii -Append } else { $line }
-    Start-Sleep -Milliseconds $IntervalMilliseconds
+    if ($KeepWslDistribution) {
+        # Bounded: the client exits on its own shortly after the sampling deadline.
+        $keepalive = Start-Process -FilePath 'wsl.exe' -WindowStyle Hidden -PassThru -ArgumentList @(
+            '-d', $KeepWslDistribution, '-e', 'sleep', [string]($DurationSeconds + 60))
+        $identity.keepalive_pid = $keepalive.Id
+        Write-Identity
+    }
+    if ($OutputPath) { 'utc,temperature_c,fan_rpm,power_percent,memory_mhz' | Out-File -FilePath $OutputPath -Encoding ascii }
+    $deadline = (Get-Date).AddSeconds($DurationSeconds)
+    $culture = [Globalization.CultureInfo]::InvariantCulture
+    $identity.end_reason = 'duration'
+    while ((Get-Date) -lt $deadline) {
+        if ($StopFile -and (Test-Path -LiteralPath $StopFile)) { $identity.end_reason = 'stop_file'; break }
+        $sample = New-Object WddmSensors+PerfData
+        if (-not [WddmSensors]::Read($handle, [ref]$sample)) { throw 'Sensor query failed' }
+        if ($sample.TemperatureDeciCelsius -le 0) {
+            $identity.skipped_zero_readings++
+        } else {
+            $line = [string]::Format($culture, '{0},{1:F1},{2},{3:F1},{4:F0}',
+                (Get-Date).ToUniversalTime().ToString('o'), ($sample.TemperatureDeciCelsius / 10.0), $sample.FanRpm,
+                ($sample.PowerTenthsPercent / 10.0), ($sample.MemoryFrequency / 1e6))
+            # One call per complete line keeps partial lines to the very end of the file.
+            if ($OutputPath) { [IO.File]::AppendAllText($OutputPath, "$line`r`n", [Text.Encoding]::ASCII) } else { $line }
+            $identity.samples++
+        }
+        Start-Sleep -Milliseconds $IntervalMilliseconds
+    }
+} catch {
+    $identity.end_reason = "error: $($_.Exception.Message)"
+    throw
+} finally {
+    if ($keepalive -and -not $keepalive.HasExited) { Stop-Process -Id $keepalive.Id -Force -ErrorAction SilentlyContinue }
+    $identity.ended_utc = (Get-Date).ToUniversalTime().ToString('o')
+    Write-Identity
 }

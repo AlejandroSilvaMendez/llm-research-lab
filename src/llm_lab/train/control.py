@@ -1,6 +1,7 @@
 """Run directory, logs, status, stop and pause requests, signals and thermal input."""
 
 import json
+import math
 import os
 import signal
 import time
@@ -11,6 +12,8 @@ from filelock import FileLock, Timeout
 
 STOP_REQUEST = "stop.request"
 PAUSE_REQUEST = "pause.request"
+# A powered GPU cannot read below this; WDDM reports 0 when the sensor is unavailable.
+MIN_PLAUSIBLE_C = 5.0
 
 
 def utc_now():
@@ -109,12 +112,18 @@ class Thermal:
         self.clock = clock
 
     def latest(self):
-        if self.path is None or not self.path.is_file():
+        """Newest complete sample, or None. Read errors count as missing telemetry."""
+        if self.path is None:
             return None
-        with self.path.open("rb") as stream:
-            stream.seek(0, os.SEEK_END)
-            stream.seek(max(0, stream.tell() - 4096))
-            lines = stream.read().decode("ascii", errors="replace").splitlines()
+        try:
+            if not self.path.is_file():
+                return None
+            with self.path.open("rb") as stream:
+                stream.seek(0, os.SEEK_END)
+                stream.seek(max(0, stream.tell() - 4096))
+                lines = stream.read().decode("ascii", errors="replace").splitlines()
+        except OSError:
+            return None
         for line in reversed(lines):
             parts = line.split(",")
             if len(parts) != 5:
@@ -129,9 +138,20 @@ class Thermal:
         return None
 
     def check(self):
-        """Return (stop reason or None, latest fresh temperature or None)."""
+        """Return (stop reason or None, latest fresh temperature or None).
+
+        The newest sample decides. A non-finite value or one below MIN_PLAUSIBLE_C (the driver
+        reports 0 when the sensor is unavailable) is not a valid reading: it counts as missing
+        telemetry and never hides behind an older sample. Any finite reading at or above the
+        limit stops, however implausible.
+        """
         sample = self.latest()
-        fresh = sample is not None and -self.stale_s <= sample["age_s"] <= self.stale_s
+        fresh = (
+            sample is not None
+            and -self.stale_s <= sample["age_s"] <= self.stale_s
+            and math.isfinite(sample["gpu_c"])
+            and sample["gpu_c"] >= MIN_PLAUSIBLE_C
+        )
         if not fresh:
             return ("telemetry_unavailable" if self.required else None), None
         if sample["gpu_c"] >= self.maximum_c:

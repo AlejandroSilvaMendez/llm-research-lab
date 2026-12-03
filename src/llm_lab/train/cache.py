@@ -81,8 +81,12 @@ class SplitWriter:
         }
 
 
-def write_cache(output, splits, *, vocab_size, kind, provenance):
-    """Publish a cache atomically. `splits` maps a split to an iterable of (key, ids)."""
+def write_cache(output, splits, *, vocab_size, kind, provenance, validate=None):
+    """Publish a cache atomically. `splits` maps a split to an iterable of (key, ids).
+
+    `validate(manifest)` runs on the staged cache and may raise; the cache is published only
+    after every check has passed.
+    """
     _require_little_endian()
     output = Path(output)
     if output.exists():
@@ -115,6 +119,8 @@ def write_cache(output, splits, *, vocab_size, kind, provenance):
             # Linux / WSL reports ru_maxrss in KiB.
             "process_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
         }
+        if validate is not None:
+            validate(manifest)
         _write_json(staging / "manifest.json", manifest)
         (staging / COMPLETE).write_text(sha256_file(staging / "manifest.json") + "\n")
         staging.rename(output)
@@ -183,25 +189,45 @@ def build_fixture(output, *, seed=20261202, train=400, validation=40, vocab_size
     return write_cache(output, splits, vocab_size=vocab_size, kind="fixture", provenance=provenance)
 
 
+def _held_out(name):
+    parts = Path(str(name)).parts
+    return "test" in parts[:-1] and str(name).endswith(".parquet")
+
+
 def build_corpus(output, tokenizer_config, artifact, model_config):
-    """Tokenize approved train and validation documents. Held-out files are never opened."""
+    """Tokenize approved train and validation documents. Held-out files are never opened.
+
+    Two guards cover the build. PyArrow opens Parquet files in C++, which Python audit hooks
+    never see, so the storage reader itself is wrapped; the audit hook still catches any
+    Python-level open. Attempts raise PermissionError and are counted.
+    """
+    from llm_lab.data import storage
+
     attempts = []
     guard = {"active": True}
 
     def audit(event, arguments):
-        if guard["active"] and event == "open":
-            name = str(arguments[0])
-            if "/test/" in name and name.endswith(".parquet"):
-                attempts.append(name)
-                raise PermissionError("Held-out shard access is forbidden")
+        if guard["active"] and event == "open" and _held_out(arguments[0]):
+            attempts.append(str(arguments[0]))
+            raise PermissionError("Held-out shard access is forbidden")
+
+    reader = storage.parquet_documents
+
+    def guarded_reader(path, *args, **kwargs):
+        if guard["active"] and _held_out(path):
+            attempts.append(str(path))
+            raise PermissionError("Held-out shard access is forbidden")
+        return reader(path, *args, **kwargs)
 
     # Integrity checks cover only train and validation files. Audit hooks cannot be removed,
     # so the guard is switched off when the build ends.
     sys.addaudithook(audit)
+    storage.parquet_documents = guarded_reader
     try:
         manifest = _build_corpus(output, tokenizer_config, artifact, model_config)
     finally:
         guard["active"] = False
+        storage.parquet_documents = reader
     return {**manifest, "held_out_files_opened": len(attempts)}
 
 
@@ -246,16 +272,20 @@ def _build_corpus(output, tokenizer_config, artifact, model_config):
         "git_commit": git("rev-parse", "HEAD"),
         "git_dirty": bool(git("status", "--porcelain")),
     }
+    def validate(manifest):
+        # Runs before publication: a cache that fails here never becomes COMPLETE.
+        for split in SPLITS:
+            if manifest["splits"][split]["documents"] != corpus.row_count(split):
+                raise ValueError(f"Cache did not consume every {split} document")
+        if manifest["splits"]["train"]["order_sha256"] != metadata["train_order_sha256"]:
+            raise ValueError("Cached train order differs from the tokenizer fitting order")
+
     manifest = write_cache(
         output,
         {split: rows(split) for split in SPLITS},
         vocab_size=tokenizer.vocab_size,
         kind="corpus",
         provenance=provenance,
+        validate=validate,
     )
-    for split in SPLITS:
-        if manifest["splits"][split]["documents"] != corpus.row_count(split):
-            raise ValueError(f"Cache did not consume every {split} document")
-    if manifest["splits"]["train"]["order_sha256"] != metadata["train_order_sha256"]:
-        raise ValueError("Cached train order differs from the tokenizer fitting order")
     return {**manifest, "documents_and_content_tokens_by_language": languages}

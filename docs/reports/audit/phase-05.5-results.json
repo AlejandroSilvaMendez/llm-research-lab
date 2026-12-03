@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "phase": "05.5",
+  "issue": "https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5",
+  "base_commit": "3a42899ca8d75d30bf5bc46965d46acfefbf08dc",
+  "verdict": "GO condicionado: autorización de FASE 06, muestreador independiente y protocolo de calibración térmica",
+  "constraints": {
+    "corpus_weight_updates": 0,
+    "test_documents_opened": 0,
+    "external_weights": 0,
+    "new_dependencies": 0,
+    "recurring_tasks": 0,
+    "gpu_load_seconds_approx": 90
+  },
+  "tests": {
+    "pytest_passed": 164,
+    "previous": 138,
+    "new": 26,
+    "ruff": "clean",
+    "pip_check": "clean in both environments"
+  },
+  "probes_before": {
+    "git_commit": "3a42899ca8d75d30bf5bc46965d46acfefbf08dc",
+    "tracked_code_changed": false,
+    "results": {
+      "F01_thermal_nan_accepted_as_fresh": {
+        "reproduced": true,
+        "detail": "check() with nan -> (None, nan)"
+      },
+      "F02_thermal_zero_accepted_as_fresh": {
+        "reproduced": true,
+        "detail": "check() with 0.0 -> (None, 0.0)"
+      },
+      "F03_thermal_io_error_crashes_the_run": {
+        "reproduced": true,
+        "detail": "check() raised OSError(5, 'Input/output error'); the run would fail without a checkpoint"
+      },
+      "F04_non_finite_state_checkpointed_as_valid": {
+        "reproduced": true,
+        "detail": "fit raised TrainingAbort: non_finite_loss: loss=nan; verified checkpoints with NaN weights: ['step-000000002']"
+      },
+      "F05_evaluation_does_not_check_thermal_limits": {
+        "reproduced": true,
+        "detail": "reason=max_steps; evaluations completed while hot: 1"
+      },
+      "F06_standalone_evaluation_ignores_run_and_compute_locks": {
+        "reproduced": true,
+        "detail": "evaluate while another process holds run.lock -> exit 0"
+      },
+      "F07_checkpoint_fingerprint_ignores_trajectory_code": {
+        "reproduced": true,
+        "detail": "fingerprint keys: ['cache', 'device_type', 'model', 'training', 'versions']"
+      },
+      "F08_min_lr_above_peak_accepted": {
+        "reproduced": true,
+        "detail": "accepted; lr rises after warmup: [0.0003333333333333333, 0.08665943020270084, 0.998200545526992]"
+      },
+      "F09_concurrent_launch_reports_wrong_process": {
+        "reproduced": false,
+        "detail": "exit codes [1, 1, 0]; launchers claiming success with PIDs [21321]; trainer PID 21321; errors []"
+      }
+    },
+    "corpus": {
+      "F10_test_guard_does_not_see_pyarrow_opens": {
+        "reproduced": true,
+        "detail": "test rows read through PyArrow: 1; reported held_out_files_opened=0"
+      },
+      "F11_cache_published_before_validation": {
+        "reproduced": true,
+        "detail": "build raised: Cache did not consume every train document; cache left published and verifiable: True"
+      }
+    }
+  },
+  "probes_after": {
+    "git_commit": "3a42899ca8d75d30bf5bc46965d46acfefbf08dc",
+    "tracked_code_changed": true,
+    "results": {
+      "F01_thermal_nan_accepted_as_fresh": {
+        "reproduced": false,
+        "detail": "check() with nan -> ('telemetry_unavailable', None)"
+      },
+      "F02_thermal_zero_accepted_as_fresh": {
+        "reproduced": false,
+        "detail": "check() with 0.0 -> ('telemetry_unavailable', None)"
+      },
+      "F03_thermal_io_error_crashes_the_run": {
+        "reproduced": false,
+        "detail": "check() -> ('telemetry_unavailable', None)"
+      },
+      "F04_non_finite_state_checkpointed_as_valid": {
+        "reproduced": false,
+        "detail": "fit raised TrainingAbort: non_finite_state: refusing to checkpoint ['embedding.weight']; verified checkpoints with NaN weights: []"
+      },
+      "F05_evaluation_does_not_check_thermal_limits": {
+        "reproduced": false,
+        "detail": "reason=thermal_limit; evaluations completed while hot: 0"
+      },
+      "F06_standalone_evaluation_ignores_run_and_compute_locks": {
+        "reproduced": false,
+        "detail": "evaluate while another process holds run.lock -> exit 1"
+      },
+      "F07_checkpoint_fingerprint_ignores_trajectory_code": {
+        "reproduced": false,
+        "detail": "fingerprint keys: ['cache', 'code', 'device_type', 'model', 'training', 'versions']"
+      },
+      "F08_min_lr_above_peak_accepted": {
+        "reproduced": false,
+        "detail": "rejected: schedule.min_lr cannot exceed the peak optimizer.lr"
+      },
+      "F09_concurrent_launch_reports_wrong_process": {
+        "reproduced": false,
+        "detail": "exit codes [0, 1, 1]; launchers claiming success with PIDs [24002]; trainer PID 24002; errors ['train: ValueError: Another launcher is starting this run', 'train: ValueError: Another launcher is starting this run']"
+      }
+    },
+    "corpus": {
+      "F10_test_guard_does_not_see_pyarrow_opens": {
+        "reproduced": false,
+        "detail": "blocked: Held-out shard access is forbidden"
+      },
+      "F11_cache_published_before_validation": {
+        "reproduced": false,
+        "detail": "build raised: Cache did not consume every train document; cache left published and verifiable: False"
+      }
+    }
+  },
+  "EXP-AUDIT-055-01_resume_cpu": {
+    "device": "cpu",
+    "precision": "fp32",
+    "data": "synthetic fixture documents",
+    "steps": 6,
+    "interrupted_after": 3,
+    "microbatch": 2,
+    "accumulation": 2,
+    "bitwise_equal": true,
+    "max_state_difference": {
+      "model": 0.0,
+      "optimizer": 0.0,
+      "schedule": 0.0,
+      "sampler": 0.0,
+      "rng": 0.0
+    },
+    "max_loss_difference": 0.0,
+    "epochs_crossed": 2,
+    "first_loss": 9.061884883266167,
+    "last_loss": 8.634396563707048,
+    "median_step_seconds": 0.2198417529998551,
+    "input_tokens_per_s": 4084.756365641753,
+    "peak_reserved_bytes": null,
+    "max_gpu_c": null,
+    "process_wall_seconds": {
+      "continuous": 4.128850503000649,
+      "interrupted_and_resumed": 5.8803609930000675
+    }
+  },
+  "EXP-AUDIT-055-02_resume_gpu_bf16": {
+    "device": "gpu",
+    "precision": "bf16",
+    "data": "synthetic fixture documents",
+    "steps": 40,
+    "interrupted_after": 20,
+    "microbatch": 8,
+    "accumulation": 2,
+    "bitwise_equal": true,
+    "max_state_difference": {
+      "model": 0.0,
+      "optimizer": 0.0,
+      "schedule": 0.0,
+      "sampler": 0.0,
+      "rng": 0.0
+    },
+    "max_loss_difference": 0.0,
+    "epochs_crossed": 1,
+    "first_loss": 9.067324087744662,
+    "last_loss": 8.257251877185373,
+    "median_step_seconds": 0.0724591739999596,
+    "input_tokens_per_s": 58464.8060817411,
+    "peak_reserved_bytes": 1639972864,
+    "max_gpu_c": 45.0,
+    "process_wall_seconds": {
+      "continuous": 9.067925678000393,
+      "interrupted_and_resumed": 13.967048962000263
+    }
+  },
+  "EXP-AUDIT-055-03_sensor_loss": {
+    "backend": "hip",
+    "precision": "bf16",
+    "data": "synthetic fixture documents",
+    "sampler_parent": "WmiPrvSE.exe",
+    "sampler_in_job_object": false,
+    "agent_shell_in_job_object": true,
+    "sensor_stop_utc": "2026-12-03T02:06:00Z",
+    "run_end_state": "stopped",
+    "run_end_reason": "telemetry_unavailable",
+    "final_step": 710,
+    "seconds_from_sensor_stop_to_exit": 31,
+    "checkpoints": [
+      "step-000000000",
+      "step-000000500",
+      "step-000000710"
+    ],
+    "max_gpu_c": 54.0,
+    "wsl_keepalive_closed_on_stop": true
+  },
+  "EXP-AUDIT-055-04_data": {
+    "corpus": {
+      "dataset_id": "DATASET-0001",
+      "logical_sha256": "b8c163ca96652ba32c833d2c91f607f156c0b52237e8eff07de673e9c7537798",
+      "shards_checked": {
+        "test": 2,
+        "train": 21,
+        "validation": 2
+      },
+      "manifest_sha256": "c2601b7f5af2ebcc8754345a86d251c6e53a431a90554cbb1355be28e596bcf6",
+      "test_access": "opaque file checksum only; no reading of documents"
+    },
+    "tokenizer_sha256": "b87a13c52362d90ccb2d14744083c531458127a027c491e100ca9b6bc919c8c4",
+    "tokenizer_sha256_matches": true,
+    "utf8_prefix_probe": {
+      "prefix_cuts": 48,
+      "prefixes_decoding_to_replacement_char": 15,
+      "note": "authored strings; whole sequences round-trip exactly"
+    },
+    "cache": {
+      "kind": "corpus",
+      "provenance_matches": {
+        "tokenizer": true,
+        "corpus": true,
+        "train_order": true
+      },
+      "build_git_commit": "c9970372cbd42fdf33b5673d067c0911409e618c",
+      "build_git_dirty": false,
+      "splits": {
+        "train": {
+          "documents": 31380,
+          "stored_tokens": 29115369,
+          "transitions": 29083989,
+          "distinct_documents": 31380,
+          "length_p50_p90_p99_max": [
+            501,
+            1945,
+            7217,
+            36758
+          ],
+          "bos_at_every_start": true,
+          "eos_at_every_end": true,
+          "no_control_ids_inside": true,
+          "ids_below_vocab": true,
+          "min_stored_length": 90
+        },
+        "validation": {
+          "documents": 1606,
+          "stored_tokens": 1587282,
+          "transitions": 1585676,
+          "distinct_documents": 1606,
+          "length_p50_p90_p99_max": [
+            515,
+            2100,
+            7633,
+            29515
+          ],
+          "bos_at_every_start": true,
+          "eos_at_every_end": true,
+          "no_control_ids_inside": true,
+          "ids_below_vocab": true,
+          "min_stored_length": 96
+        }
+      },
+      "validation_documents_identical_to_train": 0,
+      "validation_32gram_windows": 1534284,
+      "validation_32gram_windows_seen_in_train": 0.00808911518336892,
+      "count_baselines_nats_per_target": {
+        "uniform": 9.010913347279288,
+        "unigram_add_one": 7.399482539143521,
+        "bigram_add_one": 5.585005438550687,
+        "validation_targets": 1585676
+      }
+    }
+  },
+  "sampler_script_sha256": "da73f7a4ab71aa272f6a7d3884b553ce68246261f3ca2836ef1b59229939cabc",
+  "fase06_config_changes": {
+    "intervals.keep_last": [
+      3,
+      25
+    ],
+    "limits.max_seconds": [
+      null,
+      2400
+    ]
+  }
+}

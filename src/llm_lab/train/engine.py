@@ -1,10 +1,12 @@
 """Optimizer steps, accumulation weighted by real targets, evaluation and safe termination."""
 
 import errno
+import hashlib
 import math
 import platform
 import random
 import shutil
+import subprocess
 import time
 from contextlib import nullcontext
 from pathlib import Path
@@ -24,6 +26,16 @@ GIB = 1024**3
 GPU_NAME = "Radeon RX 9060 XT"
 # Requested terminations leave a checkpoint and may be resumed.
 COMPLETED = ("max_steps", "max_input_tokens", "max_seconds")
+PACKAGE = Path(__file__).resolve().parents[1]
+# Source files whose behavior defines the optimization trajectory. A resumed run must use the
+# same code unless the operator accepts the change explicitly.
+TRAJECTORY_SOURCES = (
+    "model/config.py",
+    "model/decoder.py",
+    "train/batching.py",
+    "train/config.py",
+    "train/engine.py",
+)
 
 
 class TrainingAbort(RuntimeError):
@@ -32,6 +44,58 @@ class TrainingAbort(RuntimeError):
     def __init__(self, reason, detail):
         super().__init__(f"{reason}: {detail}")
         self.reason = reason
+
+
+class EvaluationInterrupted(RuntimeError):
+    """A stop condition arrived during evaluation. The weights are intact and may be saved."""
+
+    def __init__(self, reason):
+        super().__init__(f"evaluation interrupted: {reason}")
+        self.reason = reason
+
+
+def code_identity():
+    state = hashlib.sha256()
+    for name in TRAJECTORY_SOURCES:
+        state.update(name.encode("ascii") + b"\0")
+        state.update((PACKAGE / name).read_bytes())
+        state.update(b"\0")
+    return {"trajectory_sha256": state.hexdigest()}
+
+
+def git_provenance():
+    """Informational: the checkout that wrote a checkpoint. Not part of compatibility."""
+
+    def git(*command):
+        return subprocess.run(
+            ["git", *command], cwd=PACKAGE, capture_output=True, text=True, timeout=10
+        )
+
+    try:
+        commit = git("rev-parse", "HEAD")
+        status = git("status", "--porcelain", "--untracked-files=no")
+    except (OSError, subprocess.SubprocessError):
+        return {"git_commit": None, "git_dirty": None}
+    if commit.returncode:
+        return {"git_commit": None, "git_dirty": None}
+    return {"git_commit": commit.stdout.strip(), "git_dirty": bool(status.stdout.strip())}
+
+
+def non_finite_tensors(named):
+    """Names of floating tensors that contain NaN or infinity."""
+    return [
+        name
+        for name, tensor in named
+        if torch.is_tensor(tensor)
+        and tensor.is_floating_point()
+        and not bool(torch.isfinite(tensor).all())
+    ]
+
+
+def optimizer_tensors(state):
+    for index, entry in state.items():
+        for key, value in entry.items():
+            yield f"optimizer.{index}.{key}", value
 
 
 def select_device(name, vram_limit_gib):
@@ -102,12 +166,17 @@ def perplexity(loss):
 
 
 @torch.inference_mode()
-def evaluate(model, fragments, plan, device, precision, pad_multiple):
+def evaluate(model, fragments, plan, device, precision, pad_multiple, guard=None):
+    """Target-weighted validation loss. `guard()` runs before every batch; a reason stops it."""
     was_training = model.training
     model.eval()
     loss_sum = targets = inputs = 0
     started = time.perf_counter()
     for indices in plan:
+        reason = guard() if guard else None
+        if reason:
+            model.train(was_training)
+            raise EvaluationInterrupted(reason)
         ids = torch.from_numpy(fragments.collate(indices, pad_multiple)).to(device)
         with autocast(device, precision):
             output = model(ids, compute_loss=True)
@@ -131,11 +200,23 @@ def evaluate(model, fragments, plan, device, precision, pad_multiple):
 
 
 class Trainer:
-    def __init__(self, run, config, cache, device_name, *, telemetry=None, model_config=None):
+    def __init__(
+        self,
+        run,
+        config,
+        cache,
+        device_name,
+        *,
+        telemetry=None,
+        model_config=None,
+        allow_code_change=False,
+    ):
         self.run = run if isinstance(run, RunDirectory) else RunDirectory(run)
         self.config = config
         self.cache = Path(cache)
         self.device_name = device_name
+        self.allow_code_change = allow_code_change
+        self.provenance = git_provenance()
         self.model_config = model_config or DecoderConfig.from_json(ROOT / config.model_config)
         self.manifest = verify_cache(self.cache)
         if self.manifest["vocab_size"] != self.model_config.vocab_size:
@@ -163,6 +244,7 @@ class Trainer:
             "cache": cache_identity(self.manifest),
             "device_type": self.device.type,
             "versions": {"torch": str(torch.__version__), "numpy": np.__version__},
+            "code": code_identity(),
         }
 
     def _build(self):
@@ -213,6 +295,11 @@ class Trainer:
         }
 
     def restore(self, state):
+        suspect = non_finite_tensors(state["model"].items()) + non_finite_tensors(
+            optimizer_tensors(state["optimizer"]["state"])
+        )
+        if suspect:
+            raise checkpoint.CheckpointError(f"Checkpoint holds non-finite values: {suspect[:5]}")
         self.model.load_state_dict(state["model"])
         self.optimizer.load_state_dict(state["optimizer"])
         self.counters = dict(state["counters"])
@@ -225,6 +312,12 @@ class Trainer:
             torch.cuda.set_rng_state(state["rng"]["cuda"], self.device)
 
     def save(self, reason):
+        # A checkpoint is a trusted resume point, so a suspect state must never become one.
+        suspect = non_finite_tensors(self.model.named_parameters()) + non_finite_tensors(
+            optimizer_tensors(self.optimizer.state_dict()["state"])
+        )
+        if suspect:
+            raise TrainingAbort("non_finite_state", f"refusing to checkpoint {suspect[:5]}")
         minimum = self.config.safety.min_free_disk_gib * GIB
         size = sum(p.numel() * p.element_size() for p in self.model.parameters()) * 3
         if shutil.disk_usage(self.run.path).free < minimum + 2 * size:
@@ -236,6 +329,7 @@ class Trainer:
             self.state(),
             self.fingerprint(),
             keep_last=self.config.intervals.keep_last,
+            provenance=self.provenance,
         )
         self.run.event(
             "checkpoint",
@@ -288,7 +382,7 @@ class Trainer:
             "cursor": self.sampler.cursor,
         }
 
-    def run_evaluation(self):
+    def run_evaluation(self, signals):
         plan = evaluation_plan(
             self.validation_set,
             self.config.microbatch,
@@ -302,7 +396,16 @@ class Trainer:
             self.device,
             self.config.precision,
             self.config.batching.pad_multiple,
+            guard=lambda: self.interruption(signals),
         )
+
+    def interruption(self, signals):
+        """Stop conditions that also apply inside an evaluation: requests, signals, heat."""
+        if signals.received:
+            return f"signal_{signals.received}"
+        if self.run.requested(STOP_REQUEST):
+            return "stop_request"
+        return self.thermal.check()[0]
 
     def stop_reason(self, signals, session_started):
         limits = self.config.limits
@@ -365,8 +468,19 @@ class Trainer:
         self.run.status("starting")
         self._build()
         if resume:
-            path, _, rejected = checkpoint.latest(self.run.checkpoints)
-            state = checkpoint.load(path, self.fingerprint())
+            path, manifest, rejected = checkpoint.latest(self.run.checkpoints)
+            expected = self.fingerprint()
+            stored = manifest["fingerprint"].get("code")
+            if self.allow_code_change and stored != expected["code"]:
+                self.run.event(
+                    "code_changed",
+                    checkpoint=path.name,
+                    stored=stored,
+                    current=expected["code"],
+                    stored_provenance=manifest.get("provenance"),
+                )
+                expected["code"] = stored
+            state = checkpoint.load(path, expected)
             self.restore(state)
             for bad, reason in rejected:
                 moved = checkpoint.quarantine(bad)
@@ -409,7 +523,13 @@ class Trainer:
                 self.run.event("step", **metrics, **extra)
             self.run.status("running", step=step, loss=metrics["loss"])
             if intervals.eval_every and step % intervals.eval_every == 0:
-                self.run.event("evaluation", step=step, **self.run_evaluation())
+                try:
+                    result = self.run_evaluation(signals)
+                except EvaluationInterrupted as interrupted:
+                    reason = interrupted.reason
+                    self.run.event("evaluation_interrupted", step=step, reason=reason)
+                    break
+                self.run.event("evaluation", step=step, **result)
             if step % intervals.checkpoint_every == 0:
                 self.save("interval")
         self.save(reason)

@@ -10,13 +10,13 @@
   "optimizer": {"lr": 0.0006, "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1},
   "schedule": {"warmup_steps": 200, "total_steps": 6000, "min_lr": 0.00006},
   "batching": {"pool_batches": 64, "pad_multiple": 64},
-  "limits": {"max_steps": 6000, "max_input_tokens": null, "max_seconds": null},
+  "limits": {"max_steps": 6000, "max_input_tokens": null, "max_seconds": 2400},
   "intervals": {
     "log_every": 10,
     "eval_every": 250,
     "eval_batches": 50,
     "checkpoint_every": 250,
-    "keep_last": 3
+    "keep_last": 25
   },
   "safety": {
     "vram_limit_gib": 8,
