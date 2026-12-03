@@ -6,3 +6,4 @@ Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguri
 - [0002 · Data Engine local](0002-data-engine.md)
 - [0003 · Tokenizador byte-level BPE](0003-byte-bpe.md)
 - [0004 · Decoder GEN-00](0004-decoder.md)
+- [0005 · Motor de preentrenamiento local](0005-training-engine.md)

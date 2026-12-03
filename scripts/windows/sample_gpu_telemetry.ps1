@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [string]$AdapterName = 'Radeon RX 9060 XT',
-    [ValidateRange(1, 900)][int]$DurationSeconds = 60,
+    [ValidateRange(1, 21600)][int]$DurationSeconds = 60,
     [ValidateRange(200, 10000)][int]$IntervalMilliseconds = 1000,
     [string]$OutputPath,
     [string]$StopFile

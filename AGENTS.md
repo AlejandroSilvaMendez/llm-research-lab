@@ -1,6 +1,6 @@
 # Instrucciones permanentes para agentes
 
-Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 04. FASE 05 requiere autorización explícita. Ubuntu en ext4 es el checkout canónico. GitHub privado es la referencia central. Usa la copia local de Windows como espejo mediante fast-forward.
+Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 05. FASE 04 consta como [aprobada por dirección técnica](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557). FASE 06, incluido cualquier ajuste de pesos con el corpus, requiere autorización explícita. Ubuntu en ext4 es el checkout canónico. GitHub privado es la referencia central. Usa la copia local de Windows como espejo mediante fast-forward.
 
 - Escribe código, identificadores y configuración en inglés y documentación de proyecto principalmente en español.
 - Justifica dependencias nuevas y fija las versiones demostradas. Usa entornos aislados.
