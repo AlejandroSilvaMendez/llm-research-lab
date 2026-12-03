@@ -1,6 +1,6 @@
 # Estado de llm-research-lab
 
-Actualizado el 2 de diciembre de 2026 con la parada de G1.2 en el primer hito autorizado. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 3 de diciembre de 2026 con la entrega de G1.2r. 6.212.689 tokens TRAIN BPE 8.192, 3.106.345 EN y 3.106.344 ES. NO-GO para G1.3. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 
@@ -22,6 +22,7 @@ Construir un modelo de lenguaje general con pesos inicializados desde cero, dato
 | G1.1 · Piloto de datos GEN-01 | [Aceptado por dirección técnica](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/9#issuecomment-7367944150) como piloto. G1.2 requiere cerrar déficits de cobertura. [Informe](docs/reports/g1.1-data-pilot.md) |
 | G1.1b · Viabilidad de DATASET-0002 | [Aceptada por dirección técnica](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/10#issuecomment-7368894378) y GO condicionado para G1.2 a 150 M, con hitos. [Informe](docs/reports/g1.1b-data-viability.md) |
 | G1.2 · Data Engine v0.2 | Implementada y ejecutada en CPU. Hito del 10 % incumplido. Parcial verificado de 6.430.216 tokens TRAIN BPE 8.192 y NO-GO para G1.3. [Informe](docs/reports/g1.2-data-engine.md) · [Issue #11](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/11) |
+| G1.2r · Recuperación adaptativa | Ejecutada en CPU. 6.212.689 tokens TRAIN BPE 8.192, 3.106.345 EN y 3.106.344 ES. NO-GO para G1.3. [Informe](docs/reports/g1.2r-data-recovery.md) · [Issue #12](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/12) |
 
 La auditoría contrastó remotamente documentación, código y métricas publicadas. Las pruebas y la reconstrucción se ejecutaron en el laboratorio local. Dirección técnica no las reejecutó de forma independiente.
 
@@ -53,6 +54,6 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 ## Condiciones para la siguiente fase
 
-- G1.2 está detenida con un parcial. El objetivo vigente es 150 M de tokens equilibrados. Una revisión de fuentes, de las exclusiones de enciclopedia y del ciego debe preceder a la consolidación. La [alternativa de 60 M](docs/reports/g1.2-data-engine.md#decisión-y-entregables) queda pendiente de decisión. G1.3 sigue sin iniciarse. G1.4a (runner y pruebas CPU) y G1.4b (arquitectura y benchmark GPU) tienen puertas separadas conforme a la [hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
+- El hito del 10 % es el último registrado. El objetivo sigue siendo 150 M y los cambios de tamaño, mezcla y arquitectura requieren aprobación explícita. G1.3, G1.4a y el entrenamiento siguen pendientes. Una alternativa con ciego operativo requiere decisión. [Informe](docs/reports/g1.2r-data-recovery.md) · [Hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
 - GEN-00 queda congelado como referencia: [inventario de hashes](docs/reports/design/gen00-baseline.json). Su test está consumido.
-- El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)
+- El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente de DATASET-0001. DATASET-0002 registra sus fuentes y licencias por documento. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

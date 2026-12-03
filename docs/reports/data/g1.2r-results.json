@@ -1,0 +1,2405 @@
+{
+  "book": {
+    "cumulative_with_pilot": 2286017500,
+    "g12_plus_recovery": 1662489568,
+    "g12_previous": 193561284,
+    "g12r_http_attempts": 2306,
+    "g12r_http_bodies": 357969861,
+    "g12r_http_non_success": 265,
+    "g12r_increment": 1468928284,
+    "remaining_acquisition": 43337510432,
+    "stage_ceiling": 5000000000,
+    "untouched_evaluation": 3000000000,
+    "untouched_unallocated": 11376472068
+  },
+  "budget_projections": [
+    {
+      "confirmed_pages": 184,
+      "optimistic_additional_bytes": 3342479289,
+      "optimistic_cell_bytes": {
+        "en:education": 103743737,
+        "en:encyclopedia": 1459573439,
+        "en:mathematics": 5099059,
+        "en:science": 595557461,
+        "es:education": 71450721,
+        "es:encyclopedia": 1060242097,
+        "es:mathematics": 3119699,
+        "es:prose": 37740669,
+        "es:science": 5952407
+      },
+      "remaining_stage_bytes": 3480794744
+    },
+    {
+      "confirmed_pages": 199,
+      "optimistic_additional_bytes": 3316234597,
+      "optimistic_cell_bytes": {
+        "en:education": 106918047,
+        "en:encyclopedia": 1396255149,
+        "en:mathematics": 4914569,
+        "en:science": 614056967,
+        "es:education": 69911916,
+        "es:encyclopedia": 1079733878,
+        "es:mathematics": 2638355,
+        "es:prose": 35853309,
+        "es:science": 5952407
+      },
+      "remaining_stage_bytes": 3408834414
+    },
+    {
+      "confirmed_pages": 212,
+      "optimistic_additional_bytes": 3104628517,
+      "optimistic_cell_bytes": {
+        "en:education": 113700270,
+        "en:encyclopedia": 1388441924,
+        "en:mathematics": 4747538,
+        "en:science": 460869098,
+        "es:education": 61993394,
+        "es:encyclopedia": 1030867323,
+        "es:mathematics": 2203254,
+        "es:prose": 35853309,
+        "es:science": 5952407
+      },
+      "remaining_stage_bytes": 3360953754
+    }
+  ],
+  "build_code_sha256": {
+    "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+    "g12r.py": "dd67364d23a26cffd352e18a6be72a9c35b9152bd1e611ced584c50adec99082",
+    "g12r_select.py": "238072b46b572b42434575eaa3860920f897d730bbc5a41a7c7285e6cdf76b16",
+    "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+  },
+  "build_repairs": [
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "724db74270aa7e897aaaa67ef5c376c238f52457f78be4f7d6f04bf79bd8f23c",
+        "g12r_select.py": "ff786366c3e7aa915a941ef71984d4b23d81d3a5d8dfd515f1a1920b87961a0e",
+        "g12r_sources.py": "a641b2c98b7b6516e2fcf5c3ea4426069b999d7d74967203ea71e06372eefab3"
+      },
+      "reason": "pagination fix preserving G1.2r policy",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "cf1e25f9173b7dc65be5866d0f1793435e31d0c55abe17cb29e902512bb42f2f",
+        "g12r_select.py": "ff786366c3e7aa915a941ef71984d4b23d81d3a5d8dfd515f1a1920b87961a0e",
+        "g12r_sources.py": "b61e148eec2198c3c92a2f9c444e472496e5c8e6e028077b92b848471c8a543b"
+      },
+      "utc": "2026-12-03T14:16:22+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "cf1e25f9173b7dc65be5866d0f1793435e31d0c55abe17cb29e902512bb42f2f",
+        "g12r_select.py": "ff786366c3e7aa915a941ef71984d4b23d81d3a5d8dfd515f1a1920b87961a0e",
+        "g12r_sources.py": "b61e148eec2198c3c92a2f9c444e472496e5c8e6e028077b92b848471c8a543b"
+      },
+      "reason": "normalized journal identities and infeasible-cell stop",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "7b7bd814b12d1b1e370cbe3418a1a424b3390395a7594f00b51ece2779f7f78e",
+        "g12r_select.py": "752db79e37496c1ceb3d9e48e0a0fb5b0cc0038d4dd3465d38cbd7a0d74b94c6",
+        "g12r_sources.py": "b61e148eec2198c3c92a2f9c444e472496e5c8e6e028077b92b848471c8a543b"
+      },
+      "utc": "2026-12-03T14:17:58+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "7b7bd814b12d1b1e370cbe3418a1a424b3390395a7594f00b51ece2779f7f78e",
+        "g12r_select.py": "752db79e37496c1ceb3d9e48e0a0fb5b0cc0038d4dd3465d38cbd7a0d74b94c6",
+        "g12r_sources.py": "b61e148eec2198c3c92a2f9c444e472496e5c8e6e028077b92b848471c8a543b"
+      },
+      "reason": "normalized journal identities and infeasible-cell stop",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "b1e463d9b66c4f030a5ae23be72b9a655efa3e80820760867d79295420fff1bc",
+        "g12r_select.py": "752db79e37496c1ceb3d9e48e0a0fb5b0cc0038d4dd3465d38cbd7a0d74b94c6",
+        "g12r_sources.py": "5b5e74cb0facd3039ac2cda970bc88b067647430680ca189f9ce554da85f56e6"
+      },
+      "utc": "2026-12-03T14:19:11+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "b1e463d9b66c4f030a5ae23be72b9a655efa3e80820760867d79295420fff1bc",
+        "g12r_select.py": "752db79e37496c1ceb3d9e48e0a0fb5b0cc0038d4dd3465d38cbd7a0d74b94c6",
+        "g12r_sources.py": "5b5e74cb0facd3039ac2cda970bc88b067647430680ca189f9ce554da85f56e6"
+      },
+      "reason": "restore journal diversity and seal assigned blind files",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "1a725bc5d630c01d04e0f7277c4148964b679cd13371f58fc2f432f9e8097879",
+        "g12r_select.py": "a8403b806dd988f55044efe477fcca26f65e7f676246c506f3da65cffddfb0cd",
+        "g12r_sources.py": "5b5e74cb0facd3039ac2cda970bc88b067647430680ca189f9ce554da85f56e6"
+      },
+      "utc": "2026-12-03T14:24:04+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "1a725bc5d630c01d04e0f7277c4148964b679cd13371f58fc2f432f9e8097879",
+        "g12r_select.py": "a8403b806dd988f55044efe477fcca26f65e7f676246c506f3da65cffddfb0cd",
+        "g12r_sources.py": "5b5e74cb0facd3039ac2cda970bc88b067647430680ca189f9ce554da85f56e6"
+      },
+      "reason": "retain documented scientific author identity",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "408f8ed4579ac7c6e7170d0c5b8c9ecd249a1fdfbc274fcc2ddb8a113f0d5080",
+        "g12r_select.py": "a8403b806dd988f55044efe477fcca26f65e7f676246c506f3da65cffddfb0cd",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "utc": "2026-12-03T14:32:29+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "408f8ed4579ac7c6e7170d0c5b8c9ecd249a1fdfbc274fcc2ddb8a113f0d5080",
+        "g12r_select.py": "a8403b806dd988f55044efe477fcca26f65e7f676246c506f3da65cffddfb0cd",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "reason": "prioritize diverse Spanish science and education routes",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "8628e4ee2bd5c55de53454ce3d6d708c53a18d01fbd33ed1997745fb76643f6b",
+        "g12r_select.py": "a8403b806dd988f55044efe477fcca26f65e7f676246c506f3da65cffddfb0cd",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "utc": "2026-12-03T14:53:57+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "8628e4ee2bd5c55de53454ce3d6d708c53a18d01fbd33ed1997745fb76643f6b",
+        "g12r_select.py": "a8403b806dd988f55044efe477fcca26f65e7f676246c506f3da65cffddfb0cd",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "reason": "record repeated optimistic budget projections",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "16091e01ee3f6cc708fd9c4fd34d2acdeca5580e7f2f33f906b3098d82f91b49",
+        "g12r_select.py": "1803ad0efdc291ed30cfa41c71ac7de2b308b83c93100f8496acebc9b902eaeb",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "utc": "2026-12-03T15:14:06+00:00"
+    },
+    {
+      "previous": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "16091e01ee3f6cc708fd9c4fd34d2acdeca5580e7f2f33f906b3098d82f91b49",
+        "g12r_select.py": "1803ad0efdc291ed30cfa41c71ac7de2b308b83c93100f8496acebc9b902eaeb",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "reason": "prove a binding journal concentration deficit",
+      "replacement": {
+        "g12_catalog.py": "e3621332c58575c7c3aca6c7be82ebca004cfb974a9515f3379a58c1d116d189",
+        "g12r.py": "dd67364d23a26cffd352e18a6be72a9c35b9152bd1e611ced584c50adec99082",
+        "g12r_select.py": "238072b46b572b42434575eaa3860920f897d730bbc5a41a7c7285e6cdf76b16",
+        "g12r_sources.py": "633d6546cab719deab4da1b128ca1f41ee6aebecf80baab8fa2903d71e2011a5"
+      },
+      "utc": "2026-12-03T15:22:48+00:00"
+    }
+  ],
+  "cells": [
+    {
+      "blind_bytes": 2305,
+      "blind_groups": 2,
+      "candidate_low": 84874,
+      "deficit": 515126,
+      "domain": "education",
+      "language": "en",
+      "selected_groups": 67,
+      "selected_train_bpe8192": 94938,
+      "stock_train_bpe8192": 94938,
+      "target": 600000,
+      "validation_bytes": 0,
+      "validation_groups": 0
+    },
+    {
+      "blind_bytes": 548,
+      "blind_groups": 1,
+      "candidate_low": 33631,
+      "deficit": 2866369,
+      "domain": "encyclopedia",
+      "language": "en",
+      "selected_groups": 152,
+      "selected_train_bpe8192": 37619,
+      "stock_train_bpe8192": 37619,
+      "target": 2900000,
+      "validation_bytes": 1917,
+      "validation_groups": 3
+    },
+    {
+      "blind_bytes": 443635,
+      "blind_groups": 3,
+      "candidate_low": 400094,
+      "deficit": 0,
+      "domain": "government",
+      "language": "en",
+      "selected_groups": 109,
+      "selected_train_bpe8192": 447533,
+      "stock_train_bpe8192": 3387813,
+      "target": 400000,
+      "validation_bytes": 232606,
+      "validation_groups": 6
+    },
+    {
+      "blind_bytes": 0,
+      "blind_groups": 0,
+      "candidate_low": 80344,
+      "deficit": 19656,
+      "domain": "mathematics",
+      "language": "en",
+      "selected_groups": 52,
+      "selected_train_bpe8192": 89871,
+      "stock_train_bpe8192": 89890,
+      "target": 100000,
+      "validation_bytes": 260,
+      "validation_groups": 1
+    },
+    {
+      "blind_bytes": 683661,
+      "blind_groups": 1,
+      "candidate_low": 1634852,
+      "deficit": 265148,
+      "domain": "prose",
+      "language": "en",
+      "selected_groups": 72,
+      "selected_train_bpe8192": 1828694,
+      "stock_train_bpe8192": 19041197,
+      "target": 1900000,
+      "validation_bytes": 1542215,
+      "validation_groups": 4
+    },
+    {
+      "blind_bytes": 535,
+      "blind_groups": 1,
+      "candidate_low": 543274,
+      "deficit": 1056726,
+      "domain": "science",
+      "language": "en",
+      "selected_groups": 94,
+      "selected_train_bpe8192": 607690,
+      "stock_train_bpe8192": 607690,
+      "target": 1600000,
+      "validation_bytes": 421,
+      "validation_groups": 1
+    },
+    {
+      "blind_bytes": 0,
+      "blind_groups": 0,
+      "candidate_low": 345681,
+      "deficit": 354319,
+      "domain": "education",
+      "language": "es",
+      "selected_groups": 73,
+      "selected_train_bpe8192": 386668,
+      "stock_train_bpe8192": 386668,
+      "target": 700000,
+      "validation_bytes": 6477,
+      "validation_groups": 1
+    },
+    {
+      "blind_bytes": 2786,
+      "blind_groups": 2,
+      "candidate_low": 43669,
+      "deficit": 3256331,
+      "domain": "encyclopedia",
+      "language": "es",
+      "selected_groups": 170,
+      "selected_train_bpe8192": 48847,
+      "stock_train_bpe8192": 48847,
+      "target": 3300000,
+      "validation_bytes": 1871,
+      "validation_groups": 2
+    },
+    {
+      "blind_bytes": 41191,
+      "blind_groups": 1,
+      "candidate_low": 400540,
+      "deficit": 0,
+      "domain": "government",
+      "language": "es",
+      "selected_groups": 123,
+      "selected_train_bpe8192": 448032,
+      "stock_train_bpe8192": 3570637,
+      "target": 400000,
+      "validation_bytes": 734615,
+      "validation_groups": 5
+    },
+    {
+      "blind_bytes": 82865,
+      "blind_groups": 1,
+      "candidate_low": 90648,
+      "deficit": 9352,
+      "domain": "mathematics",
+      "language": "es",
+      "selected_groups": 33,
+      "selected_train_bpe8192": 101397,
+      "stock_train_bpe8192": 101397,
+      "target": 100000,
+      "validation_bytes": 3597,
+      "validation_groups": 3
+    },
+    {
+      "blind_bytes": 0,
+      "blind_groups": 0,
+      "candidate_low": 1008701,
+      "deficit": 991299,
+      "domain": "prose",
+      "language": "es",
+      "selected_groups": 7,
+      "selected_train_bpe8192": 1128301,
+      "stock_train_bpe8192": 1128301,
+      "target": 2000000,
+      "validation_bytes": 0,
+      "validation_groups": 0
+    },
+    {
+      "blind_bytes": 72629,
+      "blind_groups": 2,
+      "candidate_low": 887830,
+      "deficit": 112170,
+      "domain": "science",
+      "language": "es",
+      "selected_groups": 57,
+      "selected_train_bpe8192": 993099,
+      "stock_train_bpe8192": 993099,
+      "target": 1000000,
+      "validation_bytes": 43743,
+      "validation_groups": 1
+    }
+  ],
+  "disk": {
+    "free_bytes": 991528038400,
+    "work_logical_bytes": 1319691025
+  },
+  "external_benchmarks_deferred": [
+    "XQuAD",
+    "Belebele",
+    "MultiBLiMP",
+    "all external benchmarks without independent documented origins"
+  ],
+  "gates": [
+    "author_concentration:es",
+    "blind:en:encyclopedia",
+    "blind:en:mathematics",
+    "blind:en:science",
+    "blind:es:education",
+    "blind:es:prose",
+    "journal_concentration:en",
+    "journal_concentration:es",
+    "quota:en:education",
+    "quota:en:encyclopedia",
+    "quota:en:mathematics",
+    "quota:en:prose",
+    "quota:en:science",
+    "quota:es:education",
+    "quota:es:encyclopedia",
+    "quota:es:mathematics",
+    "quota:es:prose",
+    "quota:es:science",
+    "validation:en:education",
+    "validation:en:mathematics",
+    "validation:en:science",
+    "validation:es:prose",
+    "work_concentration:es"
+  ],
+  "gpu_seconds": 0,
+  "journal_capacity_proof": [
+    {
+      "active_journals": [
+        "0185-3880",
+        "2594-1925"
+      ],
+      "cell": "es:science",
+      "journal_share_ceiling": 0.33,
+      "minimum_other_journals_bpe8192": 380314,
+      "stock_other_journals_bpe8192": 0
+    }
+  ],
+  "logical_sha256": "ef4efdfdaea859284f7706070cae0df0d89a962e2976c3761b87a19b6bd95ce3",
+  "migration": {
+    "authorization": "https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/12",
+    "backup_sha256": {
+      "catalog.sqlite": "7eb9df7d4d91cec72084320a8aa75607ec3187c735fc96babd3964e3e6e1f603",
+      "catalog.sqlite-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "catalog.sqlite-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.local.json": "9fce96dc557674187a2f3854a770e751cc8f65bb5d47fcbb9978758f215b9300",
+      "plan.json": "377c830c1533c4f1f7c7f9d55315aae87c67f226699d8d53b0531d58ed0b826e",
+      "policy.json": "3fe9bf77b39ad1cd500a10d4ee876c912621218a8fbfd38e09d0b441a51f6e5d",
+      "transfer.json": "55a800ad5c23a3d19fae458080fdbd5c3eb3090138e742a96b2d6fde4259bbd8"
+    },
+    "first_assignment_policy": "DATASET-0002/G1.2r/issue-12/2026-12-03/v1",
+    "legacy_documents": 1464,
+    "legacy_plan_sha256": "377c830c1533c4f1f7c7f9d55315aae87c67f226699d8d53b0531d58ed0b826e",
+    "legacy_snapshot": "f0694f0efa644249f63262adb22050db61990189402c6e3ab4bf90970dba7f02",
+    "policy_sha256": "3fe9bf77b39ad1cd500a10d4ee876c912621218a8fbfd38e09d0b441a51f6e5d",
+    "registry_sha256": "a358742f10349bc3554fac167d8da5b9f5ef8da2db156a7e9aa2e61629b6c746",
+    "technical_decision": "https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/11#issuecomment-7380841582",
+    "version": 3
+  },
+  "milestone_percent": 10,
+  "paid_usd": 0,
+  "reason": "Eligible journals cannot cover the quota at the required concentration",
+  "rejects": [
+    {
+      "n": 6,
+      "reason": "exact_duplicate",
+      "source": "boe"
+    },
+    {
+      "n": 1166,
+      "reason": "length_or_low_letter_ratio",
+      "source": "boe"
+    },
+    {
+      "n": 16,
+      "reason": "near_duplicate",
+      "source": "boe"
+    },
+    {
+      "n": 8,
+      "reason": "possible_personal_names",
+      "source": "boe"
+    },
+    {
+      "n": 1,
+      "reason": "possible_pii",
+      "source": "boe"
+    },
+    {
+      "n": 3,
+      "reason": "exact_duplicate",
+      "source": "en.wikibooks.org"
+    },
+    {
+      "n": 3,
+      "reason": "language",
+      "source": "en.wikibooks.org"
+    },
+    {
+      "n": 160,
+      "reason": "length_or_low_letter_ratio",
+      "source": "en.wikibooks.org"
+    },
+    {
+      "n": 1,
+      "reason": "near_duplicate",
+      "source": "en.wikibooks.org"
+    },
+    {
+      "n": 1,
+      "reason": "possible_pii",
+      "source": "en.wikibooks.org"
+    },
+    {
+      "n": 5,
+      "reason": "exact_duplicate",
+      "source": "es.wikibooks.org"
+    },
+    {
+      "n": 2,
+      "reason": "language",
+      "source": "es.wikibooks.org"
+    },
+    {
+      "n": 110,
+      "reason": "length_or_low_letter_ratio",
+      "source": "es.wikibooks.org"
+    },
+    {
+      "n": 5,
+      "reason": "near_duplicate",
+      "source": "es.wikibooks.org"
+    },
+    {
+      "n": 3,
+      "reason": "length_or_low_letter_ratio",
+      "source": "es.wikisource/ediciones"
+    },
+    {
+      "n": 2,
+      "reason": "exact_duplicate",
+      "source": "intef-cedec"
+    },
+    {
+      "n": 2,
+      "reason": "llm_disclosure_or_mention",
+      "source": "intef-cedec"
+    },
+    {
+      "n": 1,
+      "reason": "near_duplicate",
+      "source": "intef-cedec"
+    },
+    {
+      "n": 303,
+      "reason": "rights_unverified",
+      "source": "intef-cedec"
+    },
+    {
+      "n": 1,
+      "reason": "exact_duplicate",
+      "source": "plos"
+    },
+    {
+      "n": 137,
+      "reason": "length_or_low_letter_ratio",
+      "source": "plos"
+    },
+    {
+      "n": 1,
+      "reason": "possible_pii",
+      "source": "plos"
+    },
+    {
+      "n": 4,
+      "reason": "exact_duplicate",
+      "source": "scielo-mx"
+    },
+    {
+      "n": 2,
+      "reason": "language",
+      "source": "scielo-mx"
+    },
+    {
+      "n": 13,
+      "reason": "not_document_cc_by",
+      "source": "scielo-mx"
+    },
+    {
+      "n": 60,
+      "reason": "not_individual_cc_by",
+      "source": "scielo-mx"
+    },
+    {
+      "n": 1,
+      "reason": "third_party_or_llm",
+      "source": "scielo-mx"
+    },
+    {
+      "n": 2,
+      "reason": "unverified_structural_body",
+      "source": "scielo-mx"
+    },
+    {
+      "n": 15,
+      "reason": "benchmark_reference",
+      "source": "standard-ebooks"
+    },
+    {
+      "n": 2,
+      "reason": "length_or_low_letter_ratio",
+      "source": "standard-ebooks"
+    },
+    {
+      "n": 12,
+      "reason": "third_party_or_llm",
+      "source": "standard-ebooks"
+    },
+    {
+      "n": 2,
+      "reason": "benchmark_reference",
+      "source": "uk-legislation"
+    },
+    {
+      "n": 8,
+      "reason": "exact_duplicate",
+      "source": "uk-legislation"
+    },
+    {
+      "n": 16,
+      "reason": "language",
+      "source": "uk-legislation"
+    },
+    {
+      "n": 15,
+      "reason": "law_page_has_no_ogl",
+      "source": "uk-legislation"
+    },
+    {
+      "n": 1606,
+      "reason": "length_or_low_letter_ratio",
+      "source": "uk-legislation"
+    },
+    {
+      "n": 363,
+      "reason": "near_duplicate",
+      "source": "uk-legislation"
+    },
+    {
+      "n": 1,
+      "reason": "benchmark_reference",
+      "source": "wikipedia"
+    },
+    {
+      "n": 1,
+      "reason": "language",
+      "source": "wikipedia"
+    },
+    {
+      "n": 352,
+      "reason": "length_or_low_letter_ratio",
+      "source": "wikipedia"
+    },
+    {
+      "n": 57,
+      "reason": "work_edition_or_author_unverified",
+      "source": "wikisource-es"
+    }
+  ],
+  "route_yield": [
+    {
+      "charge": 186556316,
+      "documents": 5973,
+      "pages": 13,
+      "route": "boe-es"
+    },
+    {
+      "charge": 4501112,
+      "documents": 34,
+      "pages": 5,
+      "route": "books-en-education-0"
+    },
+    {
+      "charge": 3253398,
+      "documents": 35,
+      "pages": 5,
+      "route": "books-en-education-1"
+    },
+    {
+      "charge": 4351986,
+      "documents": 20,
+      "pages": 5,
+      "route": "books-en-education-2"
+    },
+    {
+      "charge": 3101420,
+      "documents": 25,
+      "pages": 5,
+      "route": "books-en-education-3"
+    },
+    {
+      "charge": 2884648,
+      "documents": 29,
+      "pages": 5,
+      "route": "books-en-mathematics-0"
+    },
+    {
+      "charge": 7043320,
+      "documents": 18,
+      "pages": 4,
+      "route": "books-en-mathematics-1"
+    },
+    {
+      "charge": 5015232,
+      "documents": 19,
+      "pages": 4,
+      "route": "books-en-mathematics-2"
+    },
+    {
+      "charge": 2708530,
+      "documents": 15,
+      "pages": 4,
+      "route": "books-en-mathematics-3"
+    },
+    {
+      "charge": 3050452,
+      "documents": 36,
+      "pages": 4,
+      "route": "books-es-education-0"
+    },
+    {
+      "charge": 4583196,
+      "documents": 27,
+      "pages": 4,
+      "route": "books-es-education-1"
+    },
+    {
+      "charge": 3400710,
+      "documents": 17,
+      "pages": 3,
+      "route": "books-es-education-2"
+    },
+    {
+      "charge": 664102,
+      "documents": 3,
+      "pages": 1,
+      "route": "books-es-education-3"
+    },
+    {
+      "charge": 2542600,
+      "documents": 26,
+      "pages": 4,
+      "route": "books-es-mathematics-0"
+    },
+    {
+      "charge": 2768308,
+      "documents": 14,
+      "pages": 4,
+      "route": "books-es-mathematics-1"
+    },
+    {
+      "charge": 2354194,
+      "documents": 9,
+      "pages": 3,
+      "route": "books-es-mathematics-2"
+    },
+    {
+      "charge": 2190346,
+      "documents": 26,
+      "pages": 4,
+      "route": "books-es-mathematics-3"
+    },
+    {
+      "charge": 18155508,
+      "documents": 30,
+      "pages": 2,
+      "route": "cedec-es-education-0"
+    },
+    {
+      "charge": 17604934,
+      "documents": 32,
+      "pages": 3,
+      "route": "cedec-es-education-1"
+    },
+    {
+      "charge": 15198462,
+      "documents": 21,
+      "pages": 4,
+      "route": "cedec-es-education-2"
+    },
+    {
+      "charge": 18173452,
+      "documents": 5,
+      "pages": 4,
+      "route": "cedec-es-education-3"
+    },
+    {
+      "charge": 4670992,
+      "documents": 0,
+      "pages": 2,
+      "route": "cedec-es-education-4"
+    },
+    {
+      "charge": 8258526,
+      "documents": 17,
+      "pages": 3,
+      "route": "cedec-es-mathematics-0"
+    },
+    {
+      "charge": 664898,
+      "documents": 0,
+      "pages": 2,
+      "route": "editions-es-0"
+    },
+    {
+      "charge": 6518460,
+      "documents": 25,
+      "pages": 2,
+      "route": "editions-es-1"
+    },
+    {
+      "charge": 6391356,
+      "documents": 30,
+      "pages": 2,
+      "route": "editions-es-10"
+    },
+    {
+      "charge": 262440,
+      "documents": 0,
+      "pages": 1,
+      "route": "editions-es-11"
+    },
+    {
+      "charge": 4383582,
+      "documents": 20,
+      "pages": 2,
+      "route": "editions-es-2"
+    },
+    {
+      "charge": 820572,
+      "documents": 6,
+      "pages": 2,
+      "route": "editions-es-3"
+    },
+    {
+      "charge": 534924,
+      "documents": 0,
+      "pages": 1,
+      "route": "editions-es-4"
+    },
+    {
+      "charge": 262532,
+      "documents": 0,
+      "pages": 1,
+      "route": "editions-es-5"
+    },
+    {
+      "charge": 537424,
+      "documents": 0,
+      "pages": 2,
+      "route": "editions-es-6"
+    },
+    {
+      "charge": 262662,
+      "documents": 0,
+      "pages": 1,
+      "route": "editions-es-7"
+    },
+    {
+      "charge": 6343398,
+      "documents": 30,
+      "pages": 2,
+      "route": "editions-es-8"
+    },
+    {
+      "charge": 796944,
+      "documents": 0,
+      "pages": 1,
+      "route": "editions-es-9"
+    },
+    {
+      "charge": 113284538,
+      "documents": 9,
+      "pages": 5,
+      "route": "plos-en-bio"
+    },
+    {
+      "charge": 46568018,
+      "documents": 52,
+      "pages": 5,
+      "route": "plos-en-climate"
+    },
+    {
+      "charge": 32323224,
+      "documents": 9,
+      "pages": 5,
+      "route": "plos-en-comp"
+    },
+    {
+      "charge": 23633838,
+      "documents": 12,
+      "pages": 4,
+      "route": "plos-en-one"
+    },
+    {
+      "charge": 2942100,
+      "documents": 3,
+      "pages": 7,
+      "route": "scielo-es-0"
+    },
+    {
+      "charge": 17701448,
+      "documents": 23,
+      "pages": 7,
+      "route": "scielo-es-1"
+    },
+    {
+      "charge": 13323360,
+      "documents": 0,
+      "pages": 5,
+      "route": "scielo-es-2"
+    },
+    {
+      "charge": 5008448,
+      "documents": 0,
+      "pages": 2,
+      "route": "scielo-es-3"
+    },
+    {
+      "charge": 1531074,
+      "documents": 0,
+      "pages": 1,
+      "route": "scielo-es-4"
+    },
+    {
+      "charge": 1531074,
+      "documents": 0,
+      "pages": 1,
+      "route": "scielo-es-5"
+    },
+    {
+      "charge": 1531074,
+      "documents": 0,
+      "pages": 1,
+      "route": "scielo-es-6"
+    },
+    {
+      "charge": 1531074,
+      "documents": 0,
+      "pages": 1,
+      "route": "scielo-es-7"
+    },
+    {
+      "charge": 227390034,
+      "documents": 943,
+      "pages": 13,
+      "route": "se-en"
+    },
+    {
+      "charge": 59583016,
+      "documents": 976,
+      "pages": 2,
+      "route": "uk-en-1999"
+    },
+    {
+      "charge": 102423994,
+      "documents": 1836,
+      "pages": 2,
+      "route": "uk-en-2008"
+    },
+    {
+      "charge": 88940054,
+      "documents": 673,
+      "pages": 2,
+      "route": "uk-en-2021"
+    },
+    {
+      "charge": 90192104,
+      "documents": 713,
+      "pages": 2,
+      "route": "uk-en-2023"
+    },
+    {
+      "charge": 50924282,
+      "documents": 933,
+      "pages": 2,
+      "route": "uk-en-2024"
+    },
+    {
+      "charge": 84922704,
+      "documents": 1211,
+      "pages": 2,
+      "route": "uk-en-2025"
+    },
+    {
+      "charge": 2725104,
+      "documents": 19,
+      "pages": 3,
+      "route": "wiki-en-0"
+    },
+    {
+      "charge": 2787508,
+      "documents": 24,
+      "pages": 3,
+      "route": "wiki-en-1"
+    },
+    {
+      "charge": 2321046,
+      "documents": 24,
+      "pages": 3,
+      "route": "wiki-en-2"
+    },
+    {
+      "charge": 2531046,
+      "documents": 20,
+      "pages": 3,
+      "route": "wiki-en-3"
+    },
+    {
+      "charge": 1859234,
+      "documents": 22,
+      "pages": 2,
+      "route": "wiki-en-4"
+    },
+    {
+      "charge": 1854686,
+      "documents": 17,
+      "pages": 2,
+      "route": "wiki-en-5"
+    },
+    {
+      "charge": 1754642,
+      "documents": 19,
+      "pages": 2,
+      "route": "wiki-en-6"
+    },
+    {
+      "charge": 3586374,
+      "documents": 11,
+      "pages": 2,
+      "route": "wiki-en-7"
+    },
+    {
+      "charge": 1723026,
+      "documents": 18,
+      "pages": 3,
+      "route": "wiki-es-0"
+    },
+    {
+      "charge": 2238132,
+      "documents": 23,
+      "pages": 3,
+      "route": "wiki-es-1"
+    },
+    {
+      "charge": 2454040,
+      "documents": 36,
+      "pages": 3,
+      "route": "wiki-es-2"
+    },
+    {
+      "charge": 3020796,
+      "documents": 24,
+      "pages": 3,
+      "route": "wiki-es-3"
+    },
+    {
+      "charge": 1500518,
+      "documents": 13,
+      "pages": 2,
+      "route": "wiki-es-4"
+    },
+    {
+      "charge": 1451768,
+      "documents": 18,
+      "pages": 2,
+      "route": "wiki-es-5"
+    },
+    {
+      "charge": 2104118,
+      "documents": 24,
+      "pages": 2,
+      "route": "wiki-es-6"
+    },
+    {
+      "charge": 1995472,
+      "documents": 18,
+      "pages": 2,
+      "route": "wiki-es-7"
+    }
+  ],
+  "routes": {
+    "boe-es": {
+      "accepted": 5973,
+      "closed": null,
+      "pages": 13,
+      "stale": 0
+    },
+    "books-en-education-0": {
+      "accepted": 34,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "books-en-education-1": {
+      "accepted": 35,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "books-en-education-2": {
+      "accepted": 20,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "books-en-education-3": {
+      "accepted": 25,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "books-en-mathematics-0": {
+      "accepted": 29,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "books-en-mathematics-1": {
+      "accepted": 18,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-en-mathematics-2": {
+      "accepted": 19,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-en-mathematics-3": {
+      "accepted": 15,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-es-education-0": {
+      "accepted": 36,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-es-education-1": {
+      "accepted": 27,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-es-education-2": {
+      "accepted": 17,
+      "closed": "catalog_exhausted",
+      "pages": 3,
+      "stale": 1
+    },
+    "books-es-education-3": {
+      "accepted": 3,
+      "closed": "catalog_exhausted",
+      "pages": 1,
+      "stale": 0
+    },
+    "books-es-mathematics-0": {
+      "accepted": 26,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-es-mathematics-1": {
+      "accepted": 14,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "books-es-mathematics-2": {
+      "accepted": 9,
+      "closed": "catalog_exhausted",
+      "pages": 3,
+      "stale": 1
+    },
+    "books-es-mathematics-3": {
+      "accepted": 26,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "cedec-es-education-0": {
+      "accepted": 30,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "cedec-es-education-1": {
+      "accepted": 32,
+      "closed": "catalog_exhausted",
+      "pages": 3,
+      "stale": 1
+    },
+    "cedec-es-education-2": {
+      "accepted": 21,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "cedec-es-education-3": {
+      "accepted": 5,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "cedec-es-education-4": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 2
+    },
+    "cedec-es-mathematics-0": {
+      "accepted": 17,
+      "closed": "catalog_exhausted",
+      "pages": 3,
+      "stale": 0
+    },
+    "editions-es-0": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 2
+    },
+    "editions-es-1": {
+      "accepted": 25,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "editions-es-10": {
+      "accepted": 30,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "editions-es-11": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 1,
+      "stale": 1
+    },
+    "editions-es-2": {
+      "accepted": 20,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "editions-es-3": {
+      "accepted": 6,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "editions-es-4": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 1,
+      "stale": 1
+    },
+    "editions-es-5": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 1,
+      "stale": 1
+    },
+    "editions-es-6": {
+      "accepted": 0,
+      "closed": null,
+      "pages": 2,
+      "stale": 2
+    },
+    "editions-es-7": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 1,
+      "stale": 1
+    },
+    "editions-es-8": {
+      "accepted": 30,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "editions-es-9": {
+      "accepted": 0,
+      "closed": null,
+      "pages": 1,
+      "stale": 1
+    },
+    "plos-en-bio": {
+      "accepted": 9,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "plos-en-climate": {
+      "accepted": 52,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "plos-en-comp": {
+      "accepted": 9,
+      "closed": null,
+      "pages": 5,
+      "stale": 0
+    },
+    "plos-en-one": {
+      "accepted": 12,
+      "closed": null,
+      "pages": 4,
+      "stale": 0
+    },
+    "scielo-es-0": {
+      "accepted": 3,
+      "closed": null,
+      "pages": 7,
+      "stale": 4
+    },
+    "scielo-es-1": {
+      "accepted": 23,
+      "closed": null,
+      "pages": 7,
+      "stale": 0
+    },
+    "scielo-es-2": {
+      "accepted": 0,
+      "closed": "consecutive_pages_without_admissions",
+      "pages": 5,
+      "stale": 5
+    },
+    "scielo-es-3": {
+      "accepted": 0,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 2
+    },
+    "scielo-es-4": {
+      "accepted": 0,
+      "closed": "journal_index_unavailable",
+      "pages": 1,
+      "stale": 1
+    },
+    "scielo-es-5": {
+      "accepted": 0,
+      "closed": "journal_index_unavailable",
+      "pages": 1,
+      "stale": 1
+    },
+    "scielo-es-6": {
+      "accepted": 0,
+      "closed": "journal_index_unavailable",
+      "pages": 1,
+      "stale": 1
+    },
+    "scielo-es-7": {
+      "accepted": 0,
+      "closed": "journal_index_unavailable",
+      "pages": 1,
+      "stale": 1
+    },
+    "se-en": {
+      "accepted": 943,
+      "closed": null,
+      "pages": 13,
+      "stale": 0
+    },
+    "uk-en-1999": {
+      "accepted": 976,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "uk-en-2008": {
+      "accepted": 1836,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "uk-en-2021": {
+      "accepted": 673,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "uk-en-2023": {
+      "accepted": 713,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "uk-en-2024": {
+      "accepted": 933,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "uk-en-2025": {
+      "accepted": 1211,
+      "closed": "catalog_exhausted",
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-en-0": {
+      "accepted": 19,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-en-1": {
+      "accepted": 24,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-en-2": {
+      "accepted": 24,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-en-3": {
+      "accepted": 20,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-en-4": {
+      "accepted": 22,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-en-5": {
+      "accepted": 17,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-en-6": {
+      "accepted": 19,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-en-7": {
+      "accepted": 11,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-es-0": {
+      "accepted": 18,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-es-1": {
+      "accepted": 23,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-es-2": {
+      "accepted": 36,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-es-3": {
+      "accepted": 24,
+      "closed": null,
+      "pages": 3,
+      "stale": 0
+    },
+    "wiki-es-4": {
+      "accepted": 13,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-es-5": {
+      "accepted": 18,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-es-6": {
+      "accepted": 24,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    },
+    "wiki-es-7": {
+      "accepted": 18,
+      "closed": null,
+      "pages": 2,
+      "stale": 0
+    }
+  },
+  "selected_decades": {
+    "en": [
+      "181",
+      "185",
+      "186",
+      "187",
+      "188",
+      "189",
+      "190",
+      "191",
+      "199",
+      "200",
+      "201",
+      "202"
+    ],
+    "es": [
+      "187",
+      "190",
+      "197",
+      "198",
+      "199",
+      "200",
+      "201",
+      "202"
+    ]
+  },
+  "selected_regions": {
+    "en": [
+      "GB",
+      "IE",
+      "US"
+    ],
+    "es": [
+      "ES",
+      "MX"
+    ]
+  },
+  "selected_source_bpe8192": {
+    "boe": 448032,
+    "common-pile/pressbooks_filtered": 1145,
+    "en.wikibooks.org": 183292,
+    "es.wikibooks.org": 195982,
+    "es.wikisource/ediciones": 1128301,
+    "intef-cedec": 291667,
+    "plos": 607690,
+    "procedural": 788,
+    "scielo-mx": 993099,
+    "standard-ebooks": 1828694,
+    "uk-legislation": 447533,
+    "wikipedia": 86466
+  },
+  "selected_tokens": {
+    "en": 3106345,
+    "es": 3106344
+  },
+  "snapshot_group_counts": {
+    "blind": 14,
+    "train": 980,
+    "validation": 26
+  },
+  "snapshot_provenance_sha256": "6553b0d24a2c0db77800e9e4ee6a1dfd90f47e6172e9054aa388c62ceabb58d5",
+  "split_sizes": {
+    "blind": {
+      "bytes": 1330155,
+      "documents": 262
+    },
+    "surplus_train": {
+      "bytes": 77601880,
+      "documents": 12059
+    },
+    "train": {
+      "bytes": 20213857,
+      "documents": 2894
+    },
+    "validation": {
+      "bytes": 2567722,
+      "documents": 514
+    }
+  },
+  "state": "journal_capacity_infeasible",
+  "catalog_totals": [
+    {
+      "split": "blind",
+      "documents": 262,
+      "bytes": 1330155,
+      "groups": 14,
+      "train_bpe8192": null
+    },
+    {
+      "split": "train",
+      "documents": 14953,
+      "bytes": 97815737,
+      "groups": 1115,
+      "train_bpe8192": 29488096
+    },
+    {
+      "split": "validation",
+      "documents": 514,
+      "bytes": 2567722,
+      "groups": 26,
+      "train_bpe8192": null
+    }
+  ],
+  "wikipedia_admitted": [
+    {
+      "language": "en",
+      "split": "blind",
+      "documents": 1,
+      "bytes": 548,
+      "groups": 1,
+      "train_bpe8192": null
+    },
+    {
+      "language": "en",
+      "split": "train",
+      "documents": 152,
+      "bytes": 128031,
+      "groups": 152,
+      "train_bpe8192": 37619
+    },
+    {
+      "language": "en",
+      "split": "validation",
+      "documents": 3,
+      "bytes": 1917,
+      "groups": 3,
+      "train_bpe8192": null
+    },
+    {
+      "language": "es",
+      "split": "blind",
+      "documents": 2,
+      "bytes": 2786,
+      "groups": 2,
+      "train_bpe8192": null
+    },
+    {
+      "language": "es",
+      "split": "train",
+      "documents": 170,
+      "bytes": 168385,
+      "groups": 170,
+      "train_bpe8192": 48847
+    },
+    {
+      "language": "es",
+      "split": "validation",
+      "documents": 2,
+      "bytes": 1871,
+      "groups": 2,
+      "train_bpe8192": null
+    }
+  ],
+  "legacy_origin_index": {
+    "shards": [
+      {
+        "sha256": "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b",
+        "rows_metadata_only": 156288
+      },
+      {
+        "sha256": "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e",
+        "rows_metadata_only": 156288
+      },
+      {
+        "sha256": "09fcc5eb122edc35fb507935643995999e01cc286f1968d14a5a71f24d2a7cf8",
+        "rows_metadata_only": 141627
+      },
+      {
+        "sha256": "48f8b81fdbab9008c0634b52abb0818f6732bfdbd1b289f526075bd935aa8c38",
+        "rows_metadata_only": 141627
+      }
+    ],
+    "key_count": 1191630,
+    "accepted_wikipedia_alias_intersections": 0
+  },
+  "route_categories": {
+    "boe": {
+      "pages": 13,
+      "documents": 5973,
+      "charge": 186556316
+    },
+    "wikibooks": {
+      "pages": 64,
+      "documents": 353,
+      "charge": 54413554
+    },
+    "cedec": {
+      "pages": 18,
+      "documents": 105,
+      "charge": 82061874
+    },
+    "wikisource": {
+      "pages": 19,
+      "documents": 111,
+      "charge": 27779192
+    },
+    "plos": {
+      "pages": 19,
+      "documents": 82,
+      "charge": 215809618
+    },
+    "scielo": {
+      "pages": 25,
+      "documents": 26,
+      "charge": 45099652
+    },
+    "standard": {
+      "pages": 13,
+      "documents": 943,
+      "charge": 227390034
+    },
+    "uk": {
+      "pages": 12,
+      "documents": 6342,
+      "charge": 476986154
+    },
+    "wiki": {
+      "pages": 40,
+      "documents": 330,
+      "charge": 35907510
+    }
+  },
+  "validation_checks": {
+    "data_unit_tests": 37,
+    "project_cpu_tests": 208,
+    "ruff": true,
+    "pip_check": true,
+    "offline_manifest_provenance_and_logical_replay": true,
+    "terminal_resume_without_network_or_new_transfer": true,
+    "original_documents_preserved_with_same_split_or_quarantine": 1464,
+    "gen00_pinned_files_verified": 13,
+    "gen00_parquet_shards_hashed": 25,
+    "concurrent_writer_rejected": true
+  },
+  "milestones": [
+    {
+      "milestone_percent": 10,
+      "state": "journal_capacity_infeasible",
+      "cells": [
+        {
+          "blind_bytes": 2305,
+          "blind_groups": 2,
+          "candidate_low": 84874,
+          "deficit": 515126,
+          "domain": "education",
+          "language": "en",
+          "selected_groups": 67,
+          "selected_train_bpe8192": 94938,
+          "stock_train_bpe8192": 94938,
+          "target": 600000,
+          "validation_bytes": 0,
+          "validation_groups": 0
+        },
+        {
+          "blind_bytes": 548,
+          "blind_groups": 1,
+          "candidate_low": 33631,
+          "deficit": 2866369,
+          "domain": "encyclopedia",
+          "language": "en",
+          "selected_groups": 152,
+          "selected_train_bpe8192": 37619,
+          "stock_train_bpe8192": 37619,
+          "target": 2900000,
+          "validation_bytes": 1917,
+          "validation_groups": 3
+        },
+        {
+          "blind_bytes": 443635,
+          "blind_groups": 3,
+          "candidate_low": 400094,
+          "deficit": 0,
+          "domain": "government",
+          "language": "en",
+          "selected_groups": 109,
+          "selected_train_bpe8192": 447533,
+          "stock_train_bpe8192": 3387813,
+          "target": 400000,
+          "validation_bytes": 232606,
+          "validation_groups": 6
+        },
+        {
+          "blind_bytes": 0,
+          "blind_groups": 0,
+          "candidate_low": 80344,
+          "deficit": 19656,
+          "domain": "mathematics",
+          "language": "en",
+          "selected_groups": 52,
+          "selected_train_bpe8192": 89871,
+          "stock_train_bpe8192": 89890,
+          "target": 100000,
+          "validation_bytes": 260,
+          "validation_groups": 1
+        },
+        {
+          "blind_bytes": 683661,
+          "blind_groups": 1,
+          "candidate_low": 1634852,
+          "deficit": 265148,
+          "domain": "prose",
+          "language": "en",
+          "selected_groups": 72,
+          "selected_train_bpe8192": 1828694,
+          "stock_train_bpe8192": 19041197,
+          "target": 1900000,
+          "validation_bytes": 1542215,
+          "validation_groups": 4
+        },
+        {
+          "blind_bytes": 535,
+          "blind_groups": 1,
+          "candidate_low": 543274,
+          "deficit": 1056726,
+          "domain": "science",
+          "language": "en",
+          "selected_groups": 94,
+          "selected_train_bpe8192": 607690,
+          "stock_train_bpe8192": 607690,
+          "target": 1600000,
+          "validation_bytes": 421,
+          "validation_groups": 1
+        },
+        {
+          "blind_bytes": 0,
+          "blind_groups": 0,
+          "candidate_low": 345681,
+          "deficit": 354319,
+          "domain": "education",
+          "language": "es",
+          "selected_groups": 73,
+          "selected_train_bpe8192": 386668,
+          "stock_train_bpe8192": 386668,
+          "target": 700000,
+          "validation_bytes": 6477,
+          "validation_groups": 1
+        },
+        {
+          "blind_bytes": 2786,
+          "blind_groups": 2,
+          "candidate_low": 43669,
+          "deficit": 3256331,
+          "domain": "encyclopedia",
+          "language": "es",
+          "selected_groups": 170,
+          "selected_train_bpe8192": 48847,
+          "stock_train_bpe8192": 48847,
+          "target": 3300000,
+          "validation_bytes": 1871,
+          "validation_groups": 2
+        },
+        {
+          "blind_bytes": 41191,
+          "blind_groups": 1,
+          "candidate_low": 400540,
+          "deficit": 0,
+          "domain": "government",
+          "language": "es",
+          "selected_groups": 123,
+          "selected_train_bpe8192": 448032,
+          "stock_train_bpe8192": 3570637,
+          "target": 400000,
+          "validation_bytes": 734615,
+          "validation_groups": 5
+        },
+        {
+          "blind_bytes": 82865,
+          "blind_groups": 1,
+          "candidate_low": 90648,
+          "deficit": 9352,
+          "domain": "mathematics",
+          "language": "es",
+          "selected_groups": 33,
+          "selected_train_bpe8192": 101397,
+          "stock_train_bpe8192": 101397,
+          "target": 100000,
+          "validation_bytes": 3597,
+          "validation_groups": 3
+        },
+        {
+          "blind_bytes": 0,
+          "blind_groups": 0,
+          "candidate_low": 1008701,
+          "deficit": 991299,
+          "domain": "prose",
+          "language": "es",
+          "selected_groups": 7,
+          "selected_train_bpe8192": 1128301,
+          "stock_train_bpe8192": 1128301,
+          "target": 2000000,
+          "validation_bytes": 0,
+          "validation_groups": 0
+        },
+        {
+          "blind_bytes": 72629,
+          "blind_groups": 2,
+          "candidate_low": 887830,
+          "deficit": 112170,
+          "domain": "science",
+          "language": "es",
+          "selected_groups": 57,
+          "selected_train_bpe8192": 993099,
+          "stock_train_bpe8192": 993099,
+          "target": 1000000,
+          "validation_bytes": 43743,
+          "validation_groups": 1
+        }
+      ],
+      "selected_tokens": {
+        "en": 3106345,
+        "es": 3106344
+      },
+      "gates": [
+        "author_concentration:es",
+        "blind:en:encyclopedia",
+        "blind:en:mathematics",
+        "blind:en:science",
+        "blind:es:education",
+        "blind:es:prose",
+        "journal_concentration:en",
+        "journal_concentration:es",
+        "quota:en:education",
+        "quota:en:encyclopedia",
+        "quota:en:mathematics",
+        "quota:en:prose",
+        "quota:en:science",
+        "quota:es:education",
+        "quota:es:encyclopedia",
+        "quota:es:mathematics",
+        "quota:es:prose",
+        "quota:es:science",
+        "validation:en:education",
+        "validation:en:mathematics",
+        "validation:en:science",
+        "validation:es:prose",
+        "work_concentration:es"
+      ],
+      "book": {
+        "cumulative_with_pilot": 2286017500,
+        "g12_plus_recovery": 1662489568,
+        "g12_previous": 193561284,
+        "g12r_http_attempts": 2306,
+        "g12r_http_bodies": 357969861,
+        "g12r_http_non_success": 265,
+        "g12r_increment": 1468928284,
+        "remaining_acquisition": 43337510432,
+        "stage_ceiling": 5000000000,
+        "untouched_evaluation": 3000000000,
+        "untouched_unallocated": 11376472068
+      },
+      "logical_sha256": "ef4efdfdaea859284f7706070cae0df0d89a962e2976c3761b87a19b6bd95ce3",
+      "route_yield": [
+        {
+          "charge": 186556316,
+          "documents": 5973,
+          "pages": 13,
+          "route": "boe-es"
+        },
+        {
+          "charge": 4501112,
+          "documents": 34,
+          "pages": 5,
+          "route": "books-en-education-0"
+        },
+        {
+          "charge": 3253398,
+          "documents": 35,
+          "pages": 5,
+          "route": "books-en-education-1"
+        },
+        {
+          "charge": 4351986,
+          "documents": 20,
+          "pages": 5,
+          "route": "books-en-education-2"
+        },
+        {
+          "charge": 3101420,
+          "documents": 25,
+          "pages": 5,
+          "route": "books-en-education-3"
+        },
+        {
+          "charge": 2884648,
+          "documents": 29,
+          "pages": 5,
+          "route": "books-en-mathematics-0"
+        },
+        {
+          "charge": 7043320,
+          "documents": 18,
+          "pages": 4,
+          "route": "books-en-mathematics-1"
+        },
+        {
+          "charge": 5015232,
+          "documents": 19,
+          "pages": 4,
+          "route": "books-en-mathematics-2"
+        },
+        {
+          "charge": 2708530,
+          "documents": 15,
+          "pages": 4,
+          "route": "books-en-mathematics-3"
+        },
+        {
+          "charge": 3050452,
+          "documents": 36,
+          "pages": 4,
+          "route": "books-es-education-0"
+        },
+        {
+          "charge": 4583196,
+          "documents": 27,
+          "pages": 4,
+          "route": "books-es-education-1"
+        },
+        {
+          "charge": 3400710,
+          "documents": 17,
+          "pages": 3,
+          "route": "books-es-education-2"
+        },
+        {
+          "charge": 664102,
+          "documents": 3,
+          "pages": 1,
+          "route": "books-es-education-3"
+        },
+        {
+          "charge": 2542600,
+          "documents": 26,
+          "pages": 4,
+          "route": "books-es-mathematics-0"
+        },
+        {
+          "charge": 2768308,
+          "documents": 14,
+          "pages": 4,
+          "route": "books-es-mathematics-1"
+        },
+        {
+          "charge": 2354194,
+          "documents": 9,
+          "pages": 3,
+          "route": "books-es-mathematics-2"
+        },
+        {
+          "charge": 2190346,
+          "documents": 26,
+          "pages": 4,
+          "route": "books-es-mathematics-3"
+        },
+        {
+          "charge": 18155508,
+          "documents": 30,
+          "pages": 2,
+          "route": "cedec-es-education-0"
+        },
+        {
+          "charge": 17604934,
+          "documents": 32,
+          "pages": 3,
+          "route": "cedec-es-education-1"
+        },
+        {
+          "charge": 15198462,
+          "documents": 21,
+          "pages": 4,
+          "route": "cedec-es-education-2"
+        },
+        {
+          "charge": 18173452,
+          "documents": 5,
+          "pages": 4,
+          "route": "cedec-es-education-3"
+        },
+        {
+          "charge": 4670992,
+          "documents": 0,
+          "pages": 2,
+          "route": "cedec-es-education-4"
+        },
+        {
+          "charge": 8258526,
+          "documents": 17,
+          "pages": 3,
+          "route": "cedec-es-mathematics-0"
+        },
+        {
+          "charge": 664898,
+          "documents": 0,
+          "pages": 2,
+          "route": "editions-es-0"
+        },
+        {
+          "charge": 6518460,
+          "documents": 25,
+          "pages": 2,
+          "route": "editions-es-1"
+        },
+        {
+          "charge": 6391356,
+          "documents": 30,
+          "pages": 2,
+          "route": "editions-es-10"
+        },
+        {
+          "charge": 262440,
+          "documents": 0,
+          "pages": 1,
+          "route": "editions-es-11"
+        },
+        {
+          "charge": 4383582,
+          "documents": 20,
+          "pages": 2,
+          "route": "editions-es-2"
+        },
+        {
+          "charge": 820572,
+          "documents": 6,
+          "pages": 2,
+          "route": "editions-es-3"
+        },
+        {
+          "charge": 534924,
+          "documents": 0,
+          "pages": 1,
+          "route": "editions-es-4"
+        },
+        {
+          "charge": 262532,
+          "documents": 0,
+          "pages": 1,
+          "route": "editions-es-5"
+        },
+        {
+          "charge": 537424,
+          "documents": 0,
+          "pages": 2,
+          "route": "editions-es-6"
+        },
+        {
+          "charge": 262662,
+          "documents": 0,
+          "pages": 1,
+          "route": "editions-es-7"
+        },
+        {
+          "charge": 6343398,
+          "documents": 30,
+          "pages": 2,
+          "route": "editions-es-8"
+        },
+        {
+          "charge": 796944,
+          "documents": 0,
+          "pages": 1,
+          "route": "editions-es-9"
+        },
+        {
+          "charge": 113284538,
+          "documents": 9,
+          "pages": 5,
+          "route": "plos-en-bio"
+        },
+        {
+          "charge": 46568018,
+          "documents": 52,
+          "pages": 5,
+          "route": "plos-en-climate"
+        },
+        {
+          "charge": 32323224,
+          "documents": 9,
+          "pages": 5,
+          "route": "plos-en-comp"
+        },
+        {
+          "charge": 23633838,
+          "documents": 12,
+          "pages": 4,
+          "route": "plos-en-one"
+        },
+        {
+          "charge": 2942100,
+          "documents": 3,
+          "pages": 7,
+          "route": "scielo-es-0"
+        },
+        {
+          "charge": 17701448,
+          "documents": 23,
+          "pages": 7,
+          "route": "scielo-es-1"
+        },
+        {
+          "charge": 13323360,
+          "documents": 0,
+          "pages": 5,
+          "route": "scielo-es-2"
+        },
+        {
+          "charge": 5008448,
+          "documents": 0,
+          "pages": 2,
+          "route": "scielo-es-3"
+        },
+        {
+          "charge": 1531074,
+          "documents": 0,
+          "pages": 1,
+          "route": "scielo-es-4"
+        },
+        {
+          "charge": 1531074,
+          "documents": 0,
+          "pages": 1,
+          "route": "scielo-es-5"
+        },
+        {
+          "charge": 1531074,
+          "documents": 0,
+          "pages": 1,
+          "route": "scielo-es-6"
+        },
+        {
+          "charge": 1531074,
+          "documents": 0,
+          "pages": 1,
+          "route": "scielo-es-7"
+        },
+        {
+          "charge": 227390034,
+          "documents": 943,
+          "pages": 13,
+          "route": "se-en"
+        },
+        {
+          "charge": 59583016,
+          "documents": 976,
+          "pages": 2,
+          "route": "uk-en-1999"
+        },
+        {
+          "charge": 102423994,
+          "documents": 1836,
+          "pages": 2,
+          "route": "uk-en-2008"
+        },
+        {
+          "charge": 88940054,
+          "documents": 673,
+          "pages": 2,
+          "route": "uk-en-2021"
+        },
+        {
+          "charge": 90192104,
+          "documents": 713,
+          "pages": 2,
+          "route": "uk-en-2023"
+        },
+        {
+          "charge": 50924282,
+          "documents": 933,
+          "pages": 2,
+          "route": "uk-en-2024"
+        },
+        {
+          "charge": 84922704,
+          "documents": 1211,
+          "pages": 2,
+          "route": "uk-en-2025"
+        },
+        {
+          "charge": 2725104,
+          "documents": 19,
+          "pages": 3,
+          "route": "wiki-en-0"
+        },
+        {
+          "charge": 2787508,
+          "documents": 24,
+          "pages": 3,
+          "route": "wiki-en-1"
+        },
+        {
+          "charge": 2321046,
+          "documents": 24,
+          "pages": 3,
+          "route": "wiki-en-2"
+        },
+        {
+          "charge": 2531046,
+          "documents": 20,
+          "pages": 3,
+          "route": "wiki-en-3"
+        },
+        {
+          "charge": 1859234,
+          "documents": 22,
+          "pages": 2,
+          "route": "wiki-en-4"
+        },
+        {
+          "charge": 1854686,
+          "documents": 17,
+          "pages": 2,
+          "route": "wiki-en-5"
+        },
+        {
+          "charge": 1754642,
+          "documents": 19,
+          "pages": 2,
+          "route": "wiki-en-6"
+        },
+        {
+          "charge": 3586374,
+          "documents": 11,
+          "pages": 2,
+          "route": "wiki-en-7"
+        },
+        {
+          "charge": 1723026,
+          "documents": 18,
+          "pages": 3,
+          "route": "wiki-es-0"
+        },
+        {
+          "charge": 2238132,
+          "documents": 23,
+          "pages": 3,
+          "route": "wiki-es-1"
+        },
+        {
+          "charge": 2454040,
+          "documents": 36,
+          "pages": 3,
+          "route": "wiki-es-2"
+        },
+        {
+          "charge": 3020796,
+          "documents": 24,
+          "pages": 3,
+          "route": "wiki-es-3"
+        },
+        {
+          "charge": 1500518,
+          "documents": 13,
+          "pages": 2,
+          "route": "wiki-es-4"
+        },
+        {
+          "charge": 1451768,
+          "documents": 18,
+          "pages": 2,
+          "route": "wiki-es-5"
+        },
+        {
+          "charge": 2104118,
+          "documents": 24,
+          "pages": 2,
+          "route": "wiki-es-6"
+        },
+        {
+          "charge": 1995472,
+          "documents": 18,
+          "pages": 2,
+          "route": "wiki-es-7"
+        }
+      ]
+    },
+    {
+      "milestone_percent": 50,
+      "state": "not_started"
+    },
+    {
+      "milestone_percent": 100,
+      "state": "not_started"
+    }
+  ],
+  "decision": "no_go_g13",
+  "original_target": {
+    "total": 150000000,
+    "en": 75000000,
+    "es": 75000000
+  },
+  "candidate_token_range": [
+    5554143,
+    6212689
+  ],
+  "governance": {
+    "source_registry_schema": 3,
+    "sealed_blind_contents_read": false,
+    "legacy_test_contents_read": false,
+    "tokenizer_fitted": false,
+    "model_trained": false,
+    "started_g13": false,
+    "started_g14a": false
+  },
+  "alternative_for_separate_approval": {
+    "example_total_tokens": 60000000,
+    "each_language": 30000000,
+    "measured_stock_upper_bound_balanced_low_ignoring_other_gates": 11137360,
+    "parameters_example_smaller": 25000000,
+    "parameters_design_b": 46936576,
+    "required_holdout_remains": true,
+    "approved": false
+  }
+}

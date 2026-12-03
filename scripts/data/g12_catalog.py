@@ -505,7 +505,7 @@ class Catalog:
             ],
         }
 
-    def snapshot(self, policy, verdict, layout):
+    def snapshot(self, policy, verdict, layout, *, train_ids=None):
         files = []
         signatures = hashlib.sha256()
         rows = list(
@@ -514,6 +514,8 @@ class Catalog:
                 "WHERE split IN ('train','validation','blind') ORDER BY split,id"
             )
         )
+        if train_ids is not None:
+            rows = [row for row in rows if row["split"] != "train" or row["id"] in train_ids]
         for item in rows:
             signatures.update(
                 (

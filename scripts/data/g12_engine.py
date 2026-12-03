@@ -369,6 +369,8 @@ def runner(root, allow_code_refresh=False):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / "worker.lock").open("a") as file:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (root / "recovery-active.json").exists():
+            raise ValueError("Use the G1.2r CLI for the migrated acquisition journal")
         worker = Worker(root, *load_inputs())
         (root / "stop.request").unlink(missing_ok=True)
 

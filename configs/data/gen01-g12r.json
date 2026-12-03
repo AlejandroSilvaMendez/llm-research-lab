@@ -1,0 +1,601 @@
+{
+  "schema": 3,
+  "base_commit": "3079cddc38fd9c4b02a1a875e4fbcd750c53d4bc",
+  "authorization": "https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/12",
+  "technical_decision": "https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/11#issuecomment-7380841582",
+  "base_snapshot": "f0694f0efa644249f63262adb22050db61990189402c6e3ab4bf90970dba7f02",
+  "base_acquisition": 193561284,
+  "documentation_reserve": 100000000,
+  "external_benchmarks_deferred": [
+    "XQuAD",
+    "Belebele",
+    "MultiBLiMP",
+    "all external benchmarks without independent documented origins"
+  ],
+  "new_group_assignment_seed": "DATASET-0002/G1.2r/issue-12/2026-12-03/v1",
+  "empty_or_unproductive_limit": 5,
+  "planning_window_rounds": 8,
+  "holdout": {
+    "min_groups_per_language_domain": 1,
+    "min_bytes_per_language_domain": 1024
+  },
+  "site_min_seconds": {
+    "api.plos.org": 6.1,
+    "en.wikipedia.org": 0.65,
+    "es.wikipedia.org": 0.65
+  },
+  "route_registry": [
+    {
+      "id": "wiki-es-0",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "A",
+      "until": "D"
+    },
+    {
+      "id": "wiki-es-1",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "D",
+      "until": "G"
+    },
+    {
+      "id": "wiki-es-2",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "G",
+      "until": "J"
+    },
+    {
+      "id": "wiki-es-3",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "J",
+      "until": "M"
+    },
+    {
+      "id": "wiki-es-4",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "M",
+      "until": "P"
+    },
+    {
+      "id": "wiki-es-5",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "P",
+      "until": "T"
+    },
+    {
+      "id": "wiki-es-6",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "T",
+      "until": "W"
+    },
+    {
+      "id": "wiki-es-7",
+      "kind": "wiki",
+      "language": "es",
+      "domain": "encyclopedia",
+      "start": "W",
+      "until": "Zzz"
+    },
+    {
+      "id": "books-es-education-0",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "education",
+      "topic": "ciencias naturales"
+    },
+    {
+      "id": "books-es-education-1",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "education",
+      "topic": "historia literatura"
+    },
+    {
+      "id": "books-es-education-2",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "education",
+      "topic": "didáctica física"
+    },
+    {
+      "id": "books-es-education-3",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "education",
+      "topic": "economía explicada"
+    },
+    {
+      "id": "books-es-mathematics-0",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "mathematics",
+      "topic": "matemáticas álgebra"
+    },
+    {
+      "id": "books-es-mathematics-1",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "mathematics",
+      "topic": "cálculo"
+    },
+    {
+      "id": "books-es-mathematics-2",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "mathematics",
+      "topic": "geometría estadística"
+    },
+    {
+      "id": "books-es-mathematics-3",
+      "kind": "wikibooks",
+      "language": "es",
+      "domain": "mathematics",
+      "topic": "probabilidad"
+    },
+    {
+      "id": "wiki-en-0",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "A",
+      "until": "D"
+    },
+    {
+      "id": "wiki-en-1",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "D",
+      "until": "G"
+    },
+    {
+      "id": "wiki-en-2",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "G",
+      "until": "J"
+    },
+    {
+      "id": "wiki-en-3",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "J",
+      "until": "M"
+    },
+    {
+      "id": "wiki-en-4",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "M",
+      "until": "P"
+    },
+    {
+      "id": "wiki-en-5",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "P",
+      "until": "T"
+    },
+    {
+      "id": "wiki-en-6",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "T",
+      "until": "W"
+    },
+    {
+      "id": "wiki-en-7",
+      "kind": "wiki",
+      "language": "en",
+      "domain": "encyclopedia",
+      "start": "W",
+      "until": "Zzz"
+    },
+    {
+      "id": "books-en-education-0",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "education",
+      "topic": "education history"
+    },
+    {
+      "id": "books-en-education-1",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "education",
+      "topic": "physics experiments"
+    },
+    {
+      "id": "books-en-education-2",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "education",
+      "topic": "writing rhetoric"
+    },
+    {
+      "id": "books-en-education-3",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "education",
+      "topic": "economics introduction"
+    },
+    {
+      "id": "books-en-mathematics-0",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "mathematics",
+      "topic": "mathematics algebra"
+    },
+    {
+      "id": "books-en-mathematics-1",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "mathematics",
+      "topic": "calculus"
+    },
+    {
+      "id": "books-en-mathematics-2",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "mathematics",
+      "topic": "geometry statistics"
+    },
+    {
+      "id": "books-en-mathematics-3",
+      "kind": "wikibooks",
+      "language": "en",
+      "domain": "mathematics",
+      "topic": "number theory"
+    },
+    {
+      "id": "editions-es-0",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Trafalgar",
+      "author": "Benito Pérez Galdós",
+      "year": 1873,
+      "death": 1920,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-1",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "La Regenta",
+      "author": "Leopoldo Alas",
+      "year": 1900,
+      "death": 1901,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-2",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Pasarse de listo",
+      "author": "Juan Valera",
+      "year": 1878,
+      "death": 1905,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-3",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Marianela",
+      "author": "Benito Pérez Galdós",
+      "year": 1878,
+      "death": 1920,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-4",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Pepita Jiménez",
+      "author": "Juan Valera",
+      "year": 1874,
+      "death": 1905,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-5",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Tradiciones peruanas",
+      "author": "Ricardo Palma",
+      "year": 1883,
+      "death": 1919,
+      "region": "PE"
+    },
+    {
+      "id": "editions-es-6",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Amalia",
+      "author": "José Mármol",
+      "year": 1851,
+      "death": 1871,
+      "region": "AR"
+    },
+    {
+      "id": "editions-es-7",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "María (Jorge Isaacs)",
+      "author": "Jorge Isaacs",
+      "year": 1867,
+      "death": 1895,
+      "region": "CO"
+    },
+    {
+      "id": "editions-es-8",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Juan Martín El Empecinado",
+      "author": "Benito Pérez Galdós",
+      "year": 1874,
+      "death": 1920,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-9",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Sotileza",
+      "author": "José María de Pereda",
+      "year": 1885,
+      "death": 1906,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-10",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "Doña Perfecta",
+      "author": "Benito Pérez Galdós",
+      "year": 1876,
+      "death": 1920,
+      "region": "ES"
+    },
+    {
+      "id": "editions-es-11",
+      "kind": "wikisource",
+      "language": "es",
+      "domain": "prose",
+      "work": "El Sombrero de Tres Picos",
+      "author": "Pedro Antonio de Alarcón",
+      "year": 1874,
+      "death": 1891,
+      "region": "ES"
+    },
+    {
+      "id": "scielo-es-0",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.org.mx",
+      "issn": "0185-3880",
+      "region": "MX"
+    },
+    {
+      "id": "scielo-es-1",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.org.mx",
+      "issn": "2594-1925",
+      "region": "MX"
+    },
+    {
+      "id": "scielo-es-2",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.org.mx",
+      "issn": "2007-0934",
+      "region": "MX"
+    },
+    {
+      "id": "scielo-es-3",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.org.mx",
+      "issn": "2007-1558",
+      "region": "MX"
+    },
+    {
+      "id": "scielo-es-4",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.cl",
+      "issn": "0718-0705",
+      "region": "CL"
+    },
+    {
+      "id": "scielo-es-5",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.cl",
+      "issn": "0717-6317",
+      "region": "CL"
+    },
+    {
+      "id": "scielo-es-6",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.org.co",
+      "issn": "0120-5609",
+      "region": "CO"
+    },
+    {
+      "id": "scielo-es-7",
+      "kind": "scielo",
+      "language": "es",
+      "domain": "science",
+      "host": "www.scielo.org.co",
+      "issn": "0122-0268",
+      "region": "CO"
+    },
+    {
+      "id": "plos-en-one",
+      "kind": "plos",
+      "language": "en",
+      "domain": "science",
+      "journal": "PLOS ONE",
+      "section": "plosone"
+    },
+    {
+      "id": "plos-en-bio",
+      "kind": "plos",
+      "language": "en",
+      "domain": "science",
+      "journal": "PLOS Biology",
+      "section": "plosbiology"
+    },
+    {
+      "id": "plos-en-climate",
+      "kind": "plos",
+      "language": "en",
+      "domain": "science",
+      "journal": "PLOS Climate",
+      "section": "climate"
+    },
+    {
+      "id": "plos-en-comp",
+      "kind": "plos",
+      "language": "en",
+      "domain": "science",
+      "journal": "PLOS Computational Biology",
+      "section": "ploscompbiol"
+    },
+    {
+      "id": "cedec-es-education-0",
+      "kind": "cedec",
+      "language": "es",
+      "domain": "education",
+      "section": "fisica-y-quimica"
+    },
+    {
+      "id": "cedec-es-education-1",
+      "kind": "cedec",
+      "language": "es",
+      "domain": "education",
+      "section": "biologia-y-geologia"
+    },
+    {
+      "id": "cedec-es-education-2",
+      "kind": "cedec",
+      "language": "es",
+      "domain": "education",
+      "section": "lengua-castellana-y-literatura"
+    },
+    {
+      "id": "cedec-es-education-3",
+      "kind": "cedec",
+      "language": "es",
+      "domain": "education",
+      "section": "geografia-e-historia"
+    },
+    {
+      "id": "cedec-es-education-4",
+      "kind": "cedec",
+      "language": "es",
+      "domain": "education",
+      "section": "interdisciplinar"
+    },
+    {
+      "id": "cedec-es-mathematics-0",
+      "kind": "cedec",
+      "language": "es",
+      "domain": "mathematics",
+      "section": "matematicas"
+    },
+    {
+      "id": "boe-es",
+      "kind": "boe",
+      "language": "es",
+      "domain": "government"
+    },
+    {
+      "id": "uk-en-1999",
+      "kind": "uk",
+      "language": "en",
+      "domain": "government",
+      "year": 1999
+    },
+    {
+      "id": "uk-en-2008",
+      "kind": "uk",
+      "language": "en",
+      "domain": "government",
+      "year": 2008
+    },
+    {
+      "id": "uk-en-2021",
+      "kind": "uk",
+      "language": "en",
+      "domain": "government",
+      "year": 2021
+    },
+    {
+      "id": "uk-en-2023",
+      "kind": "uk",
+      "language": "en",
+      "domain": "government",
+      "year": 2023
+    },
+    {
+      "id": "uk-en-2024",
+      "kind": "uk",
+      "language": "en",
+      "domain": "government",
+      "year": 2024
+    },
+    {
+      "id": "uk-en-2025",
+      "kind": "uk",
+      "language": "en",
+      "domain": "government",
+      "year": 2025
+    },
+    {
+      "id": "se-en",
+      "kind": "standard",
+      "language": "en",
+      "domain": "prose"
+    }
+  ]
+}

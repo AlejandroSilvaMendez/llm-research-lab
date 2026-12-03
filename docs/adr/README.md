@@ -12,3 +12,4 @@ Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguri
 - [0008 · Inferencia local y evaluación del conjunto reservado](0008-inference-and-reserved-evaluation.md)
 
 - [ADR 0009 · Adquisición incremental y separación de DATASET-0002](0009-incremental-data-engine.md)
+- [ADR 0010 · Recuperación adaptativa de DATASET-0002](0010-adaptive-data-recovery.md)

@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-03
+
+- G1.2r. Adquisición adaptativa en CPU por déficit con catálogos paginados. Wikipedia recuperada con procedencia y licencia por revisión, migración auditada y ciego nuevo por grupos. 6.212.689 tokens TRAIN BPE 8.192, 3.106.345 EN y 3.106.344 ES. NO-GO para G1.3. [Informe](docs/reports/g1.2r-data-recovery.md)
+
 ## 2026-12-02
 
 - G1.2. Data Engine v0.2 en CPU con presupuesto por hitos, bloqueo exclusivo, reanudación, deduplicación por grupos y manifiesto local. Hito del 10 % incumplido. Corpus parcial verificable de 6.430.216 tokens TRAIN BPE 8.192. G1.3 queda pendiente. [Informe](docs/reports/g1.2-data-engine.md)

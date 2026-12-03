@@ -46,3 +46,20 @@ La versión de datos usa la política y el plan de G1.2, la caché verificada de
 Los artefactos del corpus y las licencias por documento quedan en el directorio de trabajo excluido de Git. La salida pública agrega solo métricas y hashes. Los snapshots parciales carecen de aptitud para G1.3. La validación del ciego usa hashes y tamaños.
 
 [ADR 0009](adr/0009-incremental-data-engine.md) · [Informe G1.2](reports/g1.2-data-engine.md)
+
+## Operación adaptativa G1.2r
+
+Utiliza el checkout Ubuntu y el entorno de datos existente. Los comandos operativos son:
+
+    scripts/linux/data-recovery.sh start --detach
+    scripts/linux/data-recovery.sh status
+    scripts/linux/data-recovery.sh stop
+    scripts/linux/data-recovery.sh resume --detach
+    scripts/linux/data-recovery.sh report
+    scripts/linux/data-recovery.sh verify
+
+La migración conserva el catálogo y el snapshot de G1.2. El diario de adquisición es compartido y su prefijo se verifica por SHA-256. El bloqueo impide que G1.2 y G1.2r escriban simultáneamente. El manifiesto de migración enlaza la política anterior, el plan anterior y el nuevo registro permitido. Los catálogos, cursores, diarios y texto son locales, excluidos de Git.
+
+La adquisición reanuda los cursores por fuente. Usa cuotas y déficit de TRAIN, licencia, procedencia, costes, cobertura y diversidad para decidir el siguiente hito. La opción de diagnóstico de reparación de código conserva el historial y no cambia la política ni el registro firmado por hash. En el parcial, conservar las decisiones y las particiones previas. Consultar solo metadatos y hashes del ciego tras sellar. No relanzar la adquisición para ignorar una puerta científica fallida.
+
+[ADR 0010](adr/0010-adaptive-data-recovery.md) · [Informe G1.2r](reports/g1.2r-data-recovery.md)
