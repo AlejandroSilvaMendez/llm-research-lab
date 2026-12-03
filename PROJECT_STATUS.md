@@ -1,6 +1,6 @@
 # Estado de llm-research-lab
 
-Actualizado el 3 de diciembre de 2026 con la auditoría FASE 05.5. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 2 de diciembre de 2026 con la auditoría FASE 05.5. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 

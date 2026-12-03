@@ -1,6 +1,6 @@
 # ADR 0006 · Endurecimiento tras la auditoría FASE 05.5
 
-- Fecha: 3 de diciembre de 2026
+- Fecha: 2 de diciembre de 2026
 - Estado: aceptada en FASE 05.5, pendiente de revisión de dirección técnica
 - Contexto: [issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5), [informe de auditoría](../reports/phase-05.5-audit.md) y [ADR 0005](0005-training-engine.md), que esta decisión complementa sin reemplazar.
 

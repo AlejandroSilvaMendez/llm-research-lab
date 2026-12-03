@@ -1,6 +1,6 @@
 # Informe FASE 05.5 · Auditoría integral independiente de GEN-00
 
-3 de diciembre de 2026. Auditor: Claude Code (Claude Opus, sesión nueva distinta de la implementadora de FASE 05). Base `3a42899`. Alcance del [issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5), autorizado por el propietario; hallazgos previos de dirección técnica en el [issue #4](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/4). [Resultados agregados](audit/phase-05.5-results.json) · [ADR 0006](../adr/0006-audit-hardening.md) · [Guía](../training.md)
+2 de diciembre de 2026. Auditor: Claude Code (Claude Opus, sesión nueva distinta de la implementadora de FASE 05). Base `3a42899`. Alcance del [issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5), autorizado por el propietario; hallazgos previos de dirección técnica en el [issue #4](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/4). [Resultados agregados](audit/phase-05.5-results.json) · [ADR 0006](../adr/0006-audit-hardening.md) · [Guía](../training.md)
 
 **Dictamen: GO condicionado** para iniciar el preentrenamiento de GEN-00, sujeto a la autorización explícita de FASE 06 por el propietario y al protocolo de calibración y prueba térmica de este informe. Esta auditoría no autoriza el entrenamiento.
 
