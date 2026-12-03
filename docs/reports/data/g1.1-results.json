@@ -1,0 +1,1476 @@
+{
+  "candidate_16384_text_ratio_from_phase03_validation": 0.8937168180699085,
+  "coverage": {
+    "250": [
+      {
+        "domain": "encyclopedia",
+        "gap_to_target_after_equal_text_factor": 39990797,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 10297,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              984469384,
+              3937877537
+            ],
+            "origin_groups_needed_if_only_source": [
+              71383,
+              107848
+            ],
+            "source": "en.wikipedia.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              1139913263,
+              4319653054
+            ]
+          }
+        ],
+        "target_tokens": 40000000
+      },
+      {
+        "domain": "prose",
+        "gap_to_target_after_equal_text_factor": 30000000,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "Common Pile",
+          "en.wikisource.org"
+        ],
+        "source_options": [],
+        "target_tokens": 30000000
+      },
+      {
+        "domain": "science",
+        "gap_to_target_after_equal_text_factor": 24874899,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 139978,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              221345796,
+              885383186
+            ],
+            "origin_groups_needed_if_only_source": [
+              2782,
+              3787
+            ],
+            "source": "plos",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              320901477,
+              1133605909
+            ]
+          }
+        ],
+        "target_tokens": 25000000
+      },
+      {
+        "domain": "education",
+        "gap_to_target_after_equal_text_factor": 14957400,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 47666,
+        "pending_candidates": [
+          "LibreTexts",
+          "OER Commons",
+          "Pressbooks"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              142754902,
+              571019611
+            ],
+            "origin_groups_needed_if_only_source": [
+              11862,
+              37051
+            ],
+            "source": "en.wikibooks.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              202280499,
+              719121998
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              140638572,
+              562554291
+            ],
+            "origin_groups_needed_if_only_source": [
+              10438,
+              58278
+            ],
+            "source": "en.wikiversity.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              197361887,
+              699447550
+            ]
+          }
+        ],
+        "target_tokens": 15000000
+      },
+      {
+        "domain": "government",
+        "gap_to_target_after_equal_text_factor": 9979901,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 22489,
+        "pending_candidates": [
+          "USGPO/Hansard"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              1656959326,
+              6627837305
+            ],
+            "origin_groups_needed_if_only_source": [
+              1621,
+              3153
+            ],
+            "source": "uk-legislation",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              1698001629,
+              6732006519
+            ]
+          }
+        ],
+        "target_tokens": 10000000
+      },
+      {
+        "domain": "mathematics",
+        "gap_to_target_after_equal_text_factor": 5000000,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "Mathematics Dataset"
+        ],
+        "source_options": [],
+        "target_tokens": 5000000
+      },
+      {
+        "domain": "encyclopedia",
+        "gap_to_target_after_equal_text_factor": 54965487,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 38617,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              727291399,
+              2909165596
+            ],
+            "origin_groups_needed_if_only_source": [
+              53099,
+              159432
+            ],
+            "source": "es.wikipedia.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              946589689,
+              3456358759
+            ]
+          }
+        ],
+        "target_tokens": 55000000
+      },
+      {
+        "domain": "prose",
+        "gap_to_target_after_equal_text_factor": 35000000,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "Common Corpus",
+          "es.wikisource.org"
+        ],
+        "source_options": [],
+        "target_tokens": 35000000
+      },
+      {
+        "domain": "science",
+        "gap_to_target_after_equal_text_factor": 14931296,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 76875,
+        "pending_candidates": [
+          "CSIC",
+          "Common Corpus"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              479015960,
+              1916063842
+            ],
+            "origin_groups_needed_if_only_source": [
+              1818,
+              1818
+            ],
+            "source": "scielo-cl",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              537014796,
+              2058059186
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              2316668095,
+              9266672382
+            ],
+            "origin_groups_needed_if_only_source": [
+              1170,
+              1977
+            ],
+            "source": "scielo-mx",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              2372209646,
+              9398838587
+            ]
+          }
+        ],
+        "target_tokens": 15000000
+      },
+      {
+        "domain": "education",
+        "gap_to_target_after_equal_text_factor": 4958643,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 46275,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              45252272,
+              181009088
+            ],
+            "origin_groups_needed_if_only_source": [
+              7470,
+              21769
+            ],
+            "source": "es.wikibooks.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              64493238,
+              227972952
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              45129055,
+              180516220
+            ],
+            "origin_groups_needed_if_only_source": [
+              2642,
+              10191
+            ],
+            "source": "es.wikiversity.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              64813521,
+              229254085
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              204738077,
+              818952309
+            ],
+            "origin_groups_needed_if_only_source": [
+              4586,
+              7055
+            ],
+            "source": "intef",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              223718158,
+              864872633
+            ]
+          }
+        ],
+        "target_tokens": 5000000
+      },
+      {
+        "domain": "government",
+        "gap_to_target_after_equal_text_factor": 9971794,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 31560,
+        "pending_candidates": [
+          "Parlamento Europeo"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              586088392,
+              2344353569
+            ],
+            "origin_groups_needed_if_only_source": [
+              1664,
+              2691
+            ],
+            "source": "boe",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              627294565,
+              2449178260
+            ]
+          }
+        ],
+        "target_tokens": 10000000
+      },
+      {
+        "domain": "mathematics",
+        "gap_to_target_after_equal_text_factor": 5000000,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "generador procedural ES por evaluar"
+        ],
+        "source_options": [],
+        "target_tokens": 5000000
+      }
+    ],
+    "500": [
+      {
+        "domain": "encyclopedia",
+        "gap_to_target_after_equal_text_factor": 79990797,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 10297,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              1968938768,
+              7875755074
+            ],
+            "origin_groups_needed_if_only_source": [
+              142766,
+              215696
+            ],
+            "source": "en.wikipedia.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              2279826527,
+              8639306109
+            ]
+          }
+        ],
+        "target_tokens": 80000000
+      },
+      {
+        "domain": "prose",
+        "gap_to_target_after_equal_text_factor": 60000000,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "Common Pile",
+          "en.wikisource.org"
+        ],
+        "source_options": [],
+        "target_tokens": 60000000
+      },
+      {
+        "domain": "science",
+        "gap_to_target_after_equal_text_factor": 49874899,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 139978,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              442691593,
+              1770766373
+            ],
+            "origin_groups_needed_if_only_source": [
+              5563,
+              7573
+            ],
+            "source": "plos",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              641802954,
+              2267211819
+            ]
+          }
+        ],
+        "target_tokens": 50000000
+      },
+      {
+        "domain": "education",
+        "gap_to_target_after_equal_text_factor": 29957400,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 47666,
+        "pending_candidates": [
+          "LibreTexts",
+          "OER Commons",
+          "Pressbooks"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              285509805,
+              1142039222
+            ],
+            "origin_groups_needed_if_only_source": [
+              23723,
+              74101
+            ],
+            "source": "en.wikibooks.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              404560999,
+              1438243996
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              281277145,
+              1125108583
+            ],
+            "origin_groups_needed_if_only_source": [
+              20876,
+              116555
+            ],
+            "source": "en.wikiversity.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              394723775,
+              1398895100
+            ]
+          }
+        ],
+        "target_tokens": 30000000
+      },
+      {
+        "domain": "government",
+        "gap_to_target_after_equal_text_factor": 19979901,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 22489,
+        "pending_candidates": [
+          "USGPO/Hansard"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              3313918652,
+              13255674610
+            ],
+            "origin_groups_needed_if_only_source": [
+              3241,
+              6306
+            ],
+            "source": "uk-legislation",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              3396003259,
+              13464013039
+            ]
+          }
+        ],
+        "target_tokens": 20000000
+      },
+      {
+        "domain": "mathematics",
+        "gap_to_target_after_equal_text_factor": 10000000,
+        "language": "en",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "Mathematics Dataset"
+        ],
+        "source_options": [],
+        "target_tokens": 10000000
+      },
+      {
+        "domain": "encyclopedia",
+        "gap_to_target_after_equal_text_factor": 109965487,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 38617,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              1454582798,
+              5818331193
+            ],
+            "origin_groups_needed_if_only_source": [
+              106197,
+              318864
+            ],
+            "source": "es.wikipedia.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              1893179379,
+              6912717518
+            ]
+          }
+        ],
+        "target_tokens": 110000000
+      },
+      {
+        "domain": "prose",
+        "gap_to_target_after_equal_text_factor": 70000000,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "Common Corpus",
+          "es.wikisource.org"
+        ],
+        "source_options": [],
+        "target_tokens": 70000000
+      },
+      {
+        "domain": "science",
+        "gap_to_target_after_equal_text_factor": 29931296,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 76875,
+        "pending_candidates": [
+          "CSIC",
+          "Common Corpus"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              958031921,
+              3832127684
+            ],
+            "origin_groups_needed_if_only_source": [
+              3635,
+              3635
+            ],
+            "source": "scielo-cl",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              1074029593,
+              4116118372
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              4633336191,
+              18533344764
+            ],
+            "origin_groups_needed_if_only_source": [
+              2339,
+              3953
+            ],
+            "source": "scielo-mx",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              4744419293,
+              18797677174
+            ]
+          }
+        ],
+        "target_tokens": 30000000
+      },
+      {
+        "domain": "education",
+        "gap_to_target_after_equal_text_factor": 9958643,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 46275,
+        "pending_candidates": [],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              90504544,
+              362018176
+            ],
+            "origin_groups_needed_if_only_source": [
+              14939,
+              43538
+            ],
+            "source": "es.wikibooks.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              128986476,
+              455945904
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              90258110,
+              361032441
+            ],
+            "origin_groups_needed_if_only_source": [
+              5283,
+              20382
+            ],
+            "source": "es.wikiversity.org",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              129627042,
+              458508170
+            ]
+          },
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              409476154,
+              1637904619
+            ],
+            "origin_groups_needed_if_only_source": [
+              9172,
+              14110
+            ],
+            "source": "intef",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              447436316,
+              1729745267
+            ]
+          }
+        ],
+        "target_tokens": 10000000
+      },
+      {
+        "domain": "government",
+        "gap_to_target_after_equal_text_factor": 19971794,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 31560,
+        "pending_candidates": [
+          "Parlamento Europeo"
+        ],
+        "source_options": [
+          {
+            "eligible_inventory_verified": false,
+            "network_bytes_sensitivity_if_only_source": [
+              1172176784,
+              4688707139
+            ],
+            "origin_groups_needed_if_only_source": [
+              3328,
+              5381
+            ],
+            "source": "boe",
+            "working_disk_bytes_sensitivity_if_only_source": [
+              1254589130,
+              4898356520
+            ]
+          }
+        ],
+        "target_tokens": 20000000
+      },
+      {
+        "domain": "mathematics",
+        "gap_to_target_after_equal_text_factor": 10000000,
+        "language": "es",
+        "observed_pilot_tokens_bpe8192": 0,
+        "pending_candidates": [
+          "generador procedural ES por evaluar"
+        ],
+        "source_options": [],
+        "target_tokens": 10000000
+      }
+    ]
+  },
+  "discovery_evidence": {
+    "https://api.plos.org/text-and-data-mining.html": {
+      "body_sha256": "ee7c94abc89bb92829e649612e1168d9828f9c8b164b9be3896b41b76cadf1bb",
+      "http_status": 200,
+      "utc": "2026-12-03T04:20:43+00:00"
+    },
+    "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use": {
+      "body_sha256": "a24b22f3ba55a56d5f5bb2825fcaa2cf13d6d33448385700c400551461a2e84b",
+      "http_status": 200,
+      "utc": "2026-12-03T04:17:16+00:00"
+    },
+    "https://old.scielo.org/es/sobre-el-scielo/declaracion-de-accesso-abierto/": {
+      "body_sha256": "4bee2975a934d8171280578a5392b449da96fe598d03089ea646c2b534a639a8",
+      "http_status": 200,
+      "utc": "2026-12-03T04:17:36+00:00"
+    },
+    "https://www.boe.es/informacion/aviso_legal/index.php": {
+      "body_sha256": "744fcb66dc62e4d438e4b406d3e2efd829f74b855f8a685d1f6bf90e31429989",
+      "http_status": 200,
+      "utc": "2026-12-03T04:17:17+00:00"
+    },
+    "https://www.europarl.europa.eu/legal-notice/en/": {
+      "body_sha256": null,
+      "http_status": 403,
+      "utc": "2026-12-03T04:22:17+00:00"
+    },
+    "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/": {
+      "body_sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5",
+      "http_status": 200,
+      "utc": "2026-12-03T04:21:57+00:00"
+    }
+  },
+  "documents": {
+    "admitted_units": 255,
+    "bilingual_layouts_admitted": 2,
+    "cross_source_near_pairs": 0,
+    "exact_duplicate_exclusions": 0,
+    "linked_groups_observed_in_both_languages": 0,
+    "median_admitted_bytes_per_token": 3.58638,
+    "near_duplicate_pairs": 0,
+    "processed_units": 313,
+    "tokens_bpe8192_by_language": {
+      "en": 220430,
+      "es": 193327
+    },
+    "wikipedia_wikimedia_link_candidates": 30
+  },
+  "input_selection_sha256": "fabd65cc44902a836d0857c3dd9650773548b4f437afe4dc2c5ed2ddefec9815",
+  "limits": {
+    "gpu_seconds": 0,
+    "paid_usd": 0,
+    "transfer_bytes_decimal": 5000000000
+  },
+  "local_provenance_sha256": "a69f0e98ac1168410619ca42a5d38745c21005c75972b4cbc855f40d68fa033c",
+  "local_transfer_ledger_sha256": "bd9ea5a7f5731c7de3dc0c3703c638efee61ed143908ff9d160561233bf83606",
+  "metadata_controls": [
+    {
+      "count": 4,
+      "language": "en",
+      "source": "en.wikisource.org"
+    },
+    {
+      "count": 4,
+      "language": "es",
+      "source": "es.wikisource.org"
+    },
+    {
+      "count": 1,
+      "language": "es",
+      "restrictive_license_detected": true,
+      "source": "scielo-mx"
+    }
+  ],
+  "phase": "G1.1",
+  "projection_unit_notes": "Source rows are alternative sole-source scenarios, not additive; 0.5x–2x transfer/extraction sensitivity, plus two bytes/token for cache IDs. No performance estimate for missing cells and no proof of eligible inventory.",
+  "published_config_sha256": "ecdd5683640e3ab2f95baf4e3a87e86f52053a0384a629bf8eb1d83a8267e6a3",
+  "schema": 1,
+  "seed": "g1.1/20261202",
+  "source_catalog_upper_bounds_unfiltered": {
+    "en.wikibooks.org": 99248,
+    "en.wikipedia.org": 7272614,
+    "en.wikisource.org": 1143650,
+    "en.wikiversity.org": 37648,
+    "es.wikibooks.org": 8889,
+    "es.wikipedia.org": 2153483,
+    "es.wikisource.org": 90349,
+    "es.wikiversity.org": 2431
+  },
+  "sources": [
+    {
+      "admitted_by_stratum": {
+        "ciencia": 14,
+        "clima": 9,
+        "constitucion": 9,
+        "educacion": 15,
+        "naturaleza": 16
+      },
+      "admitted_licenses": [
+        "https://www.boe.es/informacion/aviso_legal/index.php"
+      ],
+      "admitted_origin_groups": 5,
+      "admitted_units": 63,
+      "body_bytes_per_clean_token": 104.75941,
+      "charged_upper_bytes": 9516354,
+      "clean_bytes": 119627,
+      "clean_yield_fraction": 0.9468,
+      "domain": "government",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "1978": 1,
+        "2006": 1,
+        "2007": 1,
+        "2011": 1,
+        "2021": 1
+      },
+      "epoch_units": {
+        "1978": 9,
+        "2006": 15,
+        "2007": 16,
+        "2011": 14,
+        "2021": 9
+      },
+      "exclusions": {
+        "length_or_incomplete": 10
+      },
+      "language": "es",
+      "language_guess_all": {
+        "es": 69,
+        "uncertain": 4
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 3306207,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        4159,
+        6725
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 73,
+      "raw_extracted_bytes": 126349,
+      "source": "boe",
+      "tokens_bpe8192": 31560,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "history": 5,
+        "language": 3,
+        "mathematics": 3,
+        "physics": 4
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 15,
+      "admitted_units": 15,
+      "body_bytes_per_clean_token": 17.01099,
+      "charged_upper_bytes": 4713966,
+      "clean_bytes": 94404,
+      "clean_yield_fraction": 0.97955,
+      "domain": "education",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2017": 1,
+        "2018": 3,
+        "2020": 2,
+        "2022": 1,
+        "2023": 1,
+        "2024": 3,
+        "2025": 1,
+        "2026": 3
+      },
+      "epoch_units": {
+        "2017": 1,
+        "2018": 3,
+        "2020": 2,
+        "2022": 1,
+        "2023": 1,
+        "2024": 3,
+        "2025": 1,
+        "2026": 3
+      },
+      "exclusions": {
+        "length_or_incomplete": 5
+      },
+      "language": "en",
+      "language_guess_all": {
+        "en": 18,
+        "uncertain": 2
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 456439,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        453,
+        1415
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 20,
+      "raw_extracted_bytes": 96375,
+      "source": "en.wikibooks.org",
+      "tokens_bpe8192": 26832,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "new-post-2023": 16
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 16,
+      "admitted_units": 16,
+      "body_bytes_per_clean_token": 43.99184,
+      "charged_upper_bytes": 4838128,
+      "clean_bytes": 34714,
+      "clean_yield_fraction": 0.72423,
+      "domain": "encyclopedia",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2026": 16
+      },
+      "epoch_units": {
+        "2026": 16
+      },
+      "exclusions": {
+        "language_mismatch_or_uncertain": 1,
+        "length_or_incomplete": 7
+      },
+      "language": "en",
+      "language_guess_all": {
+        "en": 19,
+        "es": 1,
+        "uncertain": 4
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 452984,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        415,
+        627
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 24,
+      "raw_extracted_bytes": 47932,
+      "source": "en.wikipedia.org",
+      "tokens_bpe8192": 10297,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {},
+      "admitted_licenses": [],
+      "admitted_origin_groups": 0,
+      "admitted_units": 0,
+      "body_bytes_per_clean_token": null,
+      "charged_upper_bytes": 1171664,
+      "clean_bytes": 0,
+      "clean_yield_fraction": null,
+      "domain": "prose",
+      "edition_checks": 4,
+      "epoch_origin_groups": {},
+      "epoch_units": {},
+      "exclusions": {},
+      "language": "en",
+      "language_guess_all": {},
+      "metadata_only_candidates": 4,
+      "network_body_bytes": 127080,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": null,
+      "pd_markers": 1,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "pending",
+      "processed_units": 0,
+      "raw_extracted_bytes": 0,
+      "source": "en.wikisource.org",
+      "tokens_bpe8192": 0,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "history": 4,
+        "language": 4,
+        "mathematics": 5,
+        "physics": 4
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 17,
+      "admitted_units": 17,
+      "body_bytes_per_clean_token": 16.75881,
+      "charged_upper_bytes": 4499394,
+      "clean_bytes": 66344,
+      "clean_yield_fraction": 0.96197,
+      "domain": "education",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2015": 1,
+        "2017": 2,
+        "2020": 1,
+        "2021": 1,
+        "2022": 1,
+        "2023": 5,
+        "2025": 2,
+        "2026": 4
+      },
+      "epoch_units": {
+        "2015": 1,
+        "2017": 2,
+        "2020": 1,
+        "2021": 1,
+        "2022": 1,
+        "2023": 5,
+        "2025": 2,
+        "2026": 4
+      },
+      "exclusions": {
+        "language_mismatch_or_uncertain": 1,
+        "length_or_incomplete": 2
+      },
+      "language": "en",
+      "language_guess_all": {
+        "en": 18,
+        "uncertain": 2
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 349153,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        288,
+        1608
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 20,
+      "raw_extracted_bytes": 68967,
+      "source": "en.wikiversity.org",
+      "tokens_bpe8192": 20834,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "física": 5,
+        "historia": 4,
+        "lengua": 5,
+        "matemáticas": 5
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 19,
+      "admitted_units": 19,
+      "body_bytes_per_clean_token": 16.17709,
+      "charged_upper_bytes": 4441900,
+      "clean_bytes": 52047,
+      "clean_yield_fraction": 0.989,
+      "domain": "education",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2015": 1,
+        "2016": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 1,
+        "2026": 14
+      },
+      "epoch_units": {
+        "2015": 1,
+        "2016": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 1,
+        "2026": 14
+      },
+      "exclusions": {
+        "length_or_incomplete": 1
+      },
+      "language": "es",
+      "language_guess_all": {
+        "es": 19,
+        "uncertain": 1
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 254870,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        257,
+        749
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 20,
+      "raw_extracted_bytes": 52626,
+      "source": "es.wikibooks.org",
+      "tokens_bpe8192": 15755,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "new-post-2023": 22
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 22,
+      "admitted_units": 22,
+      "body_bytes_per_clean_token": 23.63609,
+      "charged_upper_bytes": 5888742,
+      "clean_bytes": 137170,
+      "clean_yield_fraction": 0.86866,
+      "domain": "encyclopedia",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2026": 22
+      },
+      "epoch_units": {
+        "2026": 22
+      },
+      "exclusions": {
+        "length_or_incomplete": 2
+      },
+      "language": "es",
+      "language_guess_all": {
+        "es": 22,
+        "uncertain": 2
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 912755,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        386,
+        1159
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 24,
+      "raw_extracted_bytes": 157909,
+      "source": "es.wikipedia.org",
+      "tokens_bpe8192": 38617,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {},
+      "admitted_licenses": [],
+      "admitted_origin_groups": 0,
+      "admitted_units": 0,
+      "body_bytes_per_clean_token": null,
+      "charged_upper_bytes": 1139910,
+      "clean_bytes": 0,
+      "clean_yield_fraction": null,
+      "domain": "prose",
+      "edition_checks": 4,
+      "epoch_origin_groups": {},
+      "epoch_units": {},
+      "exclusions": {},
+      "language": "es",
+      "language_guess_all": {},
+      "metadata_only_candidates": 4,
+      "network_body_bytes": 111203,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": null,
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "pending",
+      "processed_units": 0,
+      "raw_extracted_bytes": 0,
+      "source": "es.wikisource.org",
+      "tokens_bpe8192": 0,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "física": 5,
+        "historia": 3,
+        "lengua": 5,
+        "matemáticas": 4
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 17,
+      "admitted_units": 17,
+      "body_bytes_per_clean_token": 16.13304,
+      "charged_upper_bytes": 4588348,
+      "clean_bytes": 84471,
+      "clean_yield_fraction": 0.97941,
+      "domain": "education",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2015": 3,
+        "2018": 1,
+        "2019": 2,
+        "2020": 1,
+        "2022": 1,
+        "2024": 4,
+        "2025": 1,
+        "2026": 4
+      },
+      "epoch_units": {
+        "2015": 3,
+        "2018": 1,
+        "2019": 2,
+        "2020": 1,
+        "2022": 1,
+        "2024": 4,
+        "2025": 1,
+        "2026": 4
+      },
+      "exclusions": {
+        "length_or_incomplete": 3
+      },
+      "language": "es",
+      "language_guess_all": {
+        "es": 19,
+        "uncertain": 1
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 393630,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        549,
+        2118
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 20,
+      "raw_extracted_bytes": 86247,
+      "source": "es.wikiversity.org",
+      "tokens_bpe8192": 24399,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "fracciones": 3,
+        "insectos": 1,
+        "restaurante": 1,
+        "saludable": 2,
+        "valor": 2
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "admitted_origin_groups": 5,
+      "admitted_units": 9,
+      "body_bytes_per_clean_token": 73.19115,
+      "charged_upper_bytes": 5090310,
+      "clean_bytes": 19650,
+      "clean_yield_fraction": 0.21579,
+      "domain": "education",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "unknown": 5
+      },
+      "epoch_units": {
+        "unknown": 9
+      },
+      "exclusions": {
+        "length_or_incomplete": 4,
+        "rights_unverified": 11
+      },
+      "language": "es",
+      "language_guess_all": {
+        "es": 20,
+        "uncertain": 4
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 448003,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        793,
+        1220
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 24,
+      "raw_extracted_bytes": 91060,
+      "source": "intef",
+      "tokens_bpe8192": 6121,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "climate": 4,
+        "education": 5,
+        "ocean": 5
+      },
+      "admitted_licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ],
+      "admitted_origin_groups": 14,
+      "admitted_units": 14,
+      "body_bytes_per_clean_token": 15.82564,
+      "charged_upper_bytes": 83653062,
+      "clean_bytes": 495956,
+      "clean_yield_fraction": 0.45778,
+      "domain": "science",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2022": 14
+      },
+      "epoch_units": {
+        "2022": 14
+      },
+      "exclusions": {},
+      "language": "en",
+      "language_guess_all": {
+        "en": 14
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 2215241,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        7388,
+        10057
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 14,
+      "pilot_state": "admitted",
+      "processed_units": 14,
+      "raw_extracted_bytes": 1083395,
+      "source": "plos",
+      "tokens_bpe8192": 139978,
+      "unavailable_requests": 6
+    },
+    {
+      "admitted_by_stratum": {
+        "edu": 1,
+        "social": 1
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "admitted_origin_groups": 2,
+      "admitted_units": 2,
+      "body_bytes_per_clean_token": 57.08062,
+      "charged_upper_bytes": 3677178,
+      "clean_bytes": 95975,
+      "clean_yield_fraction": 0.78791,
+      "domain": "science",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2024": 2
+      },
+      "epoch_units": {
+        "2024": 2
+      },
+      "exclusions": {
+        "article_body_boundaries_unverified": 1
+      },
+      "language": "es",
+      "language_guess_all": {
+        "es": 2,
+        "uncertain": 1
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 1641981,
+      "ocr_flags": 1,
+      "origin_group_tokens_p25_p75": [
+        9236,
+        9236
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 3,
+      "pilot_state": "admitted",
+      "processed_units": 3,
+      "raw_extracted_bytes": 121809,
+      "source": "scielo-cl",
+      "tokens_bpe8192": 28766,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "bibliometria": 1,
+        "ocean": 2,
+        "recit": 1
+      },
+      "admitted_licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "admitted_origin_groups": 4,
+      "admitted_units": 4,
+      "body_bytes_per_clean_token": 276.05937,
+      "charged_upper_bytes": 41503678,
+      "clean_bytes": 146424,
+      "clean_yield_fraction": 0.36991,
+      "domain": "science",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "2022": 2,
+        "2023": 1,
+        "2025": 1
+      },
+      "epoch_units": {
+        "2022": 2,
+        "2023": 1,
+        "2025": 1
+      },
+      "exclusions": {
+        "language_mismatch_or_uncertain": 3
+      },
+      "language": "es",
+      "language_guess_all": {
+        "en": 3,
+        "es": 4
+      },
+      "metadata_only_candidates": 1,
+      "network_body_bytes": 13280940,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        8492,
+        14354
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 7,
+      "pilot_state": "admitted",
+      "processed_units": 7,
+      "raw_extracted_bytes": 395834,
+      "source": "scielo-mx",
+      "tokens_bpe8192": 48109,
+      "unavailable_requests": 0
+    },
+    {
+      "admitted_by_stratum": {
+        "1998": 16,
+        "2000": 14,
+        "2008": 12,
+        "2021": 15
+      },
+      "admitted_licenses": [
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      ],
+      "admitted_origin_groups": 4,
+      "admitted_units": 57,
+      "body_bytes_per_clean_token": 296.17048,
+      "charged_upper_bytes": 18676174,
+      "clean_bytes": 84585,
+      "clean_yield_fraction": 0.98202,
+      "domain": "government",
+      "edition_checks": 0,
+      "epoch_origin_groups": {
+        "1998": 1,
+        "2000": 1,
+        "2008": 1,
+        "2021": 1
+      },
+      "epoch_units": {
+        "1998": 16,
+        "2000": 14,
+        "2008": 12,
+        "2021": 15
+      },
+      "exclusions": {
+        "length_or_incomplete": 7
+      },
+      "language": "en",
+      "language_guess_all": {
+        "en": 61,
+        "uncertain": 3
+      },
+      "metadata_only_candidates": 0,
+      "network_body_bytes": 6660578,
+      "ocr_flags": 0,
+      "origin_group_tokens_p25_p75": [
+        3549,
+        6906
+      ],
+      "pd_markers": 0,
+      "pii_candidate_body_units_flagged": 0,
+      "pii_raw_units_flagged": 0,
+      "pilot_state": "admitted",
+      "processed_units": 64,
+      "raw_extracted_bytes": 86134,
+      "source": "uk-legislation",
+      "tokens_bpe8192": 22489,
+      "unavailable_requests": 0
+    }
+  ],
+  "tokenizer_sha256": "b87a13c52362d90ccb2d14744083c531458127a027c491e100ca9b6bc919c8c4",
+  "transfer": {
+    "attempts": 328,
+    "charged_bytes": 303774580,
+    "discovery_reserve_bytes": 100000000,
+    "observed_body_bytes": 31331440,
+    "unsettled_or_failed_attempts": 42
+  }
+}

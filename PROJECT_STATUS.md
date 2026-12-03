@@ -1,6 +1,6 @@
 # Estado de llm-research-lab
 
-Actualizado el 2 de diciembre de 2026 con la propuesta de FASE 09. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 2 de diciembre de 2026 con el cierre del piloto G1.1. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 
@@ -18,7 +18,8 @@ Construir un modelo de lenguaje general con pesos inicializados desde cero, dato
 | 06 · Preentrenamiento GEN-00 | Aprobada por dirección técnica para GEN-00 experimental ([issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6)) |
 | 07 · Evaluación e inferencia | Aprobada como evaluación de GEN-00 experimental ([issue #7](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/7)) |
 | 08 · Modelo conversacional | Diferida por el propietario |
-| 09 · Revisión científica y diseño GEN-01 | Propuesta entregada; revisión de dirección pendiente ([issue #8](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8)) |
+| 09 · Revisión científica y diseño GEN-01 | [Aprobada como diseño provisional](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8#issuecomment-7367362921) |
+| G1.1 · Piloto de datos GEN-01 | Piloto CPU completado. Recomendación de no iniciar G1.2 hasta cubrir los déficits de evidencia del [informe](docs/reports/g1.1-data-pilot.md). [Issue #9](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/9) |
 
 La auditoría contrastó remotamente documentación, código y métricas publicadas. Las pruebas y la reconstrucción se ejecutaron en el laboratorio local. Dirección técnica no las reejecutó de forma independiente.
 
@@ -40,7 +41,7 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 - En FASE 01, 24 pasos de AdamW en la Radeon redujeron la pérdida FP32 de 1,327543 a 0,002540. Pasaron FP16 y BF16 mixtas, 4 casos de benchmark CPU y 12 de GPU. [Informe AMD](docs/reports/phase-01-resume.md)
 - En FASE 02, DATASET-0001 alcanzó 109.999.554 bytes UTF-8 y 34.718 documentos. El balance de bytes fue prácticamente 50/50 entre inglés y español. La reconstrucción coincidió en hash lógico y particiones. Pasaron 15 pruebas, Ruff y pip check. [Informe](docs/reports/phase-02.md) · [Auditoría](docs/reports/dataset-0001-audit.md) · [Resumen del manifiesto](docs/reports/data/dataset-0001.manifest.json)
-- En FASE 03, los tres BPE hicieron round-trip íntegro en train y validation. El de 8.192 emitió 29.052.609 tokens train y 1.584.070 validation. Una segunda corrida reprodujo su JSON. El conjunto test sigue reservado. [Resultados agregados](docs/reports/tokenizer/phase-03-results.json)
+- En FASE 03, los tres BPE hicieron round-trip íntegro en train y validation. El de 8.192 emitió 29.052.609 tokens train y 1.584.070 validation. Una segunda corrida reprodujo su JSON. En esa fase, test permaneció reservado. FASE 07 lo consumió para GEN-00. [Resultados agregados](docs/reports/tokenizer/phase-03-results.json)
 - En FASE 04 pasaron 86 pruebas CPU, Ruff y pip check. La Radeon superó paridad, causalidad, padding y 30 pasos AdamW sintéticos en FP32 y BF16, y 48 casos de benchmark en 39,5 s de carga. A contexto 512 y lote 8, el paso completo alcanzó 23,7 ktok/s en FP32 y 68,9 ktok/s en BF16, con 1,2 a 1,4 GiB reservados. GPU máxima 55 °C. [Resultados](docs/reports/model/phase-04-results.json)
 - En FASE 05 pasaron 138 pruebas, Ruff y pip check. La caché real cubre 29.083.989 transiciones train y 1.585.676 validation sin abrir test. La reanudación fue idéntica bit a bit en CPU FP32 y en dos corridas GPU cortas. El dry-run real midió 4,0 % de padding y 169 ktok/s de forward sin actualizar pesos; el paso de entrenamiento sintético alcanzó 71 ktok/s. GPU máxima 59 °C en cargas cortas. [Resultados](docs/reports/training/phase-05-results.json)
 - En FASE 05.5, 11 sondas sobre `3a42899` reprodujeron 10 defectos; tras las correcciones no se reproduce ninguno. Pasaron 164 pruebas, Ruff y pip check. La reanudación sigue idéntica bit a bit en CPU FP32 y GPU BF16 con las mismas pérdidas que FASE 05. El muestreador independiente sobrevivió al shell del agente y su parada detuvo una corrida GPU con checkpoint. Corpus, tokenizador y caché real se verificaron de forma independiente; las referencias de conteo en validation son 7,399 (unigrama) y 5,585 (bigrama) nats. [Informe](docs/reports/phase-05.5-audit.md) · [Resultados](docs/reports/audit/phase-05.5-results.json)
@@ -50,6 +51,6 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 ## Condiciones para la siguiente fase
 
-- GEN-01 no está autorizado. El siguiente paso propuesto es el piloto de datos G1.1 (hasta 5 GB, sin GPU), tras la revisión de dirección. [Decisiones pedidas](docs/reports/phase-09-gen01-design.md#12-decisiones-que-se-piden)
+- La única subfase de GEN-01 autorizada y completada es G1.1. G1.2 requiere cerrar los déficits de fuentes y una autorización nueva. G1.4a (runner y pruebas CPU) y G1.4b (arquitectura y benchmark GPU) tienen puertas separadas conforme a la [hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
 - GEN-00 queda congelado como referencia: [inventario de hashes](docs/reports/design/gen00-baseline.json). Su test está consumido.
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

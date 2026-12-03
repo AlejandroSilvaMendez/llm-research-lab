@@ -2,6 +2,9 @@
 
 ## 2026-12-02
 
+- G1.1. Piloto CPU con transferencia acotada, verificación de permisos por documento y proyecciones bilingües de 250 M y 500 M. [Informe](docs/reports/g1.1-data-pilot.md) y [métricas](docs/reports/data/g1.1-results.json).
+- Registrada la [aprobación provisional de FASE 09](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8#issuecomment-7367362921). Se incorpora la independencia de agentes como requisito permanente y se separa G1.4a (runner y validación CPU) de G1.4b (arquitectura y benchmark GPU).
+
 - FASE 09: revisión científica de GEN-00 y propuesta de GEN-01 (arquitectura, DATASET-0002, ciego nuevo, matriz de experimentos, presupuestos y puertas), registro de fuentes candidatas, estimaciones reproducibles e inventario congelado de GEN-00 con copia protegida del checkpoint final. FASE 08 diferida. Registrada la aprobación de FASE 07.
 
 - FASE 07: Inference Engine v0.1 (carga verificada, muestreo, UTF-8 incremental, CLI y página local), evaluador congelado de validation y test, batería de 32 salidas y 20 sondas, solapamiento y memorización, paridad CPU/GPU, lanzador de Windows, 30 pruebas nuevas y ADR 0008. Registrada la aprobación de FASE 06: el supervisor no protege ante SIGKILL y la corrida no se reanuda.

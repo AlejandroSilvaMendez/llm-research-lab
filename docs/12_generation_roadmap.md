@@ -8,6 +8,6 @@
 | GEN-03 · Advanced Model | 250 M | Datos de mayor calidad y cantidad, optimización de arquitectura, herramientas y memoria documental |
 | Posteriores | Por determinar | Aprendizaje continuo, sintéticos verificables, profesores licenciados, currículo adaptativo, automatización experimental y entrenamiento distribuido |
 
-La propuesta cuantitativa de GEN-01, pendiente de aprobación, está en el [informe de FASE 09](reports/phase-09-gen01-design.md).
+El [diseño cuantitativo de GEN-01](reports/phase-09-gen01-design.md) tiene [aprobación provisional](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8#issuecomment-7367362921). El [piloto G1.1](reports/g1.1-data-pilot.md) aporta evidencia de fuentes. La [hoja de ruta](../ROADMAP.md#gen-01) fija la validación CPU de independencia en G1.4a antes de arquitectura y benchmark GPU en G1.4b.
 
 Cada escalado exige validar la generación anterior, reproducir el pipeline, estimar coste de datos y cómputo, revisar licencias y demostrar que hay presupuesto medido. Los tamaños son hipótesis revisables. La destilación, los profesores, la autonomía y los datos sintéticos masivos requieren investigación y autorización posterior.

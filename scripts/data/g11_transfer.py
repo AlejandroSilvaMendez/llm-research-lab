@@ -1,0 +1,183 @@
+"""Bounded, cached HTTP sampling for the G1.1 CPU pilot. No automatic retries."""
+
+import argparse
+import datetime as dt
+import fcntl
+import hashlib
+import http.client
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+LIMIT = 5_000_000_000
+WIRE_ALLOWANCE = 131_072
+# External discovery (official pages searched in the browser) has no exposed byte meter.
+DISCOVERY_RESERVE = 100_000_000
+ROOT = Path("artifacts/data-pilot/g1.1")
+CONTACT = "https://github.com/AlejandroSilvaMendez"
+USER_AGENT = f"LLMResearchLab-G11/0.1 ({CONTACT})"
+REQUEST_DEADLINE_S = 20
+
+
+def digest(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def utc():
+    return dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+
+def save_json(path, value):
+    with path.with_suffix(".tmp").open("w", encoding="utf-8") as stream:
+        stream.write(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    path.with_suffix(".tmp").replace(path)
+    descriptor = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+class BudgetError(RuntimeError):
+    pass
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class Ledger:
+    def __init__(self, root=ROOT, limit=LIMIT, reserve=DISCOVERY_RESERVE):
+        self.root = root
+        self.limit = limit
+        self.reserve = reserve
+        self.path = root / "transfer.json"
+        self.opener = urllib.request.build_opener(NoRedirect())
+
+    def load(self):
+        if self.path.exists():
+            state = json.loads(self.path.read_text(encoding="utf-8"))
+            if (state["limit"], state["discovery_reserve"]) != (self.limit, self.reserve):
+                raise BudgetError("Existing transfer bounds cannot change")
+            return state
+        return {"limit": self.limit, "discovery_reserve": self.reserve, "attempts": []}
+
+    @staticmethod
+    def charged(state):
+        return state["discovery_reserve"] + sum(r["charged"] for r in state["attempts"])
+
+    def fetch(self, url, cap, *, accept=None, refresh=False):
+        if urllib.parse.urlsplit(url).scheme != "https" or cap <= 0:
+            raise ValueError("HTTPS URL and positive body limit required")
+        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        (self.root / "http").mkdir(exist_ok=True, mode=0o700)
+        path = self.root / "http" / digest(url.encode())
+        with (self.root / "transfer.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            state = self.load()
+            if path.exists() and not refresh:
+                data = path.read_bytes()
+                expected = next(
+                    (
+                        row["sha256"]
+                        for row in reversed(state["attempts"])
+                        if row["url"] == url and row["status"] == "ok"
+                    ),
+                    None,
+                )
+                if digest(data) == expected and len(data) <= cap:
+                    return data
+                raise BudgetError("Cached response integrity or size does not match")
+            # Reserve even for timeouts and interrupted requests, including an excess probe byte.
+            reservation = 2 * (cap + 1) + WIRE_ALLOWANCE
+            if self.charged(state) + reservation > self.limit:
+                raise BudgetError("G1.1 transfer limit would be exceeded")
+            row = {
+                "url": url,
+                "started": utc(),
+                "status": "reserved",
+                "body_cap": cap,
+                "charged": reservation,
+                "body_bytes": 0,
+            }
+            state["attempts"].append(row)
+            save_json(self.path, state)
+            request = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept-Encoding": "identity",
+                    "Accept": accept or "*/*",
+                },
+            )
+            received = bytearray()
+            try:
+                deadline = time.monotonic() + REQUEST_DEADLINE_S
+                with self.opener.open(request, timeout=8) as response:
+                    length = response.headers.get("Content-Length")
+                    if length is not None and int(length) > cap:
+                        raise ValueError("Content-Length exceeds per-response cap")
+                    while True:
+                        if time.monotonic() > deadline:
+                            raise TimeoutError("Request deadline exceeded")
+                        block = response.read1(min(65536, cap + 1 - len(received)))
+                        if not block:
+                            break
+                        received.extend(block)
+                        if len(received) > cap:
+                            raise ValueError("Response exceeds per-response cap")
+                    if length is not None and int(length) != len(received):
+                        raise ValueError("Partial response")
+                    if response.headers.get("Content-Encoding", "identity") != "identity":
+                        raise ValueError("Expected an uncompressed response")
+                data = bytes(received)
+                temporary = path.with_suffix(".tmp")
+                temporary.write_bytes(data)
+                temporary.replace(path)
+                row.update(status="ok", sha256=digest(data), charged=2 * len(data) + WIRE_ALLOWANCE)
+                return data
+            except (OSError, ValueError, http.client.HTTPException) as error:
+                row.update(status="error", error=type(error).__name__)
+                if isinstance(error, urllib.error.HTTPError):
+                    row["http_status"] = error.code
+                    row["retry_after"] = error.headers.get("Retry-After")
+                    if error.code in (301, 302, 303, 307, 308):
+                        row["redirect_location"] = error.headers.get("Location")
+                    error.close()
+                else:
+                    row["reason"] = str(error)[:180]
+                return None
+            finally:
+                row.update(finished=utc(), body_bytes=len(received))
+                save_json(self.path, state)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    args = parser.parse_args()
+    ledger = Ledger()
+    for name, url, cap, *accept in json.loads(args.manifest.read_text(encoding="utf-8")):
+        try:
+            data = ledger.fetch(url, cap, accept=accept[0] if accept else None)
+            entry = next(row for row in reversed(ledger.load()["attempts"]) if row["url"] == url)
+            print(
+                name,
+                entry["status"],
+                len(data or b""),
+                entry.get("http_status", entry.get("reason", "")),
+                flush=True,
+            )
+        except BudgetError as error:
+            print(name, error, flush=True)
+
+
+if __name__ == "__main__":
+    main()

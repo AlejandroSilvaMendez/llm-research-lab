@@ -24,7 +24,7 @@
 | Datos (FASE 02) | 31.380 documentos de train, 99 MB, solo Wikipedia 2023, 50/50 por bytes |
 | Tokenización (FASE 03) | BPE 8.192: 3,45 bytes/token; 16.384 usa 10,6 % menos tokens en validation |
 | Modelo (FASE 04) | 6,92 M de parámetros, contexto 512 |
-| Entrenamiento (FASE 06) | 29,1 M de tokens únicos, 2,64 épocas, 11 tokens por parámetro; 70 k tokens/s, 2,97 GiB, máximo 61 °C; la pérdida seguía bajando despacio al terminar |
+| Entrenamiento (FASE 06) | 29,05 M de tokens de contenido de train (4,2 por parámetro), 2,64 épocas y 76,9 M de tokens de entrada procesados (11,1 por parámetro); 70 k tokens/s, 2,97 GiB, máximo 61 °C; la pérdida seguía bajando despacio al terminar |
 | Pérdida (FASE 07) | Validation 3,445 y test 3,450 nats (IC 95 % 3,420–3,481); test 1,451 bits/byte frente a 2,348 del bigrama y 3,111 del unigrama |
 | Por idioma | Test EN 3,534 y ES 3,364 nats; 1,504 y 1,397 bits/byte (textos distintos) |
 | Generación | Greedy: 76 % de 4-gramas repetidos de media y 16/16 salidas mayormente repetidas. Muestreo (T 0,8): 7 %, con texto sin sentido o falso |
@@ -249,15 +249,16 @@ Cada una requiere autorización propia y entrega revisable.
 | Subfase | Contenido | Descarga | GPU | Entrega y puerta |
 | --- | --- | --- | --- | --- |
 | G1.1 Piloto de datos | Verificar licencias por documento, medir rendimiento y español | ≤ 5 GB | 0 | Informe; ¿se cubren las celdas? |
-| G1.2 DATASET-0002 | Data Engine v0.2, deduplicación, filtros, splits y ciego sellado | ≤ 55 GB más | 0 | Manifiesto reproducible |
+| G1.2 DATASET-0002 | Data Engine v0.2, deduplicación, filtros, splits y ciego sellado | Saldo global tras G1.1 y reserva de evaluación | 0 | Manifiesto reproducible |
 | G1.3 Tokenizador | Comparación y elección por la regla | 0 | 0 | Artefacto y hash |
-| G1.4 Arquitectura y motor | Configuración B, caché KV, mejoras de supervisión, benchmark sintético | 0 | ≤ 1 h | Puerta de presupuesto |
+| G1.4a Runner | Independencia local, simulación y pruebas de interrupción, presupuesto y recuperación | 0 | 0 | Validación CPU de independencia |
+| G1.4b Arquitectura y benchmark | Configuración B, caché KV y benchmark sintético | 0 | ≤ 1 h | G1.4a aceptada y puerta de presupuesto |
 | G1.5 Controles | E0, E1, E1s, E2, E3, E-LR | ≤ 1 GB de evaluación | ≤ 8 h | Decisión de LR y de continuar |
 | G1.6 Entrenamiento principal | E4 por sesiones | 0 | ≤ 28 h | Checkpoints y curvas |
 | G1.7 Evaluación | Protocolo congelado y ciego una vez | 0 | ≤ 3 h | Informe y puerta |
 | G1.8 SFT (condicional) | Solo si pasa la puerta | ≤ 1 GB | por proponer | Autorización aparte |
 
-Tope acumulado: 40 h de GPU y 60 GB de descarga de corpus.
+Tope provisional acumulado de 40 h de GPU y 60 GB de transferencia para piloto, corpus y evaluación. Reservar margen de evaluación antes de G1.2.
 
 ### Se reutiliza y se construye
 
@@ -289,6 +290,8 @@ Es probable que G1.4 necesite alguna dependencia nueva; se justificará y pedir�
 | Mantenimiento de la tubería con un solo equipo | Medio | Subfases cortas y reproducibles |
 
 ## 12. Decisiones que se piden
+
+[Dirección aprobó provisionalmente el diseño](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8#issuecomment-7367362921) y el propietario autorizó el [piloto G1.1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/9). Las demás autorizaciones corresponden a sus respectivas subfases.
 
 1. Aprobar o modificar: modelo B, 250 M de tokens, mezcla y topes.
 2. Autorizar solo **G1.1, el piloto de datos** (hasta 5 GB, sin GPU) como siguiente paso.
