@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "GEN-00 step 6000 (EXP-PRETRAIN-001)",
+  "checkpoint": "artifacts/train/EXP-PRETRAIN-001/run/checkpoints/step-000006000",
+  "state_sha256": "74d592bef66e096396dda12979781d592758adf3e9c9ff2f291787cb4c4cfd15",
+  "step": 6000,
+  "parameters": 6917376,
+  "model_config": "configs/model/gen00.json",
+  "tokenizer": "artifacts/tokenizer/EXP-TOK-002/bpe-8192",
+  "tokenizer_sha256": "b87a13c52362d90ccb2d14744083c531458127a027c491e100ca9b6bc919c8c4"
+}

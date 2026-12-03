@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "phase": "07",
+  "experiment": "EXP-EVAL-001",
+  "frozen": "Versioned before any generation from the checkpoint and before test rows were read. Nothing here may change in response to test results.",
+  "model": "configs/inference/gen00.json",
+  "state_sha256": "74d592bef66e096396dda12979781d592758adf3e9c9ff2f291787cb4c4cfd15",
+  "tokenizer": "artifacts/tokenizer/EXP-TOK-002/bpe-8192",
+  "tokenizer_config": "configs/tokenizer/gen00.json",
+  "tokenizer_sha256": "b87a13c52362d90ccb2d14744083c531458127a027c491e100ca9b6bc919c8c4",
+  "corpus_logical_sha256": "b8c163ca96652ba32c833d2c91f607f156c0b52237e8eff07de673e9c7537798",
+  "test_shards": [
+    {
+      "path": "test/part-00000.parquet",
+      "rows": 1500,
+      "bytes": 2251260,
+      "sha256": "27d17c7fac9f6e9ea80335912366a2dd1328c7f7c492e541977a6c40c0e354e9"
+    },
+    {
+      "path": "test/part-00001.parquet",
+      "rows": 232,
+      "bytes": 291725,
+      "sha256": "c7d6282112c1d0fde024e26b7a5e27946097eb62a76020cc24fad57d12f0a8c0"
+    }
+  ],
+  "token_cache": "datasets/token-cache/DATASET-0001-bpe8192",
+  "token_cache_sha256": {
+    "train_ids": "4e8fc6a5ef90f5f88de5967ab092dc6305357ca92dc59c1de951cef0766d6737",
+    "train_offsets": "cc280534cd26b0270193a6445d9f678b5db2b065a80d6736f8b22831212468a6",
+    "validation_ids": "8d20daf0a33cdd80ae9fa01affb01f39eb749db2e0cd859c3a8191fc74a3eb76",
+    "validation_offsets": "4a99af719832d9fddd2cf82f44868f893f892517d1d142a471e919cfd05f43d4"
+  },
+  "access_scope": "Test documents may be read only by llm_lab.evaluation.reserved under FASE-07 authorization, for scoring and overlap diagnostics. Never for training, tokenizer fitting, checkpoint selection, parameter or sampling changes. Training guards are unchanged. After this evaluation the test split counts as consumed for GEN-00.",
+  "scoring": {
+    "device": "cpu",
+    "precision": "fp32",
+    "threads": 8,
+    "batch_size": 16,
+    "pad_multiple": 64,
+    "context": 512,
+    "stride": 511,
+    "metric": "target-weighted mean negative log-likelihood in nats over every transition, EOS included; perplexity exp(loss); bits per byte = total loss in bits / UTF-8 bytes of document texts",
+    "baselines": "uniform; add-one unigram and add-one bigram counts fitted on train targets only, scored on the same targets",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261207
+  },
+  "overlap_window_tokens": 32,
+  "prompts": "configs/eval/phase07-prompts.json",
+  "prompts_sha256": "32b0aebdef3857b18727bb4b7b9ca6f36099d74a7931590985b58a8c7736868a",
+  "decodings": {
+    "greedy": {
+      "greedy": true,
+      "max_new_tokens": 128,
+      "seed": 0
+    },
+    "sample": {
+      "greedy": false,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.95,
+      "seed": 20261207,
+      "max_new_tokens": 128
+    }
+  },
+  "fact_criteria": "Greedy (16 new tokens): the accepted answer appears as a whole word, case-insensitive, within the first 40 characters and no written distractor appears before it. Choice: among the answer and three distractors, highest total log-probability after the prompt (longer options are penalized). Wilson 95% intervals. 20 probes cannot establish knowledge in general.",
+  "publication_rule": "All outputs of the battery are published in full unless an output shares a 32-token window with train or matches an email, URL or long-number pattern; an omission is listed with its reason. No output is chosen or dropped for its quality. Coherence is not scored automatically or by any external model."
+}

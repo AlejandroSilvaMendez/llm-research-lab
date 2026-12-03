@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEN-00 local</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1c1b19; --soft:#5d5a53; --line:#d9d6ce; --model:#0b5d4e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161513; --card:#201f1c; --ink:#ecebe6; --soft:#aaa69c; --line:#38362f; --model:#7fd9c3; }
+  }
+  body { margin:0; padding:24px 16px; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.note { color:var(--soft); margin:0 0 18px; }
+  textarea, input { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; box-sizing:border-box; }
+  textarea { width:100%; min-height:90px; resize:vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0; align-items:flex-end; }
+  label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--soft); }
+  label input[type=number] { width:96px; }
+  label.check { flex-direction:row; align-items:center; gap:6px; padding-bottom:9px; font-size:14px; }
+  button { font:inherit; padding:8px 16px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:inherit; cursor:pointer; }
+  button.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  button:disabled { opacity:.45; cursor:default; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-top:14px; }
+  article pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:15px/1.6 ui-serif, Georgia, serif; }
+  .prompt { color:var(--soft); }
+  .model { color:var(--model); }
+  footer { font-size:12px; color:var(--soft); margin-top:8px; }
+</style>
+<main>
+  <h1>GEN-00 · prueba local</h1>
+  <p class="note">Modelo base de 6,9 millones de parámetros entrenado desde cero. <strong>Continúa texto; no conversa ni obedece instrucciones</strong>, y a menudo escribe cosas falsas o sin sentido. Funciona mejor empezando una frase de estilo enciclopédico, en español o inglés. Aquí no se guarda nada.</p>
+  <textarea id="prompt" aria-label="Comienzo del texto">La fotosíntesis es el proceso mediante el cual</textarea>
+  <div class="row">
+    <label>Tokens nuevos<input id="max" type="number" min="1" max="1024" value="100"></label>
+    <label>Temperatura<input id="temperature" type="number" min="0.05" max="5" step="0.05" value="0.8"></label>
+    <label>Top-k (0 = sin)<input id="top_k" type="number" min="0" max="8192" value="40"></label>
+    <label>Top-p<input id="top_p" type="number" min="0.05" max="1" step="0.05" value="0.95"></label>
+    <label>Semilla<input id="seed" type="number" min="0" value="1"></label>
+    <label class="check"><input id="greedy" type="checkbox"> Greedy (sin azar)</label>
+  </div>
+  <div class="row">
+    <button class="primary" id="go">Continuar el texto</button>
+    <button id="stop" disabled>Detener</button>
+    <label class="check"><input id="advance" type="checkbox" checked> Nueva semilla en cada intento</label>
+  </div>
+  <section id="results" aria-live="polite"></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let controller = null;
+function element(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+async function run() {
+  const body = {
+    prompt: $("prompt").value, max_new_tokens: Number($("max").value), seed: Number($("seed").value),
+    greedy: $("greedy").checked, temperature: Number($("temperature").value),
+    top_k: Number($("top_k").value), top_p: Number($("top_p").value)
+  };
+  const card = element("article"), pre = element("pre"), out = element("span", "model"), foot = element("footer", "", "Generando…");
+  pre.append(element("span", "prompt", body.prompt), out);
+  card.append(pre, foot);
+  $("results").prepend(card);
+  $("go").disabled = true; $("stop").disabled = false;
+  controller = new AbortController();
+  try {
+    const response = await fetch("/generate", { method: "POST", signal: controller.signal,
+      headers: { "Content-Type": "application/json", "X-GEN00": "1" }, body: JSON.stringify(body) });
+    if (!response.ok) throw new Error((await response.json()).error);
+    const reader = response.body.getReader(), decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let cut;
+      while ((cut = buffer.indexOf("\n")) >= 0) {
+        const event = JSON.parse(buffer.slice(0, cut));
+        buffer = buffer.slice(cut + 1);
+        if (event.type === "token") out.textContent += event.text;
+        else {
+          out.textContent += event.tail;
+          const speed = event.decode_seconds > 0 ? Math.round(event.decode_tokens / event.decode_seconds) : 0;
+          const how = body.greedy ? "greedy" : `T=${body.temperature}, top-k=${body.top_k}, top-p=${body.top_p}, semilla ${body.seed}`;
+          foot.textContent = `Gris: tu texto. Color: el modelo. ${how} · ${event.new_tokens} tokens · fin: ${event.stop_reason} · ${speed} tok/s`;
+        }
+      }
+    }
+  } catch (error) {
+    foot.textContent = error.name === "AbortError" ? "Detenido por ti." : "Error: " + error.message;
+  } finally {
+    $("go").disabled = false; $("stop").disabled = true;
+    if ($("advance").checked && !body.greedy) $("seed").value = body.seed + 1;
+  }
+}
+$("go").addEventListener("click", run);
+$("stop").addEventListener("click", () => controller && controller.abort());
+</script>
+</html>
