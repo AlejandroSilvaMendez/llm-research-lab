@@ -3,8 +3,9 @@
 # The sampler is created through the documented Win32_Process.Create CIM method, so its parent
 # is the WMI provider host and not the agent, terminal or app that asked for it: closing those
 # does not end it. It runs as the same user, without elevation, services, scheduled tasks or
-# changes to the machine or user execution policy. Like the agent's own PowerShell tool, the
-# child receives a process-scoped execution policy for the copied script only.
+# changes to the machine or user execution policy. The child receives the process-scoped
+# RemoteSigned policy, authorized by the owner for this sampler in FASE 06: the local copy runs,
+# unsigned downloaded scripts stay blocked, and nothing persists after the process ends.
 #
 # The script is copied into the run's telemetry directory and its SHA-256 is recorded, so the
 # running sampler does not depend on the WSL checkout. Stop it with the stop file it reports.
@@ -33,7 +34,7 @@ Copy-Item -LiteralPath $source -Destination $script
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash.ToLowerInvariant()
 
 $arguments = @(
-    '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass',
+    '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'RemoteSigned',
     '-File', "`"$script`"", '-DurationSeconds', $DurationSeconds,
     '-IntervalMilliseconds', $IntervalMilliseconds, '-OutputPath', "`"$csv`"",
     '-StopFile', "`"$stop`"", '-IdentityPath', "`"$identityPath`""

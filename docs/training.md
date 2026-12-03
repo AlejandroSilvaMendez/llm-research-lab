@@ -1,6 +1,6 @@
 # Pretraining Engine v0.1 · guía de operación
 
-Motor local de preentrenamiento causal para GEN-00. FASE 05 autoriza construirlo y validarlo. Actualizar pesos con el corpus real pertenece a FASE 06, que requiere una autorización nueva. [Informe](reports/phase-05.md) · [ADR 0005](adr/0005-training-engine.md) · [Contrato del modelo](model.md)
+Motor local de preentrenamiento causal para GEN-00. FASE 05 lo construyó y FASE 05.5 lo auditó. El propietario autorizó FASE 06, el primer preentrenamiento con el corpus ([issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6)); FASE 07 no está autorizada. [Informe](reports/phase-05.md) · [ADR 0005](adr/0005-training-engine.md) · [Contrato del modelo](model.md)
 
 ## Componentes
 
@@ -85,7 +85,7 @@ El muestreador se inicia desde Windows, una vez por corrida, con el lanzador ind
 & .\scripts\windows\start_gpu_sampler.ps1 -TelemetryDirectory <carpeta nueva fuera de AppData> -DurationSeconds 3600
 ```
 
-El lanzador crea el proceso con `Win32_Process.Create` de CIM, como el mismo usuario y sin elevación. Su padre es el proveedor WMI y no el agente ni la terminal, así que cerrar la sesión del agente, el shell o la app no lo detiene. Copia el script en la carpeta con su SHA-256 y escribe `launch.json` (PID, ruta WSL del CSV, archivo de parada) y `sampler.json` (inicio, fin, motivo y número de muestras). Mantiene un cliente `wsl.exe` acotado a la duración para que la distribución no se apague por falta de clientes, y lo cierra al terminar. Para detenerlo, crea el archivo `stop` de la carpeta. No cambia la política de ejecución de máquina ni de usuario: su proceso recibe `-ExecutionPolicy Bypass` de ámbito de proceso, el mismo mecanismo con que se ejecuta la herramienta PowerShell del agente.
+El lanzador crea el proceso con `Win32_Process.Create` de CIM, como el mismo usuario y sin elevación. Su padre es el proveedor WMI y no el agente ni la terminal, así que cerrar la sesión del agente, el shell o la app no lo detiene. Copia el script en la carpeta con su SHA-256 y escribe `launch.json` (PID, ruta WSL del CSV, archivo de parada) y `sampler.json` (inicio, fin, motivo y número de muestras). Mantiene un cliente `wsl.exe` acotado a la duración para que la distribución no se apague por falta de clientes, y lo cierra al terminar. Para detenerlo, crea el archivo `stop` de la carpeta. No cambia la política de ejecución de máquina ni de usuario. La política efectiva del equipo es `Restricted`; en FASE 06 el propietario autorizó una excepción `RemoteSigned` de ámbito de proceso para el lanzador y el muestreador, que desaparece al terminar cada proceso. El lanzador se invoca desde el espejo local con `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File <lanzador>`.
 
 La carpeta debe quedar fuera de `AppData`: la app de escritorio está empaquetada y su vista de `AppData\Local` está virtualizada, de modo que un proceso independiente no la ve. El lanzador falla si no aparece una muestra en 30 s. Pasa a WSL la ruta `csv_wsl` de `launch.json` con `--telemetry`.
 
@@ -97,7 +97,17 @@ La duración máxima es de 21.600 s. Al terminar o detener el muestreador, la co
 
 ## Configuración
 
-Ejemplos: [`configs/train/smoke.json`](../configs/train/smoke.json) para fixtures y [`configs/train/gen00-pretrain.json`](../configs/train/gen00-pretrain.json), propuesta para FASE 06 todavía no usada para entrenar el corpus. Las claves desconocidas o los valores fuera de rango se rechazan. El calendario de LR es calentamiento lineal y coseno hasta `min_lr`. Se aplica weight decay a las matrices, incluido el embedding ligado, y se excluyen las escalas de RMSNorm.
+Ejemplos: [`configs/train/smoke.json`](../configs/train/smoke.json) para fixtures y [`configs/train/gen00-pretrain.json`](../configs/train/gen00-pretrain.json), configuración de FASE 06 (retención de 40 checkpoints). Las claves desconocidas o los valores fuera de rango se rechazan. El calendario de LR es calentamiento lineal y coseno hasta `min_lr`. Se aplica weight decay a las matrices, incluido el embedding ligado, y se excluyen las escalas de RMSNorm.
+
+## Supervisión y selección de checkpoints (FASE 06)
+
+```bash
+scripts/linux/train.sh script scripts/train/evaluate_checkpoints.py --run-dir <run> --baselines --output <baselines.json>
+scripts/linux/train.sh script scripts/train/pretrain_supervisor.py --run-dir <run> --telemetry <csv>   --baselines <baselines.json> --state <supervisor.json> --ledger <gpu-ledger.json> --segments 2400 --detach
+scripts/linux/train.sh script scripts/train/evaluate_checkpoints.py --run-dir <run> --telemetry <csv> --output <validation.json>
+```
+
+El supervisor encadena tramos `resume` sin un agente en el circuito y pide parada con checkpoint ante temperatura media de 75 °C o más durante 30 s, menos de 30.000 tokens de entrada/s en 200 pasos, subida mayor de 0,5 nats entre ventanas de 100 pasos, validation fija en el paso 500 sin mejorar el unigrama del mismo subconjunto, o dos subidas consecutivas mayores de 0,02 después de la primera época. No cambia pesos, LR, semilla ni configuración, y no reanuda tras un criterio incumplido. Lleva el presupuesto de GPU en un registro que las reanudaciones no reinician. Si el supervisor falla, pide la parada de la corrida; si se mata sin aviso, quedan las guardas del motor (80 °C, telemetría, no finitos) y `max_seconds`.
 
 ## Validación de reanudación
 

@@ -16,7 +16,7 @@
     "eval_every": 250,
     "eval_batches": 50,
     "checkpoint_every": 250,
-    "keep_last": 25
+    "keep_last": 40
   },
   "safety": {
     "vram_limit_gib": 8,
