@@ -1,10 +1,10 @@
 # Estado de llm-research-lab
 
-Actualizado el 2 de diciembre de 2026 con el cierre de FASE 07. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 2 de diciembre de 2026 con la propuesta de FASE 09. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 
-Construir un modelo de lenguaje general con pesos inicializados desde cero, datos trazables y evaluación reproducible. GEN-00 es el primer objetivo. Dirección técnica [aprobó FASE 04](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557) para GEN-00 experimental. FASE 05 cumple sus criterios técnicos con límites declarados. La auditoría independiente FASE 05.5 corrigió 7 defectos de gravedad alta o media y emitió un **GO condicionado** para el preentrenamiento ([auditoría](docs/reports/phase-05.5-audit.md)). Con autorización del propietario, FASE 06 completó el primer preentrenamiento real: 6.000 pasos y validation de 9,042 a 3,445 nats por objetivo. [Informe de FASE 06](docs/reports/phase-06.md). FASE 07 midió GEN-00 en test (3,450 nats) y generó sus primeras muestras: generaliza la distribución del corpus, pero no produce texto útil. FASE 08 no está autorizada. [Informe de FASE 07](docs/reports/phase-07.md)
+Construir un modelo de lenguaje general con pesos inicializados desde cero, datos trazables y evaluación reproducible. GEN-00 es el primer objetivo. Dirección técnica [aprobó FASE 04](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557) para GEN-00 experimental. FASE 05 cumple sus criterios técnicos con límites declarados. La auditoría independiente FASE 05.5 corrigió 7 defectos de gravedad alta o media y emitió un **GO condicionado** para el preentrenamiento ([auditoría](docs/reports/phase-05.5-audit.md)). Con autorización del propietario, FASE 06 completó el primer preentrenamiento real: 6.000 pasos y validation de 9,042 a 3,445 nats por objetivo. [Informe de FASE 06](docs/reports/phase-06.md). FASE 07 midió GEN-00 en test (3,450 nats) y generó sus primeras muestras: generaliza la distribución del corpus, pero no produce texto útil. [Informe de FASE 07](docs/reports/phase-07.md). El propietario difirió FASE 08 y adelantó FASE 09, que propone GEN-01 (46,9 M de parámetros y 250 M de tokens bilingües) sin implementarlo. [Propuesta](docs/reports/phase-09-gen01-design.md)
 
 | Fase | Estado |
 | --- | --- |
@@ -16,8 +16,9 @@ Construir un modelo de lenguaje general con pesos inicializados desde cero, dato
 | 05 · Motor de entrenamiento | Criterios técnicos cumplidos; aceptada para auditoría ([issue #4](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/4)) |
 | 05.5 · Auditoría integral | Aprobada por dirección técnica con GO condicionado ([issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5)) |
 | 06 · Preentrenamiento GEN-00 | Aprobada por dirección técnica para GEN-00 experimental ([issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6)) |
-| 07 · Evaluación e inferencia | Completada; revisión de dirección pendiente ([issue #7](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/7)) |
-| 08–09 | Pendientes. FASE 08 requiere autorización explícita |
+| 07 · Evaluación e inferencia | Aprobada como evaluación de GEN-00 experimental ([issue #7](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/7)) |
+| 08 · Modelo conversacional | Diferida por el propietario |
+| 09 · Revisión científica y diseño GEN-01 | Propuesta entregada; revisión de dirección pendiente ([issue #8](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8)) |
 
 La auditoría contrastó remotamente documentación, código y métricas publicadas. Las pruebas y la reconstrucción se ejecutaron en el laboratorio local. Dirección técnica no las reejecutó de forma independiente.
 
@@ -49,6 +50,6 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 ## Condiciones para la siguiente fase
 
-- FASE 08 requiere autorización nueva. La recomendación es revisar antes el diseño de GEN-01 en lugar de postentrenar GEN-00. [Decisión recomendada](docs/reports/phase-07.md#decisión-científica-recomendada)
-- Test quedó consumido para GEN-00; GEN-01 necesitará un conjunto ciego nuevo. [Guía de inferencia](docs/inference.md)
+- GEN-01 no está autorizado. El siguiente paso propuesto es el piloto de datos G1.1 (hasta 5 GB, sin GPU), tras la revisión de dirección. [Decisiones pedidas](docs/reports/phase-09-gen01-design.md#12-decisiones-que-se-piden)
+- GEN-00 queda congelado como referencia: [inventario de hashes](docs/reports/design/gen00-baseline.json). Su test está consumido.
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

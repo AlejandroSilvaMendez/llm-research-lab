@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- FASE 09: revisión científica de GEN-00 y propuesta de GEN-01 (arquitectura, DATASET-0002, ciego nuevo, matriz de experimentos, presupuestos y puertas), registro de fuentes candidatas, estimaciones reproducibles e inventario congelado de GEN-00 con copia protegida del checkpoint final. FASE 08 diferida. Registrada la aprobación de FASE 07.
+
 - FASE 07: Inference Engine v0.1 (carga verificada, muestreo, UTF-8 incremental, CLI y página local), evaluador congelado de validation y test, batería de 32 salidas y 20 sondas, solapamiento y memorización, paridad CPU/GPU, lanzador de Windows, 30 pruebas nuevas y ADR 0008. Registrada la aprobación de FASE 06: el supervisor no protege ante SIGKILL y la corrida no se reanuda.
 
 - FASE 06: primer preentrenamiento real de GEN-00 (EXP-PRETRAIN-001), 6.000 pasos, validation completa de 9,042 a 3,445 nats. Supervisor de tramos y puertas, evaluación y selección de checkpoints, retención de 40, muestreador con `RemoteSigned` de proceso autorizado, 9 pruebas nuevas, ADR 0007 e informe.

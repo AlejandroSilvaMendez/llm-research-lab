@@ -1,0 +1,232 @@
+{
+  "kind": "analytical estimates, not measurements",
+  "gen00_effective_training_flops_per_s": 3250233999360,
+  "assumed_efficiency_multipliers": [
+    0.8,
+    2.5
+  ],
+  "models": {
+    "GEN-00": {
+      "vocab": 8192,
+      "d_model": 256,
+      "layers": 6,
+      "heads": 4,
+      "d_ff": 704,
+      "head_dim": 64,
+      "parameters": 6917376,
+      "embedding_parameters": 2097152,
+      "context_512": {
+        "forward_mflop_per_token": 15.4,
+        "training_mflop_per_token": 46.2,
+        "input_tokens_per_s_range": [
+          56278,
+          175868
+        ],
+        "microbatch": 16,
+        "vram_gib": {
+          "counted": 1.07,
+          "estimated_reserved": [
+            1.6,
+            3.0
+          ]
+        }
+      },
+      "context_1024": {
+        "forward_mflop_per_token": 17.0,
+        "training_mflop_per_token": 50.9,
+        "input_tokens_per_s_range": [
+          51063,
+          159571
+        ],
+        "microbatch": 8,
+        "vram_gib": {
+          "counted": 1.26,
+          "estimated_reserved": [
+            1.9,
+            3.5
+          ]
+        }
+      },
+      "checkpoint_mb": 83
+    },
+    "A-wide": {
+      "vocab": 16384,
+      "d_model": 640,
+      "layers": 8,
+      "heads": 10,
+      "d_ff": 1664,
+      "head_dim": 64,
+      "parameters": 49162880,
+      "embedding_parameters": 10485760,
+      "context_512": {
+        "forward_mflop_per_token": 103.5,
+        "training_mflop_per_token": 310.6,
+        "input_tokens_per_s_range": [
+          8370,
+          26158
+        ],
+        "microbatch": 16,
+        "vram_gib": {
+          "counted": 3.3,
+          "estimated_reserved": [
+            4.9,
+            9.2
+          ]
+        }
+      },
+      "context_1024": {
+        "forward_mflop_per_token": 108.8,
+        "training_mflop_per_token": 326.4,
+        "input_tokens_per_s_range": [
+          7967,
+          24897
+        ],
+        "microbatch": 8,
+        "vram_gib": {
+          "counted": 3.92,
+          "estimated_reserved": [
+            5.9,
+            11.0
+          ]
+        }
+      },
+      "checkpoint_mb": 590
+    },
+    "B-balanced": {
+      "vocab": 16384,
+      "d_model": 512,
+      "layers": 12,
+      "heads": 8,
+      "d_ff": 1408,
+      "head_dim": 64,
+      "parameters": 46936576,
+      "embedding_parameters": 8388608,
+      "context_512": {
+        "forward_mflop_per_token": 100.1,
+        "training_mflop_per_token": 300.4,
+        "input_tokens_per_s_range": [
+          8655,
+          27048
+        ],
+        "microbatch": 16,
+        "vram_gib": {
+          "counted": 3.57,
+          "estimated_reserved": [
+            5.4,
+            10.0
+          ]
+        }
+      },
+      "context_1024": {
+        "forward_mflop_per_token": 106.4,
+        "training_mflop_per_token": 319.3,
+        "input_tokens_per_s_range": [
+          8144,
+          25449
+        ],
+        "microbatch": 8,
+        "vram_gib": {
+          "counted": 4.32,
+          "estimated_reserved": [
+            6.5,
+            12.1
+          ]
+        }
+      },
+      "checkpoint_mb": 563
+    },
+    "C-deep": {
+      "vocab": 16384,
+      "d_model": 448,
+      "layers": 16,
+      "heads": 7,
+      "d_ff": 1216,
+      "head_dim": 64,
+      "parameters": 46348736,
+      "embedding_parameters": 7340032,
+      "context_512": {
+        "forward_mflop_per_token": 100.0,
+        "training_mflop_per_token": 300.0,
+        "input_tokens_per_s_range": [
+          8667,
+          27083
+        ],
+        "microbatch": 16,
+        "vram_gib": {
+          "counted": 3.88,
+          "estimated_reserved": [
+            5.8,
+            10.9
+          ]
+        }
+      },
+      "context_1024": {
+        "forward_mflop_per_token": 107.3,
+        "training_mflop_per_token": 322.0,
+        "input_tokens_per_s_range": [
+          8074,
+          25231
+        ],
+        "microbatch": 8,
+        "vram_gib": {
+          "counted": 4.75,
+          "estimated_reserved": [
+            7.1,
+            13.3
+          ]
+        }
+      },
+      "checkpoint_mb": 556
+    }
+  },
+  "corpus": {
+    "100M": {
+      "unique_content_tokens": 100000000,
+      "utf8_text_gb_at_16384": 0.39,
+      "token_cache_gb": 0.2,
+      "epochs": 4.0,
+      "training_tokens": 400000000,
+      "tokens_per_parameter": 8.5,
+      "training_hours_range": [
+        4.1,
+        12.8
+      ],
+      "energy_kwh_range": [
+        1.0,
+        4.5
+      ]
+    },
+    "250M": {
+      "unique_content_tokens": 250000000,
+      "utf8_text_gb_at_16384": 0.97,
+      "token_cache_gb": 0.5,
+      "epochs": 3.0,
+      "training_tokens": 750000000,
+      "tokens_per_parameter": 16.0,
+      "training_hours_range": [
+        7.7,
+        24.1
+      ],
+      "energy_kwh_range": [
+        1.9,
+        8.4
+      ]
+    },
+    "500M": {
+      "unique_content_tokens": 500000000,
+      "utf8_text_gb_at_16384": 1.94,
+      "token_cache_gb": 1.0,
+      "epochs": 2.0,
+      "training_tokens": 1000000000,
+      "tokens_per_parameter": 21.3,
+      "training_hours_range": [
+        10.3,
+        32.1
+      ],
+      "energy_kwh_range": [
+        2.6,
+        11.2
+      ]
+    }
+  }
+}

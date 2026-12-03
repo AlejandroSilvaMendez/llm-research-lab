@@ -1,0 +1,38 @@
+{
+  "purpose": "GEN-00 frozen as experimental reference. Local artifacts are not in Git.",
+  "commit_with_inference_and_evaluation": "50086e2",
+  "freeze_commit_phase07": "4d639438261f9ce7766cc55d92bf60f838ff8aa8",
+  "checkpoints": {
+    "initial_step_0": {
+      "path": "artifacts/train/EXP-PRETRAIN-001/protected/step-000000000",
+      "state_sha256": "69fd85785f515e45f4fba8d2173eea225072bbd035504ee032eaea487be2aa2b"
+    },
+    "final_step_6000": {
+      "path": "artifacts/train/EXP-PRETRAIN-001/run/checkpoints/step-000006000",
+      "protected_copy": "artifacts/train/EXP-PRETRAIN-001/protected/step-000006000",
+      "state_sha256": "74d592bef66e096396dda12979781d592758adf3e9c9ff2f291787cb4c4cfd15"
+    }
+  },
+  "tokenizer": {
+    "path": "artifacts/tokenizer/EXP-TOK-002/bpe-8192",
+    "sha256": "b87a13c52362d90ccb2d14744083c531458127a027c491e100ca9b6bc919c8c4"
+  },
+  "dataset": {
+    "id": "DATASET-0001",
+    "logical_sha256": "b8c163ca96652ba32c833d2c91f607f156c0b52237e8eff07de673e9c7537798",
+    "token_cache_sha256": {
+      "train": "4e8fc6a5ef90f5f88de5967ab092dc6305357ca92dc59c1de951cef0766d6737",
+      "validation": "8d20daf0a33cdd80ae9fa01affb01f39eb749db2e0cd859c3a8191fc74a3eb76"
+    }
+  },
+  "files_sha256": {
+    "configs/model/gen00.json": "5d439beb8704bc13add5809ff74bd534e598b027394bf27be710e361879cd18d",
+    "configs/train/gen00-pretrain.json": "1ae3fa8db2313c593a6b6ca1183df44fadb9a75d145450f8ba7a1230feea7d55",
+    "configs/inference/gen00.json": "8908d70f10865cab0385cd46b8130ec5bbee77d2fcde561482d336c947e78139",
+    "configs/eval/phase07-protocol.json": "27de76431ddc770f37b19de4f33b0bdbee960714c54a5d0eb2b725fa17463326",
+    "configs/eval/phase07-prompts.json": "32b0aebdef3857b18727bb4b7b9ca6f36099d74a7931590985b58a8c7736868a",
+    "docs/reports/training/phase-06-results.json": "f1097e6b036004b6febb39673708637dcdb9092f91921a121b63c7c20cc872d1",
+    "docs/reports/evaluation/phase-07-results.json": "592f2bc3405b74400ba92e774d9859f319cb1ad4724c7c0385d8cd3f8367922b"
+  },
+  "test_split": "consumed for GEN-00; not reopened in FASE 09"
+}
