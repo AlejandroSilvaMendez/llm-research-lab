@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "gen00-synthetic-smoke",
+  "model_config": "configs/model/gen00.json",
+  "seed": 20261202,
+  "precision": "bf16",
+  "microbatch": 8,
+  "accumulation": 2,
+  "grad_clip": 1.0,
+  "optimizer": {"lr": 0.001, "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1},
+  "schedule": {"warmup_steps": 5, "total_steps": 100000, "min_lr": 0.0001},
+  "batching": {"pool_batches": 8, "pad_multiple": 64},
+  "limits": {"max_steps": 40, "max_input_tokens": null, "max_seconds": 240},
+  "intervals": {"log_every": 5, "eval_every": 20, "eval_batches": 4, "checkpoint_every": 20, "keep_last": 3},
+  "safety": {
+    "vram_limit_gib": 8,
+    "min_free_disk_gib": 20,
+    "max_gpu_c": 80,
+    "require_telemetry": true,
+    "telemetry_stale_s": 30
+  }
+}
