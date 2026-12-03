@@ -1,0 +1,12 @@
+{
+  "seed": 20261202,
+  "contexts": [128, 256, 512, 1024],
+  "batches": [1, 4, 8],
+  "precisions": ["fp32", "bf16"],
+  "modes": ["forward", "train_step"],
+  "warmup": 3,
+  "repeats": 10,
+  "load_budget_s": 420,
+  "process_timeout_s": 540,
+  "memory_guard_fraction": 0.85
+}
