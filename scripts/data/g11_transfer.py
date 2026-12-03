@@ -7,6 +7,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -25,6 +26,13 @@ REQUEST_DEADLINE_S = 20
 
 def digest(payload):
     return hashlib.sha256(payload).hexdigest()
+
+
+def cache_key(url, byte_range=None):
+    if byte_range is None:
+        return digest(url.encode())
+    start, end = byte_range
+    return digest(f"{url}\nRange: bytes={start}-{end}".encode())
 
 
 def utc():
@@ -71,14 +79,40 @@ class Ledger:
 
     @staticmethod
     def charged(state):
-        return state["discovery_reserve"] + sum(r["charged"] for r in state["attempts"])
+        return (
+            state["discovery_reserve"]
+            + sum(state.get("additional_reserves", {}).values())
+            + sum(r["charged"] for r in state["attempts"])
+        )
 
-    def fetch(self, url, cap, *, accept=None, refresh=False):
+    def reserve_external(self, name, amount):
+        if not name or amount <= 0:
+            raise ValueError("A named positive reserve is required")
+        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        with (self.root / "transfer.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            state = self.load()
+            reserves = state.setdefault("additional_reserves", {})
+            if name in reserves:
+                if reserves[name] != amount:
+                    raise BudgetError("An existing reserve cannot change")
+                return
+            if self.charged(state) + amount > self.limit:
+                raise BudgetError("External reserve would exceed the transfer limit")
+            reserves[name] = amount
+            save_json(self.path, state)
+
+    def fetch(self, url, cap, *, accept=None, refresh=False, byte_range=None):
         if urllib.parse.urlsplit(url).scheme != "https" or cap <= 0:
             raise ValueError("HTTPS URL and positive body limit required")
+        if byte_range is not None:
+            start, end = byte_range
+            if not 0 <= start <= end or end - start + 1 != cap:
+                raise ValueError("Range must have exactly the requested body cap")
+        key = cache_key(url, byte_range)
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         (self.root / "http").mkdir(exist_ok=True, mode=0o700)
-        path = self.root / "http" / digest(url.encode())
+        path = self.root / "http" / key
         with (self.root / "transfer.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             state = self.load()
@@ -88,7 +122,8 @@ class Ledger:
                     (
                         row["sha256"]
                         for row in reversed(state["attempts"])
-                        if row["url"] == url and row["status"] == "ok"
+                        if row.get("cache_key", cache_key(row["url"])) == key
+                        and row["status"] == "ok"
                     ),
                     None,
                 )
@@ -107,6 +142,8 @@ class Ledger:
                 "charged": reservation,
                 "body_bytes": 0,
             }
+            if byte_range is not None:
+                row.update(cache_key=key, requested_range=list(byte_range))
             state["attempts"].append(row)
             save_json(self.path, state)
             request = urllib.request.Request(
@@ -117,10 +154,26 @@ class Ledger:
                     "Accept": accept or "*/*",
                 },
             )
+            if byte_range is not None:
+                request.add_header("Range", f"bytes={start}-{end}")
             received = bytearray()
             try:
                 deadline = time.monotonic() + REQUEST_DEADLINE_S
                 with self.opener.open(request, timeout=8) as response:
+                    if byte_range is not None:
+                        value = response.headers.get("Content-Range", "")
+                        match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", value)
+                        if (
+                            response.status != 206
+                            or not match
+                            or (int(match[1]), int(match[2])) != byte_range
+                            or int(match[3]) <= end
+                        ):
+                            raise ValueError("Range not honored exactly")
+                        row["content_range"] = value
+                    for header in ("X-Revision", "ETag", "Last-Modified"):
+                        if value := response.headers.get(header):
+                            row[header.lower()] = value
                     length = response.headers.get("Content-Length")
                     if length is not None and int(length) > cap:
                         raise ValueError("Content-Length exceeds per-response cap")
@@ -137,6 +190,8 @@ class Ledger:
                         raise ValueError("Partial response")
                     if response.headers.get("Content-Encoding", "identity") != "identity":
                         raise ValueError("Expected an uncompressed response")
+                    if byte_range is not None and len(received) != cap:
+                        raise ValueError("Partial range body")
                 data = bytes(received)
                 temporary = path.with_suffix(".tmp")
                 temporary.write_bytes(data)

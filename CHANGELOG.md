@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- G1.1b. Reconocimiento selectivo de Common Corpus, Common Pile y alternativas, medición CPU de prosa y ciencia/educación ES, y evaluación bilingüe de matemáticas procedurales. El libro de G1.1 conserva su prefijo y el límite compartido. Dictamen NO-GO para G1.2 a 250 M con la mezcla actual. [Informe](docs/reports/g1.1b-data-viability.md) · [Métricas](docs/reports/data/g1.1b-results.json)
+
 - G1.1. Piloto CPU con transferencia acotada, verificación de permisos por documento y proyecciones bilingües de 250 M y 500 M. [Informe](docs/reports/g1.1-data-pilot.md) y [métricas](docs/reports/data/g1.1-results.json).
 - Registrada la [aprobación provisional de FASE 09](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8#issuecomment-7367362921). Se incorpora la independencia de agentes como requisito permanente y se separa G1.4a (runner y validación CPU) de G1.4b (arquitectura y benchmark GPU).
 

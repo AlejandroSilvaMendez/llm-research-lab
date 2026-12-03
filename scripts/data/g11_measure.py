@@ -353,7 +353,9 @@ def projections(sources, sample_factor):
 def main():
     selection = json.loads((ROOT / "selection.json").read_text(encoding="utf-8"))
     rows = selection["requests"]
-    ledger = Ledger().load()
+    original_close = ROOT / "transfer-close-g1.1.json"
+    ledger_path = original_close if original_close.exists() else ROOT / "transfer.json"
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
     expected_cache = {
         digest(a["url"].encode()): a["sha256"] for a in ledger["attempts"] if a["status"] == "ok"
     }
@@ -426,7 +428,7 @@ def main():
         "seed": selection["seed"],
         "input_selection_sha256": sha_file(ROOT / "selection.json"),
         "local_provenance_sha256": sha_file(ROOT / "provenance.json"),
-        "local_transfer_ledger_sha256": sha_file(ROOT / "transfer.json"),
+        "local_transfer_ledger_sha256": sha_file(ledger_path),
         "published_config_sha256": sha_file(CONFIG),
         "tokenizer_sha256": TOKENIZER_SHA,
         "candidate_16384_text_ratio_from_phase03_validation": factor,
