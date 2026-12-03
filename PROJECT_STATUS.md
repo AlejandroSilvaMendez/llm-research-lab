@@ -1,10 +1,10 @@
 # Estado de llm-research-lab
 
-Actualizado el 2 de diciembre de 2026 con el cierre de FASE 06. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 2 de diciembre de 2026 con el cierre de FASE 07. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 
-Construir un modelo de lenguaje general con pesos inicializados desde cero, datos trazables y evaluación reproducible. GEN-00 es el primer objetivo. Dirección técnica [aprobó FASE 04](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557) para GEN-00 experimental. FASE 05 cumple sus criterios técnicos con límites declarados. La auditoría independiente FASE 05.5 corrigió 7 defectos de gravedad alta o media y emitió un **GO condicionado** para el preentrenamiento ([auditoría](docs/reports/phase-05.5-audit.md)). Con autorización del propietario, FASE 06 completó el primer preentrenamiento real: 6.000 pasos y validation de 9,042 a 3,445 nats por objetivo. FASE 07 no está autorizada. [Informe de FASE 06](docs/reports/phase-06.md)
+Construir un modelo de lenguaje general con pesos inicializados desde cero, datos trazables y evaluación reproducible. GEN-00 es el primer objetivo. Dirección técnica [aprobó FASE 04](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557) para GEN-00 experimental. FASE 05 cumple sus criterios técnicos con límites declarados. La auditoría independiente FASE 05.5 corrigió 7 defectos de gravedad alta o media y emitió un **GO condicionado** para el preentrenamiento ([auditoría](docs/reports/phase-05.5-audit.md)). Con autorización del propietario, FASE 06 completó el primer preentrenamiento real: 6.000 pasos y validation de 9,042 a 3,445 nats por objetivo. [Informe de FASE 06](docs/reports/phase-06.md). FASE 07 midió GEN-00 en test (3,450 nats) y generó sus primeras muestras: generaliza la distribución del corpus, pero no produce texto útil. FASE 08 no está autorizada. [Informe de FASE 07](docs/reports/phase-07.md)
 
 | Fase | Estado |
 | --- | --- |
@@ -15,8 +15,9 @@ Construir un modelo de lenguaje general con pesos inicializados desde cero, dato
 | 04 · Transformer experimental | Aprobada por dirección técnica para GEN-00 experimental ([decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/3#issuecomment-7363402557)) |
 | 05 · Motor de entrenamiento | Criterios técnicos cumplidos; aceptada para auditoría ([issue #4](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/4)) |
 | 05.5 · Auditoría integral | Aprobada por dirección técnica con GO condicionado ([issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5)) |
-| 06 · Preentrenamiento GEN-00 | Completada; revisión de dirección pendiente ([issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6)) |
-| 07–09 | Pendientes. FASE 07 requiere autorización explícita |
+| 06 · Preentrenamiento GEN-00 | Aprobada por dirección técnica para GEN-00 experimental ([issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6)) |
+| 07 · Evaluación e inferencia | Completada; revisión de dirección pendiente ([issue #7](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/7)) |
+| 08–09 | Pendientes. FASE 08 requiere autorización explícita |
 
 La auditoría contrastó remotamente documentación, código y métricas publicadas. Las pruebas y la reconstrucción se ejecutaron en el laboratorio local. Dirección técnica no las reejecutó de forma independiente.
 
@@ -43,10 +44,11 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 - En FASE 05 pasaron 138 pruebas, Ruff y pip check. La caché real cubre 29.083.989 transiciones train y 1.585.676 validation sin abrir test. La reanudación fue idéntica bit a bit en CPU FP32 y en dos corridas GPU cortas. El dry-run real midió 4,0 % de padding y 169 ktok/s de forward sin actualizar pesos; el paso de entrenamiento sintético alcanzó 71 ktok/s. GPU máxima 59 °C en cargas cortas. [Resultados](docs/reports/training/phase-05-results.json)
 - En FASE 05.5, 11 sondas sobre `3a42899` reprodujeron 10 defectos; tras las correcciones no se reproduce ninguno. Pasaron 164 pruebas, Ruff y pip check. La reanudación sigue idéntica bit a bit en CPU FP32 y GPU BF16 con las mismas pérdidas que FASE 05. El muestreador independiente sobrevivió al shell del agente y su parada detuvo una corrida GPU con checkpoint. Corpus, tokenizador y caché real se verificaron de forma independiente; las referencias de conteo en validation son 7,399 (unigrama) y 5,585 (bigrama) nats. [Informe](docs/reports/phase-05.5-audit.md) · [Resultados](docs/reports/audit/phase-05.5-results.json)
 - En FASE 06, EXP-PRETRAIN-001 entrenó 76,9 M de tokens de entrada (2,64 épocas). Validation completa: 3,445 nats, perplejidad 31,35, frente a 7,399 (unigrama) y 5,585 (bigrama). Unos 70 ktok/s, 2,97 GiB reservados, GPU máxima 61 °C y 24,4 minutos de carga GPU. 173 pruebas, Ruff y pip check. Test sin abrir. [Resultados](docs/reports/training/phase-06-results.json)
+- En FASE 07, con protocolo congelado en `4d63943`: test 3,450 nats (perplejidad 31,49; EN 3,534, ES 3,364) frente a validation 3,445, unigrama 7,399 y bigrama 5,583. 32 salidas publicadas sin selección: bucles en greedy y texto sin sentido o falso en muestreo. Hechos simples: 2/20 generando y 11/20 eligiendo entre cuatro. Inferencia CPU de 40 a 190 tok/s. 203 pruebas. [Resultados](docs/reports/evaluation/phase-07-results.json)
 - Se conservan los detalles y métricas resumidas en el [índice experimental](experiments/INDEX.md). Las fuentes completas, logs y resultados pesados se conservan en el laboratorio.
 
 ## Condiciones para la siguiente fase
 
-- FASE 07 requiere autorización nueva. Pendiente: evaluación sobre test, generación con decodificador incremental de UTF-8, métricas por idioma y análisis de memorización. [Recomendación](docs/reports/phase-06.md#recomendación)
-- Los 28 checkpoints de EXP-PRETRAIN-001 son locales. Sin cubrir: `wsl --shutdown`, suspensión manual, reinicio y temperatura de CPU. [Guía](docs/training.md)
+- FASE 08 requiere autorización nueva. La recomendación es revisar antes el diseño de GEN-01 en lugar de postentrenar GEN-00. [Decisión recomendada](docs/reports/phase-07.md#decisión-científica-recomendada)
+- Test quedó consumido para GEN-00; GEN-01 necesitará un conjunto ciego nuevo. [Guía de inferencia](docs/inference.md)
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

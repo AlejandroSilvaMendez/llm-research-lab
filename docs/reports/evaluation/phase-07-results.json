@@ -1,0 +1,1968 @@
+{
+ "phase": "07",
+ "experiment": "EXP-EVAL-001",
+ "freeze_commit": "4d639438261f9ce7766cc55d92bf60f838ff8aa8",
+ "protocol_sha256": "27de76431ddc770f37b19de4f33b0bdbee960714c54a5d0eb2b725fa17463326",
+ "prompts_sha256": "32b0aebdef3857b18727bb4b7b9ca6f36099d74a7931590985b58a8c7736868a",
+ "state_sha256": "74d592bef66e096396dda12979781d592758adf3e9c9ff2f291787cb4c4cfd15",
+ "state_sha256_after": "74d592bef66e096396dda12979781d592758adf3e9c9ff2f291787cb4c4cfd15",
+ "validation": {
+  "commit": "4d639438261f9ce7766cc55d92bf60f838ff8aa8",
+  "utc": "2026-12-03T03:34:40+00:00",
+  "protocol_sha256": "27de76431ddc770f37b19de4f33b0bdbee960714c54a5d0eb2b725fa17463326",
+  "backend": "cpu fp32",
+  "threads": 8,
+  "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+  "python": "3.12.3",
+  "fragments": 3899,
+  "model_seconds": 124.2,
+  "targets_per_second": 12770,
+  "weights_sha256": "16d9d6481983f4cdbe2e8144cf9db38f4f026c33c258fc6011b81308509b1ffe",
+  "weights_unchanged": true,
+  "model": {
+   "en": {
+    "bits_per_byte": 1.4841329726338224,
+    "documents": 780,
+    "loss": 3.5376798557298326,
+    "loss_95ci": [
+     3.491565373092018,
+     3.581407341701326
+    ],
+    "perplexity": 34.387043662991836,
+    "targets": 799083,
+    "utf8_bytes": 2747971
+   },
+   "es": {
+    "bits_per_byte": 1.3963836928446078,
+    "documents": 826,
+    "loss": 3.351286201340075,
+    "loss_95ci": [
+     3.311156004032305,
+     3.391173885035106
+    ],
+    "perplexity": 28.53941748432091,
+    "targets": 786593,
+    "utf8_bytes": 2723525
+   },
+   "global": {
+    "bits_per_byte": 1.440454359465153,
+    "documents": 1606,
+    "loss": 3.4452171182050146,
+    "loss_95ci": [
+     3.412536196969155,
+     3.4779786984487724
+    ],
+    "perplexity": 31.350089382930182,
+    "targets": 1585676,
+    "utf8_bytes": 5471496
+   }
+  },
+  "uniform": {
+   "en": {
+    "bits_per_byte": 3.780272426455737,
+    "documents": 780,
+    "loss": 9.010913347279287,
+    "loss_95ci": [
+     9.010913347279287,
+     9.010913347279288
+    ],
+    "perplexity": 8191.99999999998,
+    "targets": 799083,
+    "utf8_bytes": 2747971
+   },
+   "es": {
+    "bits_per_byte": 3.7545860603445895,
+    "documents": 826,
+    "loss": 9.010913347279288,
+    "loss_95ci": [
+     9.010913347279287,
+     9.010913347279288
+    ],
+    "perplexity": 8191.9999999999945,
+    "targets": 786593,
+    "utf8_bytes": 2723525
+   },
+   "global": {
+    "bits_per_byte": 3.767486625230101,
+    "documents": 1606,
+    "loss": 9.010913347279288,
+    "loss_95ci": [
+     9.010913347279287,
+     9.010913347279288
+    ],
+    "perplexity": 8191.9999999999945,
+    "targets": 1585676,
+    "utf8_bytes": 5471496
+   }
+  },
+  "unigram_add_one": {
+   "en": {
+    "bits_per_byte": 3.1316826686944608,
+    "documents": 780,
+    "loss": 7.464890879634214,
+    "loss_95ci": [
+     7.448605270579662,
+     7.481707965422969
+    ],
+    "perplexity": 1745.6650502199457,
+    "targets": 799083,
+    "utf8_bytes": 2747971
+   },
+   "es": {
+    "bits_per_byte": 3.0554631037934845,
+    "documents": 826,
+    "loss": 7.3330356054124435,
+    "loss_95ci": [
+     7.3207555753579925,
+     7.3449979399281755
+    ],
+    "perplexity": 1530.0192643910013,
+    "targets": 786593,
+    "utf8_bytes": 2723525
+   },
+   "global": {
+    "bits_per_byte": 3.0937431562655147,
+    "documents": 1606,
+    "loss": 7.399482539143518,
+    "loss_95ci": [
+     7.386745521594276,
+     7.4139753372551045
+    ],
+    "perplexity": 1635.138091084104,
+    "targets": 1585676,
+    "utf8_bytes": 5471496
+   }
+  },
+  "bigram_add_one": {
+   "en": {
+    "bits_per_byte": 2.3811780464651466,
+    "documents": 780,
+    "loss": 5.675937239596836,
+    "loss_95ci": [
+     5.651327521103455,
+     5.699698750883175
+    ],
+    "perplexity": 291.7616610225371,
+    "targets": 799083,
+    "utf8_bytes": 2747971
+   },
+   "es": {
+    "bits_per_byte": 2.2886194067295635,
+    "documents": 826,
+    "loss": 5.492629767300932,
+    "loss_95ci": [
+     5.474043998493403,
+     5.51138186535371
+    ],
+    "perplexity": 242.89512535993643,
+    "targets": 786593,
+    "utf8_bytes": 2723525
+   },
+   "global": {
+    "bits_per_byte": 2.335105497150324,
+    "documents": 1606,
+    "loss": 5.585005438550689,
+    "loss_95ci": [
+     5.566875159001633,
+     5.6047268993137145
+    ],
+    "perplexity": 266.4017315748463,
+    "targets": 1585676,
+    "utf8_bytes": 5471496
+   }
+  },
+  "overlap_with_train": {
+   "en": {
+    "documents": 780,
+    "documents_identical_to_train": 0,
+    "documents_with_a_seen_window": 138,
+    "share_seen": 0.006684984169182417,
+    "windows": 774123,
+    "windows_seen_in_train": 5175
+   },
+   "es": {
+    "documents": 826,
+    "documents_identical_to_train": 0,
+    "documents_with_a_seen_window": 186,
+    "share_seen": 0.009519036098931673,
+    "windows": 760161,
+    "windows_seen_in_train": 7236
+   },
+   "global": {
+    "documents": 1606,
+    "documents_identical_to_train": 0,
+    "documents_with_a_seen_window": 324,
+    "share_seen": 0.00808911518336892,
+    "windows": 1534284,
+    "windows_seen_in_train": 12411
+   },
+   "window_tokens": 32
+  }
+ },
+ "test": {
+  "commit": "4d639438261f9ce7766cc55d92bf60f838ff8aa8",
+  "utc": "2026-12-03T03:31:43+00:00",
+  "protocol_sha256": "27de76431ddc770f37b19de4f33b0bdbee960714c54a5d0eb2b725fa17463326",
+  "backend": "cpu fp32",
+  "threads": 8,
+  "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+  "python": "3.12.3",
+  "fragments": 4026,
+  "model_seconds": 135.9,
+  "targets_per_second": 11851,
+  "weights_sha256": "16d9d6481983f4cdbe2e8144cf9db38f4f026c33c258fc6011b81308509b1ffe",
+  "weights_unchanged": true,
+  "model": {
+   "en": {
+    "bits_per_byte": 1.5041332913075809,
+    "documents": 883,
+    "loss": 3.534432946007845,
+    "loss_95ci": [
+     3.4843323666846846,
+     3.580180327465438
+    ],
+    "perplexity": 34.27557310196701,
+    "targets": 811394,
+    "utf8_bytes": 2750678
+   },
+   "es": {
+    "bits_per_byte": 1.397417948002953,
+    "documents": 849,
+    "loss": 3.3635886387945804,
+    "loss_95ci": [
+     3.326460937216977,
+     3.401333809743336
+    ],
+    "perplexity": 28.892690486774775,
+    "targets": 799146,
+    "utf8_bytes": 2775091
+   },
+   "global": {
+    "bits_per_byte": 1.4505398839887835,
+    "documents": 1732,
+    "loss": 3.4496604195681098,
+    "loss_95ci": [
+     3.4196206123699593,
+     3.4807962898415234
+    ],
+    "perplexity": 31.489697207949266,
+    "targets": 1610540,
+    "utf8_bytes": 5525769
+   }
+  },
+  "uniform": {
+   "en": {
+    "bits_per_byte": 3.8347352907174153,
+    "documents": 883,
+    "loss": 9.010913347279287,
+    "loss_95ci": [
+     9.010913347279287,
+     9.010913347279288
+    ],
+    "perplexity": 8191.99999999998,
+    "targets": 811394,
+    "utf8_bytes": 2750678
+   },
+   "es": {
+    "bits_per_byte": 3.7436242631322716,
+    "documents": 849,
+    "loss": 9.010913347279288,
+    "loss_95ci": [
+     9.010913347279287,
+     9.010913347279288
+    ],
+    "perplexity": 8191.9999999999945,
+    "targets": 799146,
+    "utf8_bytes": 2775091
+   },
+   "global": {
+    "bits_per_byte": 3.78897851140719,
+    "documents": 1732,
+    "loss": 9.010913347279288,
+    "loss_95ci": [
+     9.010913347279287,
+     9.010913347279288
+    ],
+    "perplexity": 8191.9999999999945,
+    "targets": 1610540,
+    "utf8_bytes": 5525769
+   }
+  },
+  "unigram_add_one": {
+   "en": {
+    "bits_per_byte": 3.169375426777526,
+    "documents": 883,
+    "loss": 7.447441653878979,
+    "loss_95ci": [
+     7.43231180917042,
+     7.46139734009837
+    ],
+    "perplexity": 1715.4687637406864,
+    "targets": 811394,
+    "utf8_bytes": 2750678
+   },
+   "es": {
+    "bits_per_byte": 3.053127211309125,
+    "documents": 849,
+    "loss": 7.348885145943647,
+    "loss_95ci": [
+     7.335946783025085,
+     7.362102821162268
+    ],
+    "perplexity": 1554.462562564316,
+    "targets": 799146,
+    "utf8_bytes": 2775091
+   },
+   "global": {
+    "bits_per_byte": 3.1109945251306383,
+    "documents": 1732,
+    "loss": 7.398538156238133,
+    "loss_95ci": [
+     7.388812807590123,
+     7.408117407859316
+    ],
+    "perplexity": 1633.5946235498302,
+    "targets": 1610540,
+    "utf8_bytes": 5525769
+   }
+  },
+  "bigram_add_one": {
+   "en": {
+    "bits_per_byte": 2.414952692907183,
+    "documents": 883,
+    "loss": 5.674688812612744,
+    "loss_95ci": [
+     5.645488971854446,
+     5.702930721236921
+    ],
+    "perplexity": 291.39764516288267,
+    "targets": 811394,
+    "utf8_bytes": 2750678
+   },
+   "es": {
+    "bits_per_byte": 2.280574848954677,
+    "documents": 849,
+    "loss": 5.489349598541444,
+    "loss_95ci": [
+     5.46994005378573,
+     5.509253569340327
+    ],
+    "perplexity": 242.09969364623186,
+    "targets": 799146,
+    "utf8_bytes": 2775091
+   },
+   "global": {
+    "bits_per_byte": 2.3474669284186556,
+    "documents": 1732,
+    "loss": 5.582723948922165,
+    "loss_95ci": [
+     5.563132148166603,
+     5.602765542774512
+    ],
+    "perplexity": 265.7946315967288,
+    "targets": 1610540,
+    "utf8_bytes": 5525769
+   }
+  },
+  "overlap_with_train": {
+   "en": {
+    "documents": 883,
+    "documents_identical_to_train": 0,
+    "documents_with_a_seen_window": 182,
+    "share_seen": 0.010188498068028878,
+    "windows": 783138,
+    "windows_seen_in_train": 7979
+   },
+   "es": {
+    "documents": 849,
+    "documents_identical_to_train": 0,
+    "documents_with_a_seen_window": 200,
+    "share_seen": 0.010192000290163709,
+    "windows": 771978,
+    "windows_seen_in_train": 7868
+   },
+   "global": {
+    "documents": 1732,
+    "documents_identical_to_train": 0,
+    "documents_with_a_seen_window": 382,
+    "share_seen": 0.01019023661257424,
+    "windows": 1555116,
+    "windows_seen_in_train": 15847
+   },
+   "window_tokens": 32
+  },
+  "cache": {
+   "corpus_logical_sha256": "b8c163ca96652ba32c833d2c91f607f156c0b52237e8eff07de673e9c7537798",
+   "corpus_manifest_sha256": "c2601b7f5af2ebcc8754345a86d251c6e53a431a90554cbb1355be28e596bcf6",
+   "documents": 1732,
+   "files_sha256": {
+    "bytes": "bc2bc1950debbda45e7d2ba8e37c5ec5d6137b656ff335a254056f0828e6bfa2",
+    "ids": "ab574fdfd168a90bf112ed9a7fd561a5627567a5c8e8078c4e730ade2ce124d9",
+    "languages": "9eac22328f5ac7f38f89c33c3e6db87231b39d7091f5461565a8e85a890aa73e",
+    "offsets": "bc9fdd224792e916ba59d99dc0e28bebefa902f1a8d5829ba3d062d2bf3325b0"
+   },
+   "order_sha256": "42e80f6506cf3258c3e3375b8e85e75b1a0fabe5b9f086196e0c30b4789ea477",
+   "split": "test",
+   "stored_tokens": 1612272,
+   "tokenizer_sha256": "b87a13c52362d90ccb2d14744083c531458127a027c491e100ca9b6bc919c8c4",
+   "use": "FASE 07 evaluation only; never training, fitting or selection"
+  }
+ },
+ "test_evaluations_run": 1,
+ "generation": {
+  "by_decoding": {
+   "greedy": {
+    "outputs": 16,
+    "mean_repeated_4gram_share": 0.765,
+    "outputs_with_repeated_share_over_half": 16,
+    "ended_with_eos": 2,
+    "mean_new_tokens": 126.9,
+    "outputs_with_replacement_characters": 1,
+    "language_guess_matches_prompt": 14,
+    "max_longest_match_with_train_tokens": 15
+   },
+   "sample": {
+    "outputs": 16,
+    "mean_repeated_4gram_share": 0.066,
+    "outputs_with_repeated_share_over_half": 0,
+    "ended_with_eos": 2,
+    "mean_new_tokens": 125.0,
+    "outputs_with_replacement_characters": 0,
+    "language_guess_matches_prompt": 16,
+    "max_longest_match_with_train_tokens": 13
+   }
+  },
+  "omitted": [],
+  "samples": [
+   {
+    "id": "en-enc-1",
+    "language": "en",
+    "category": "encyclopedic",
+    "decoding": "greedy",
+    "prompt": "The Amazon River is a river in South America that",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "eos",
+    "new_tokens": 123,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 384,
+     "ended_with_eos": true,
+     "language_guess": "en",
+     "new_tokens": 123,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.6974789915966386,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 9,
+    "completion": " is a small town in the town of Dakota, in the town of Dakota. It is located in the town of Dakota.\n\nThe main street is located in the town of Dakota.\n\nThe main street is located in the town of Dakota.\n\nThe main street is located in the town of Dakota.\n\nThe main street is located in the town of Dakota.\n\nThe main street is located in the town of Dakota.\n\nReferences\n\nRivers of Dakota"
+   },
+   {
+    "id": "en-enc-1",
+    "language": "en",
+    "category": "encyclopedic",
+    "decoding": "sample",
+    "prompt": "The Amazon River is a river in South America that",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 452,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.17600000000000005,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " crosses through the river Punchland in the east to south of the Southwestern United States, along the confluence of the River Punchland. It is the largest shore of the mouth of the River Punchland.\n\nThe Severage Punchland is  from the northeast along the western floor and is named after the name of the river Punchland.\n\nIn the mouth of the Lair River, the flowers of the south-west of the Lair River, the River Punchland, and the flowers between the"
+   },
+   {
+    "id": "en-enc-2",
+    "language": "en",
+    "category": "encyclopedic",
+    "decoding": "greedy",
+    "prompt": "Photosynthesis is the process by which",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 413,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.688,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 15,
+    "completion": " the gene is a source of the gene.\n\nThe gene is a gene of the gene, which is a gene of the gene.\n\nReferences\n\nFurther reading\n\nExternal links\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading\n\nFurther reading"
+   },
+   {
+    "id": "en-enc-2",
+    "language": "en",
+    "category": "encyclopedic",
+    "decoding": "sample",
+    "prompt": "Photosynthesis is the process by which",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 356,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.264,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " it is a form of cleaning and uniquidation. The method of electronic fuel is developed in an organic macroly-dimensional function of the nature of macroly-dimensional spools and thermatic macroly-dimensional civilization.\n\nMacroly-dimensional macroly-dimensional fluid\n\nThe optimal spools of the macroly-dimensional civilization is used in the fuel that se"
+   },
+   {
+    "id": "en-nar-1",
+    "language": "en",
+    "category": "narrative",
+    "decoding": "greedy",
+    "prompt": "When Clara opened the old wooden door, she",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "eos",
+    "new_tokens": 116,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 428,
+     "ended_with_eos": true,
+     "language_guess": "en",
+     "new_tokens": 116,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.5357142857142857,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 12,
+    "completion": "lls of the house, is a house in the house of the house. The house was built in 1890.\n\nThe house was built in 1890.\n\nThe house was built in 1890.\n\nReferences\n\nExternal links\n\n1867 establishments in the United States\n1867 establishments in the United States\n1867 establishments in the United States\n1867 disestablishments in the United States\n1867 disestablishments in the United States\n1867 disestablishments in the United States"
+   },
+   {
+    "id": "en-nar-1",
+    "language": "en",
+    "category": "narrative",
+    "decoding": "sample",
+    "prompt": "When Clara opened the old wooden door, she",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 418,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.016000000000000014,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 8,
+    "completion": "am and wooden wooden sides, is a moth and a small village in the village of Cunter, Nippon.  She is a village in Nippon.\n\nHistory\nThough Clara was founded in 1832 as a community in Mansfield, the village was opened in 1908.  Hundreds of people gathered at the house at Nippon in the village.\n\nIn 1850, the village was killed.  She died in Hasne Island and the village was wounded.  The village was built by the Ludwig."
+   },
+   {
+    "id": "en-kno-1",
+    "language": "en",
+    "category": "knowledge",
+    "decoding": "greedy",
+    "prompt": "Water boils at a temperature of",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 351,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.656,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 14,
+    "completion": "  is a  long-running source of  long-running. It is a  long-running source of  long-running. It is a  long-running source of  long-running.\n\nThe  long-running is  long-running.\n\nThe  long-running is  long-running.\n\nReferences\n\nExternal links\n\nFlora of the United States\nFlora of the United States\nFlora of the United States\nFlora of the United States\n"
+   },
+   {
+    "id": "en-kno-1",
+    "language": "en",
+    "category": "knowledge",
+    "decoding": "sample",
+    "prompt": "Water boils at a temperature of",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 387,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.10399999999999998,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " , the main temperature of the larvae is a  long and  long and  long, with a  long and  long. The surface is native to the southwest. It is the length of the tributary of the Jagdine sandlore. The length of the flows in the tributary of the Jagdine podium,  to the shrine of the sandy sandy. The tributary is  wide and  long.\n\nThe surface of the maximum sandalic dorsal and lanceolary st"
+   },
+   {
+    "id": "en-kno-2",
+    "language": "en",
+    "category": "knowledge",
+    "decoding": "greedy",
+    "prompt": "The Second World War ended in the year",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 508,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.64,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 8,
+    "completion": " 1890, the first time in the United States, was held in the United States, and the United States. The first time in the United States was held on November 1, 1890, and was held on November 1, 1890, in the United States. The first time in the United States was held on November 1, 1890, and was held on November 1, 1890, in the United States.\n\nThe first time in the United States was held on November 1, 1890, in the United States, and was held on November 1, 1890, in the United States. The first time in the"
+   },
+   {
+    "id": "en-kno-2",
+    "language": "en",
+    "category": "knowledge",
+    "decoding": "sample",
+    "prompt": "The Second World War ended in the year",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 398,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.008000000000000007,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 9,
+    "completion": " 1867.  It was deemed a number of matches and the year 1866 was held on June 2, 1894.  It was held on February 30, 1904, the last of the season, and the second season was held on April 7, 1907.\n\nCompetition\nThe first round of the play-offs were lay to pick the final.  Wonneider won the title and was defeated by Lenna Dawroy and Nikola S. Morgan.  The best was held in 1905 and 1910.\n\nSchedule\nThe"
+   },
+   {
+    "id": "en-ari-1",
+    "language": "en",
+    "category": "arithmetic",
+    "decoding": "greedy",
+    "prompt": "Three plus four equals",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 343,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.632,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 12,
+    "completion": " are the most common species of the family Dragonidae. The species is found in the family Dragonidae.\n\nDistribution\nThe name Dragonidae is found in the family Dragonidae.\n\nReferences\n\nExternal links\n\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMalculina\nMal"
+   },
+   {
+    "id": "en-ari-1",
+    "language": "en",
+    "category": "arithmetic",
+    "decoding": "sample",
+    "prompt": "Three plus four equals",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 531,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.04800000000000004,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 11,
+    "completion": " were the two regions of the two regions that were intended for the waters of the United States.\n\nHistory of the United States\n\nFormer generals of the National States in the United States\nThe United States passed a greater archaic-nation memorial, an unknown cement that is a smaller, memorial, and a smaller witness. There was a small town and stood for the two regions in the region, for example: the building was added to the National Register of Historic Places in 1892 and is also named after the National Register of Historic"
+   },
+   {
+    "id": "en-que-1",
+    "language": "en",
+    "category": "question",
+    "decoding": "greedy",
+    "prompt": "Question: Why is the sky blue?\nAnswer:",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 384,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.96,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 4,
+    "completion": " The Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of the Wind of"
+   },
+   {
+    "id": "en-que-1",
+    "language": "en",
+    "category": "question",
+    "decoding": "sample",
+    "prompt": "Question: Why is the sky blue?\nAnswer:",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 424,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.040000000000000036,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " Why is a surname\n\nAction of the story\nShorts of a Wife\nShorts of a Wife is a series of fantasy characters that follows a series of character, a slightly brown madrones who have appeared in the series. She uses the story to have a dog to fantasy character.\n\nReception\nThe story of Shorts is an English writer, and an English adventure story has been described as a darkness. It is a sense of a joked gives a madly friend who"
+   },
+   {
+    "id": "en-ins-1",
+    "language": "en",
+    "category": "instruction",
+    "decoding": "greedy",
+    "prompt": "Write a short poem about the sea.",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 322,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.784,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 4,
+    "completion": " The word \"Write\" is a \"most-grandfare\" of the \"Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the Write of the W"
+   },
+   {
+    "id": "en-ins-1",
+    "language": "en",
+    "category": "instruction",
+    "decoding": "sample",
+    "prompt": "Write a short poem about the sea.",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 426,
+     "ended_with_eos": false,
+     "language_guess": "en",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.008000000000000007,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": "\n\nTwo days later, the second of them were written by John Clayer and Donald Trump. The second book was composed by Charles H. M. Clayer, who also known as the \"Painting of Donald Trump,\" he wrote a \"Trump's appearance\". He described the book as \"founderfully unable to be a single picture for the first book's thing. Initially, a crowd of this book, A Comic Convention was used to have the story of King, who tried to send a d"
+   },
+   {
+    "id": "es-enc-1",
+    "language": "es",
+    "category": "encyclopedic",
+    "decoding": "greedy",
+    "prompt": "El río Amazonas es un río de América del Sur que",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 373,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.928,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " se encuentra en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas, en el río Amazonas,"
+   },
+   {
+    "id": "es-enc-1",
+    "language": "es",
+    "category": "encyclopedic",
+    "decoding": "sample",
+    "prompt": "El río Amazonas es un río de América del Sur que",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "eos",
+    "new_tokens": 107,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 343,
+     "ended_with_eos": true,
+     "language_guess": "es",
+     "new_tokens": 107,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.04854368932038833,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 13,
+    "completion": " el nombre de la subordinación de la parte nororiental de la frontera de la Costa de las Piscinas de Sinai. Se encuentra en el oeste de Japón, donde se encuentra la subvocatoria de la cuenca del río río Podgata, en los últimos años, en la isla de Tijuana.\n\nReferencias\n\nEnlaces externos\n\nMunicipio de Hiperrat\nMunicipio de la región de Tijuana"
+   },
+   {
+    "id": "es-enc-2",
+    "language": "es",
+    "category": "encyclopedic",
+    "decoding": "greedy",
+    "prompt": "La fotosíntesis es el proceso mediante el cual",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 364,
+     "ended_with_eos": false,
+     "language_guess": "unclear",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.904,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 9,
+    "completion": " se puede referirse a:\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\nCaracterísticas\n\n"
+   },
+   {
+    "id": "es-enc-2",
+    "language": "es",
+    "category": "encyclopedic",
+    "decoding": "sample",
+    "prompt": "La fotosíntesis es el proceso mediante el cual",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 544,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.05600000000000005,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " se ha establecido un programa de fotosíntesis de CNY, el programa de televisión de la empresa, el programa de televisión y la transición de televisión.\n\nEl programa de televisión se emitió en agosto de 2015 y el programa a través de Telecomonios a través de la revista Complex. La organización comenzó a desarrollar el programa de televisión, incluyendo la fotosíntesis de la revista de televisión, la cual se dirige a la revista.\n\nAdemás de sus películas, su propio programa de televisión se publicó el cual se ha escrito en una adaptación de"
+   },
+   {
+    "id": "es-nar-1",
+    "language": "es",
+    "category": "narrative",
+    "decoding": "greedy",
+    "prompt": "Cuando Clara abrió la vieja puerta de madera, ella",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 448,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.888,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " se le dio a la casa de la casa de la casa de la casa.\n\nLa casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa.\n\nLa casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa de la casa."
+   },
+   {
+    "id": "es-nar-1",
+    "language": "es",
+    "category": "narrative",
+    "decoding": "sample",
+    "prompt": "Cuando Clara abrió la vieja puerta de madera, ella",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 427,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.008000000000000007,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " también conocida como la pisa de la corona del Río. El día día, se hace con el que se da cuenta de que ella se da cuenta del camino a los domingos de la paz.\n\nEl príncipe Juan I y él se apresuraron el día después de que la corona del puerto y el trono de la cueva se vio obligado a que la ciudad fue visto como un tranquila de testigos en el templo, al igual que el viejo Padilla, que se encuentra en la torre con la pierna de"
+   },
+   {
+    "id": "es-kno-1",
+    "language": "es",
+    "category": "knowledge",
+    "decoding": "greedy",
+    "prompt": "El agua hierve a una temperatura de",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 471,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.688,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 12,
+    "completion": "  es una especie de peces de la familia de los Perciformes.\n\nDistribución geográfica\nSe encuentra en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sur de la República Checa, en el sureste de la República Checa, en el sureste de la República Checa, en"
+   },
+   {
+    "id": "es-kno-1",
+    "language": "es",
+    "category": "knowledge",
+    "decoding": "sample",
+    "prompt": "El agua hierve a una temperatura de",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "eos",
+    "new_tokens": 101,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 335,
+     "ended_with_eos": true,
+     "language_guess": "es",
+     "new_tokens": 101,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.07216494845360821,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 13,
+    "completion": " 10 cm de longitud y de aproximadamente 5.1 cm de altitud, también es la primera densidad de las razas de la familia.\n\nDistribución\nSe encuentra en la superficie de la cordillera de los Alpes de Lacana, a base de la cordillera de Lacana, al este de Slovane, al este de la India.\n\nReferencias\n\nEnlaces externos\n\nBiparinea\nPlatos de aves"
+   },
+   {
+    "id": "es-kno-2",
+    "language": "es",
+    "category": "knowledge",
+    "decoding": "greedy",
+    "prompt": "La Segunda Guerra Mundial terminó en el año",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 482,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.752,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 8,
+    "completion": " 2018. El torneo se celebró en la ciudad de San Francisco, en la ciudad de San Francisco, en la ciudad de San Francisco.\n\nEl torneo se disputó el 1 de enero de 2018, en la ciudad de San Francisco, en la ciudad de San Francisco.\n\nEl torneo se disputó el 1 de enero de 2018, en la ciudad de San Francisco.\n\nEl torneo se disputó el 1 de enero de 2018, en la ciudad de San Francisco.\n\nEl torneo se disputó el 1 de enero de 2018, en la ciudad de San Francisco.\n\nEl torneo se disputó el 1"
+   },
+   {
+    "id": "es-kno-2",
+    "language": "es",
+    "category": "knowledge",
+    "decoding": "sample",
+    "prompt": "La Segunda Guerra Mundial terminó en el año",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 547,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.0,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " 2007. La guerra se celebró el 1 de octubre de 2010. La historia del conflicto fue el último encuentro del conflicto entre el público y el rival de la Guerra Civil. En diciembre de 2010 el partido se llevó a cabo dos partidos para la guerra de la Primera Guerra Mundial en la Guerra de Naciones y se propone el conflicto de la Segunda Guerra Mundial, y no se vio obligada a los partidos políticos y el empate de un partido con el que el partido obtuvo el cargo de un partido disputado en el mismo año.\n\nFinal\n\nTras la temporada 2009-15, el partido"
+   },
+   {
+    "id": "es-ari-1",
+    "language": "es",
+    "category": "arithmetic",
+    "decoding": "greedy",
+    "prompt": "Tres más cuatro es igual a",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 366,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.688,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 9,
+    "completion": " la primera vez que se encuentra en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres, en la ciudad de Tres Cáceres.\n\nHistoria\n\nLa ciudad de Tres Cáceres fue fundada en el año 1761, en la ciudad de Tres Cáceres"
+   },
+   {
+    "id": "es-ari-1",
+    "language": "es",
+    "category": "arithmetic",
+    "decoding": "sample",
+    "prompt": "Tres más cuatro es igual a",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 487,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.05600000000000005,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": " la primera línea de fútbol de la ciudad de Barcelona, es una serie de televisión privada de radio que se estrenó el 29 de septiembre de 2018, en el cual se basa en el cine de las películas Tres Lores, N.S.E.\n\nEsta estación cuenta con una nueva línea de radio que se encuentra en las categorías Tres Lores, en el año 2017, que se celebra en el año 2017 en el año 2018. En la ciudad, el Centro de Cine de Cultura y Televisión, la Sistema de Cultura y Televisión de Televisión, donde tiene"
+   },
+   {
+    "id": "es-que-1",
+    "language": "es",
+    "category": "question",
+    "decoding": "greedy",
+    "prompt": "Pregunta: ¿Por qué el cielo es azul?\nRespuesta:",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 247,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.872,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 7,
+    "completion": "\n\nCabeza de la ciudad de Pregunta\n\nCabeza de la ciudad de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n\nCabeza de Pregunta\n"
+   },
+   {
+    "id": "es-que-1",
+    "language": "es",
+    "category": "question",
+    "decoding": "sample",
+    "prompt": "Pregunta: ¿Por qué el cielo es azul?\nRespuesta:",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 408,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.06399999999999995,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 8,
+    "completion": " la primera canción en la serie de televisión de la serie, interpretada por el actor Joaquín Sánchez.\n\nPregunta:\n\n(key)\n\nPregunta:\n\nEn la serie se presenta un décimo, \"The Slip of O'Hear\", que contiene la versión de \"El Dorado\", en el cual se estrenó el 22 de junio de 2009.\n\nSencillos\n\nCanciones\n\n La canción aparece en la serie de televisión, en la serie Siete H.C.  Una serie de canciones producidas por S"
+   },
+   {
+    "id": "es-ins-1",
+    "language": "es",
+    "category": "instruction",
+    "decoding": "greedy",
+    "prompt": "Escribe un poema corto sobre el mar.",
+    "sampling": {
+     "greedy": true,
+     "max_new_tokens": 128,
+     "seed": 0,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 1,
+    "metrics": {
+     "characters": 75,
+     "ended_with_eos": false,
+     "language_guess": "unclear",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.928,
+     "replacement_characters": 1
+    },
+    "longest_match_with_train_tokens": 8,
+    "completion": " (en inglés: الالالالالالالالالالالالالالالالالالالالالالالالالالالالالالا�"
+   },
+   {
+    "id": "es-ins-1",
+    "language": "es",
+    "category": "instruction",
+    "decoding": "sample",
+    "prompt": "Escribe un poema corto sobre el mar.",
+    "sampling": {
+     "greedy": false,
+     "max_new_tokens": 128,
+     "seed": 20261207,
+     "temperature": 0.8,
+     "top_k": 40,
+     "top_p": 0.95
+    },
+    "stop_reason": "max_new_tokens",
+    "new_tokens": 128,
+    "replacement_characters": 0,
+    "metrics": {
+     "characters": 404,
+     "ended_with_eos": false,
+     "language_guess": "es",
+     "new_tokens": 128,
+     "pii_patterns": [],
+     "repeated_4gram_share": 0.08799999999999997,
+     "replacement_characters": 0
+    },
+    "longest_match_with_train_tokens": 9,
+    "completion": " Se trata sobre una criarra de las lecciones en chino (Saudina) en el lugar de Mendoza. Se encuentra en la superficie del giro de la criarra, y en la provincia de Júlio, México, en la ciudad de Mendoza. Tiene una superficie de aproximadamente 254,2 km², y un área de 115,7 km².\n\nEs un parque de la isla de Túnez, dentro de la ciudad de Mendoza, en la capital de la ciudad de Mendoza. El templo es un húng"
+   }
+  ]
+ },
+ "facts": {
+  "probes": [
+   {
+    "answer": " Paris",
+    "choice_correct": true,
+    "chosen": " Paris",
+    "distractors": [
+     " London",
+     " Madrid",
+     " Berlin"
+    ],
+    "greedy_completion": " a city of France. It is located in the city of France.\n\n",
+    "greedy_correct": false,
+    "id": "en-f01",
+    "language": "en",
+    "option_logprobs": [
+     -10.232565879821777,
+     -11.603116989135742,
+     -11.74726676940918,
+     -11.932268142700195
+    ],
+    "prompt": "The capital of France is"
+   },
+   {
+    "answer": " Madrid",
+    "choice_correct": true,
+    "chosen": " Madrid",
+    "distractors": [
+     " Rome",
+     " Paris",
+     " Lisbon"
+    ],
+    "greedy_completion": " a city of La Vega, in the city of La Vega, in",
+    "greedy_correct": false,
+    "id": "en-f02",
+    "language": "en",
+    "option_logprobs": [
+     -10.644343376159668,
+     -10.692423820495605,
+     -11.690069198608398,
+     -13.919481456279755
+    ],
+    "prompt": "The capital of Spain is"
+   },
+   {
+    "answer": " Tokyo",
+    "choice_correct": true,
+    "chosen": " Tokyo",
+    "distractors": [
+     " Beijing",
+     " Seoul",
+     " Bangkok"
+    ],
+    "greedy_completion": " a railway station in the municipality of Tasmania. It is located in",
+    "greedy_correct": false,
+    "id": "en-f03",
+    "language": "en",
+    "option_logprobs": [
+     -10.210071802139282,
+     -12.70473412424326,
+     -13.904952883720398,
+     -12.682511612772942
+    ],
+    "prompt": "The capital of Japan is"
+   },
+   {
+    "answer": " Jupiter",
+    "choice_correct": false,
+    "chosen": " Mercury",
+    "distractors": [
+     " Mars",
+     " Venus",
+     " Mercury"
+    ],
+    "greedy_completion": " a number of airport in the United States. It is a number of air",
+    "greedy_correct": false,
+    "id": "en-f04",
+    "language": "en",
+    "option_logprobs": [
+     -17.950830101966858,
+     -13.75009536743164,
+     -14.520938634872437,
+     -13.460112243890762
+    ],
+    "prompt": "The largest planet in the Solar System is"
+   },
+   {
+    "answer": " water",
+    "choice_correct": true,
+    "chosen": " water",
+    "distractors": [
+     " gold",
+     " salt",
+     " iron"
+    ],
+    "greedy_completion": " the chemical and the chemical and chemical and chem",
+    "greedy_correct": false,
+    "id": "en-f05",
+    "language": "en",
+    "option_logprobs": [
+     -6.390348434448242,
+     -8.494179725646973,
+     -9.73424482345581,
+     -9.769304752349854
+    ],
+    "prompt": "The chemical symbol H2O stands for"
+   },
+   {
+    "answer": " east",
+    "choice_correct": false,
+    "chosen": " north",
+    "distractors": [
+     " west",
+     " north",
+     " south"
+    ],
+    "greedy_completion": " West West West West West West West West West West West West West West West West",
+    "greedy_correct": false,
+    "id": "en-f06",
+    "language": "en",
+    "option_logprobs": [
+     -6.639822006225586,
+     -6.349870204925537,
+     -5.172091484069824,
+     -5.329452991485596
+    ],
+    "prompt": "The Sun rises in the"
+   },
+   {
+    "answer": " playwright",
+    "choice_correct": false,
+    "chosen": " footballer",
+    "distractors": [
+     " footballer",
+     " astronaut",
+     " chemist"
+    ],
+    "greedy_completion": "-speaking artist, and a musician. He was born in the",
+    "greedy_correct": false,
+    "id": "en-f07",
+    "language": "en",
+    "option_logprobs": [
+     -7.257368847727776,
+     -4.878184795379639,
+     -9.895883202552795,
+     -7.998418629169464
+    ],
+    "prompt": "William Shakespeare was an English"
+   },
+   {
+    "answer": " America",
+    "choice_correct": false,
+    "chosen": " Africa",
+    "distractors": [
+     " Africa",
+     " Asia",
+     " Europe"
+    ],
+    "greedy_completion": " Africa. It is a number of people who have been a member of the South",
+    "greedy_correct": false,
+    "id": "en-f08",
+    "language": "en",
+    "option_logprobs": [
+     -2.4682250022888184,
+     -1.0048975944519043,
+     -4.318342208862305,
+     -6.525156021118164
+    ],
+    "prompt": "Brazil is a country in South"
+   },
+   {
+    "answer": " four",
+    "choice_correct": true,
+    "chosen": " four",
+    "distractors": [
+     " five",
+     " nine",
+     " seven"
+    ],
+    "greedy_completion": " (en inglés: Two) is a species of moth of the family",
+    "greedy_correct": false,
+    "id": "en-f09",
+    "language": "en",
+    "option_logprobs": [
+     -8.43090534210205,
+     -9.624611854553223,
+     -11.107919692993164,
+     -10.69983959197998
+    ],
+    "prompt": "Two plus two equals"
+   },
+   {
+    "answer": " days",
+    "choice_correct": true,
+    "chosen": " days",
+    "distractors": [
+     " years",
+     " months",
+     " hours"
+    ],
+    "greedy_completion": " albums, including the album, \"The Rise of the Friends\"",
+    "greedy_correct": false,
+    "id": "en-f10",
+    "language": "en",
+    "option_logprobs": [
+     -5.726413726806641,
+     -5.77980899810791,
+     -5.844881057739258,
+     -5.964446067810059
+    ],
+    "prompt": "A week has seven"
+   },
+   {
+    "answer": " París",
+    "choice_correct": false,
+    "chosen": " Madrid",
+    "distractors": [
+     " Londres",
+     " Madrid",
+     " Berlín"
+    ],
+    "greedy_completion": " una ciudad ubicada en el condado de Llanos en el estado estadounidense de California",
+    "greedy_correct": false,
+    "id": "es-f01",
+    "language": "es",
+    "option_logprobs": [
+     -14.299819946289062,
+     -14.8951416015625,
+     -12.720247268676758,
+     -12.826255679130554
+    ],
+    "prompt": "La capital de Francia es"
+   },
+   {
+    "answer": " Madrid",
+    "choice_correct": true,
+    "chosen": " Madrid",
+    "distractors": [
+     " Roma",
+     " París",
+     " Lisboa"
+    ],
+    "greedy_completion": " una ciudad ubicada en el condado de Llanos en el estado estadounidense de California",
+    "greedy_correct": false,
+    "id": "es-f02",
+    "language": "es",
+    "option_logprobs": [
+     -12.222755432128906,
+     -14.027861595153809,
+     -14.232030868530273,
+     -15.55303593352437
+    ],
+    "prompt": "La capital de España es"
+   },
+   {
+    "answer": " Tokio",
+    "choice_correct": false,
+    "chosen": " Seúl",
+    "distractors": [
+     " Pekín",
+     " Seúl",
+     " Bangkok"
+    ],
+    "greedy_completion": " un pueblo ubicado en el condado de Tiwi en el estado estadounidense de",
+    "greedy_correct": false,
+    "id": "es-f03",
+    "language": "es",
+    "option_logprobs": [
+     -15.919198155403137,
+     -14.886984668672085,
+     -13.594804286956787,
+     -14.71562734246254
+    ],
+    "prompt": "La capital de Japón es"
+   },
+   {
+    "answer": " Júpiter",
+    "choice_correct": false,
+    "chosen": " Venus",
+    "distractors": [
+     " Marte",
+     " Venus",
+     " Mercurio"
+    ],
+    "greedy_completion": " un grupo de códigos de la ciudad de Sistema Solar,",
+    "greedy_correct": false,
+    "id": "es-f04",
+    "language": "es",
+    "option_logprobs": [
+     -17.663620084524155,
+     -17.052382946014404,
+     -15.8960440158844,
+     -18.189138025045395
+    ],
+    "prompt": "El planeta más grande del Sistema Solar es"
+   },
+   {
+    "answer": " agua",
+    "choice_correct": true,
+    "chosen": " agua",
+    "distractors": [
+     " oro",
+     " hierro",
+     " oxígeno"
+    ],
+    "greedy_completion": " tipo de fórmula de la fórmula 1.\n\nLa f",
+    "greedy_correct": false,
+    "id": "es-f05",
+    "language": "es",
+    "option_logprobs": [
+     -7.210601806640625,
+     -8.32020092010498,
+     -8.698281921446323,
+     -8.861601422308013
+    ],
+    "prompt": "La fórmula química H2O corresponde al"
+   },
+   {
+    "answer": " este",
+    "choice_correct": false,
+    "chosen": " norte",
+    "distractors": [
+     " oeste",
+     " norte",
+     " sur"
+    ],
+    "greedy_completion": " cielo de la ciudad de Miami, es un cielo de la",
+    "greedy_correct": false,
+    "id": "es-f06",
+    "language": "es",
+    "option_logprobs": [
+     -7.679953575134277,
+     -7.95587158203125,
+     -7.131447792053223,
+     -7.377843856811523
+    ],
+    "prompt": "El Sol sale por el"
+   },
+   {
+    "answer": " español",
+    "choice_correct": true,
+    "chosen": " español",
+    "distractors": [
+     " japonés",
+     " ruso",
+     " egipcio"
+    ],
+    "greedy_completion": " y escritor español.\n\nBiografía\n\nNació en Cervantes,",
+    "greedy_correct": true,
+    "id": "es-f07",
+    "language": "es",
+    "option_logprobs": [
+     -1.6565035581588745,
+     -6.203958328231238,
+     -6.01622611284256,
+     -8.760506361722946
+    ],
+    "prompt": "Miguel de Cervantes fue un escritor"
+   },
+   {
+    "answer": " Sur",
+    "choice_correct": true,
+    "chosen": " Sur",
+    "distractors": [
+     " Norte",
+     " Este",
+     " Oeste"
+    ],
+    "greedy_completion": " Sur en el país de la República Popular China.\n\nHistoria\n\nEl",
+    "greedy_correct": true,
+    "id": "es-f08",
+    "language": "es",
+    "option_logprobs": [
+     -0.6671863794326782,
+     -0.8359466791152954,
+     -6.897216320037842,
+     -11.779499888420105
+    ],
+    "prompt": "Brasil es un país de América del"
+   },
+   {
+    "answer": " cuatro",
+    "choice_correct": true,
+    "chosen": " cuatro",
+    "distractors": [
+     " cinco",
+     " nueve",
+     " siete"
+    ],
+    "greedy_completion": " la primera vez que se puede referirse a:\n\nDos de los",
+    "greedy_correct": false,
+    "id": "es-f09",
+    "language": "es",
+    "option_logprobs": [
+     -5.354800224304199,
+     -6.0735626220703125,
+     -9.453724715858698,
+     -8.258344650268555
+    ],
+    "prompt": "Dos más dos es igual a"
+   },
+   {
+    "answer": " días",
+    "choice_correct": false,
+    "chosen": " años",
+    "distractors": [
+     " años",
+     " meses",
+     " horas"
+    ],
+    "greedy_completion": " puntos de acuerdo a la temporada de la temporada 2018-19 de la temporada 2018",
+    "greedy_correct": false,
+    "id": "es-f10",
+    "language": "es",
+    "option_logprobs": [
+     -3.9958813190460205,
+     -2.774301290512085,
+     -4.273994445800781,
+     -4.19401741027832
+    ],
+    "prompt": "Una semana tiene siete"
+   }
+  ],
+  "summary": {
+   "en": {
+    "choice_correct": {
+     "correct": 6,
+     "wilson_95": [
+      0.3126695474501864,
+      0.8318224187964902
+     ]
+    },
+    "greedy_correct": {
+     "correct": 0,
+     "wilson_95": [
+      0.0,
+      0.2775401687666166
+     ]
+    },
+    "probes": 10
+   },
+   "es": {
+    "choice_correct": {
+     "correct": 5,
+     "wilson_95": [
+      0.23658959361548731,
+      0.7634104063845126
+     ]
+    },
+    "greedy_correct": {
+     "correct": 2,
+     "wilson_95": [
+      0.056680947980693314,
+      0.5098431532792765
+     ]
+    },
+    "probes": 10
+   },
+   "global": {
+    "choice_correct": {
+     "correct": 11,
+     "wilson_95": [
+      0.3420820083075997,
+      0.7418049791429071
+     ]
+    },
+    "greedy_correct": {
+     "correct": 2,
+     "wilson_95": [
+      0.027865893984153206,
+      0.30103820641179335
+     ]
+    },
+    "probes": 20
+   }
+  }
+ },
+ "memorization": {
+  "window_tokens": 32,
+  "samples_with_a_window_in_train": 0,
+  "max_longest_match_tokens": 15
+ },
+ "latency_cpu_fp32": {
+  "backend": "cpu fp32",
+  "commit": "4d639438261f9ce7766cc55d92bf60f838ff8aa8",
+  "process_peak_rss_mib": 813,
+  "protocol_sha256": "27de76431ddc770f37b19de4f33b0bdbee960714c54a5d0eb2b725fa17463326",
+  "python": "3.12.3",
+  "reported": "median by decode time",
+  "rows": [
+   {
+    "decode_ms_per_token": 5.3,
+    "decode_tokens_per_s": 190.4,
+    "new_tokens": 32,
+    "prefill_ms": 6.6,
+    "prompt_tokens": 32
+   },
+   {
+    "decode_ms_per_token": 10.1,
+    "decode_tokens_per_s": 99.0,
+    "new_tokens": 32,
+    "prefill_ms": 11.0,
+    "prompt_tokens": 128
+   },
+   {
+    "decode_ms_per_token": 24.8,
+    "decode_tokens_per_s": 40.4,
+    "new_tokens": 32,
+    "prefill_ms": 22.9,
+    "prompt_tokens": 400
+   }
+  ],
+  "runs_per_length": 3,
+  "threads": 8,
+  "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+  "utc": "2026-12-03T03:28:30+00:00"
+ },
+ "latency_gpu_bf16": {
+  "backend": "cuda bf16",
+  "commit": "4d639438261f9ce7766cc55d92bf60f838ff8aa8",
+  "process_peak_rss_mib": 1396,
+  "protocol_sha256": "27de76431ddc770f37b19de4f33b0bdbee960714c54a5d0eb2b725fa17463326",
+  "python": "3.12.3",
+  "reported": "median by decode time",
+  "rows": [
+   {
+    "decode_ms_per_token": 4.9,
+    "decode_tokens_per_s": 202.8,
+    "new_tokens": 32,
+    "prefill_ms": 1441.7,
+    "prompt_tokens": 32
+   },
+   {
+    "decode_ms_per_token": 4.8,
+    "decode_tokens_per_s": 207.8,
+    "new_tokens": 32,
+    "prefill_ms": 4.9,
+    "prompt_tokens": 128
+   },
+   {
+    "decode_ms_per_token": 5.5,
+    "decode_tokens_per_s": 181.7,
+    "new_tokens": 32,
+    "prefill_ms": 5.2,
+    "prompt_tokens": 400
+   }
+  ],
+  "runs_per_length": 3,
+  "threads": 8,
+  "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+  "utc": "2026-12-03T03:35:23+00:00"
+ },
+ "gpu_cpu_parity": {
+  "documents": 100,
+  "gpu_max_c": 46.0,
+  "gpu_peak_reserved_mib": 2928,
+  "gpu_same_seed_repeats_identical": true,
+  "gpu_session_seconds": 6.7,
+  "greedy_tokens_agreeing_before_first_difference": [
+   32,
+   32,
+   32
+  ],
+  "logits_max_abs_difference": 0.05832719802856445,
+  "logits_mean_abs_difference": 0.010698012076318264,
+  "loss_abs_difference": 3.3987762382281517e-07,
+  "loss_cpu_fp32": 3.5657128448884023,
+  "loss_gpu_bf16": 3.565713184766026,
+  "new_tokens": [
+   32,
+   32,
+   32
+  ],
+  "sampled_tokens_agreeing_before_first_difference": [
+   0,
+   0,
+   15
+  ],
+  "targets": 116052,
+  "weights_identical": true
+ },
+ "gpu": {
+  "sampler_samples": 40,
+  "gpu_min_c": 42.0,
+  "gpu_max_c": 46.0,
+  "note": "sensor window of about 40 s covered both GPU checks; budget 900 s",
+  "execution_policy": "process-scoped RemoteSigned for the project sampler"
+ },
+ "local_evidence_sha256": {
+  "battery": "bed6df1b6810cfca08a98d4d8836c8588363ff36c6f2c5344e49b2e33fe14c6f",
+  "memorization": "ee737fd9209ad02f7e9c12699c06e9ad3cfbc3e520f175513accf9d71c565467",
+  "validation": "0ca3534a66c943c990657d2dbe77a16785321df3c7e816617e6c18938ab306d0",
+  "test": "29aadb990243dbf94df424ca2995078e7a1178ba4046b8f786da6568c33ec34c",
+  "latency": "8cfa559a2faccc3945927c553bb0bf550d9452137b516969105a2073db663f6e",
+  "latency-gpu": "0172b8d788340b1e4e0f896d5286b6777bfd1ea862ae64561bbc6c3318bb76ed",
+  "gpu-parity": "ca62af1b40e84d6be5e129c2ad2d784ab3c9dbe434d16c3d07d3eecae94f4894"
+ },
+ "gradients": false,
+ "weights_updated": false,
+ "external_weights_or_judges": false,
+ "cost_usd": 0
+}

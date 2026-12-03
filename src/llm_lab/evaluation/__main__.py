@@ -226,7 +226,7 @@ def main(argv=None):
         shown = {k: v for k, v in payload.items() if k != "cache"}
         print(json.dumps(shown, indent=1))
     else:
-        print(json.dumps({"written": str(output.relative_to(ROOT))}))
+        print(json.dumps({"written": str(output)}))
     return 0
 
 

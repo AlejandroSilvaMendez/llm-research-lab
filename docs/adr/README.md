@@ -9,3 +9,4 @@ Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguri
 - [0005 · Motor de preentrenamiento local](0005-training-engine.md)
 - [0006 · Endurecimiento tras la auditoría FASE 05.5](0006-audit-hardening.md)
 - [0007 · Preentrenamiento supervisado sin agente en el circuito](0007-supervised-pretraining.md)
+- [0008 · Inferencia local y evaluación del conjunto reservado](0008-inference-and-reserved-evaluation.md)

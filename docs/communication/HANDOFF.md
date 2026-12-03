@@ -1,14 +1,14 @@
 # Entrega vigente a dirección técnica
 
-2 de diciembre de 2026 · FASE 06 · Claude Code. Base `00eba6a`; corrida con el código `78b0491`. El propietario autorizó la fase; criterios del [issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6). FASE 05.5 consta como [aprobada con GO condicionado](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5).
+2 de diciembre de 2026 · FASE 07 · Claude Code. Base `739d2ec`; protocolo congelado en `4d63943`. El propietario autorizó la fase; criterios del [issue #7](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/7). FASE 06 consta como [aprobada](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6).
 
 ## Trabajo y resultados
 
-Primer preentrenamiento real de GEN-00 (EXP-PRETRAIN-001): 6.000 pasos, 76,9 M de tokens de entrada, validation completa de 9,042 a 3,445 nats (perplejidad 31,35), por debajo de unigrama (7,399) y bigrama (5,585). Mejor y último checkpoint: paso 6.000. 28 checkpoints locales, 24,4 minutos de GPU, máximo 61 °C. 173 pruebas, Ruff y pip check. [Informe](../reports/phase-06.md) · [ADR 0007](../adr/0007-supervised-pretraining.md) · [Resultados](../reports/training/phase-06-results.json) · [Guía](../training.md)
+Inference Engine v0.1 y evaluación independiente de GEN-00. Test: 3,450 nats (perplejidad 31,49) frente a validation 3,445; hechos simples 2/20 generando y 11/20 en elección; 32 salidas publicadas sin selección. 203 pruebas, Ruff y pip check. [Informe](../reports/phase-07.md) · [Muestras](../reports/evaluation/phase-07-samples.md) · [ADR 0008](../adr/0008-inference-and-reserved-evaluation.md) · [Guía](../inference.md)
 
 ## Estado y límites
 
-No queda ningún proceso de entrenamiento, supervisor ni muestreador. Test sin abrir y sin muestras de generación. Sin cubrir: `wsl --shutdown`, suspensión manual, reinicio y temperatura de CPU. Pendiente: revisión de dirección técnica. FASE 07 requiere autorización explícita. Reanudar EXP-PRETRAIN-001 no forma parte de ninguna autorización vigente.
+Test consumido para GEN-00. Checkpoint original sin cambios. El modelo afirma falsedades, también sobre personas reales. Recomendación: no postentrenar GEN-00; revisar antes el diseño de GEN-01. FASE 08 requiere autorización explícita.
 
 [Protocolo de relevo entre agentes](AGENT_HANDOFF.md)
 
@@ -22,3 +22,4 @@ No queda ningún proceso de entrenamiento, supervisor ni muestreador. Test sin a
 - [FASE 05 · Pretraining Engine](PHASE-05.md)
 - [FASE 05.5 · Auditoría integral](PHASE-05.5.md)
 - [FASE 06 · Preentrenamiento GEN-00](PHASE-06.md)
+- [FASE 07 · Inferencia y evaluación](PHASE-07.md)

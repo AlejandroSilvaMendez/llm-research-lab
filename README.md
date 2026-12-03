@@ -10,7 +10,8 @@ Laboratorio local para construir un LLM de propósito general con pesos iniciali
 | 03 · Tokenizador propio | Aprobada para investigación local GEN-00. BPE de 8.192 seleccionado. |
 | 04 · Transformer experimental | Aprobada para GEN-00 experimental. 6.917.376 parámetros. |
 | 05 · Motor de entrenamiento | Verificado y auditado (FASE 05.5). |
-| 06 · Preentrenamiento GEN-00 | Completada. Validation 3,445 nats por objetivo; revisión pendiente. |
+| 06 · Preentrenamiento GEN-00 | Aprobada. Validation 3,445 nats por objetivo. |
+| 07 · Evaluación e inferencia | Completada. Test 3,450 nats; texto todavía no útil. Revisión pendiente. |
 
 - [Estado central](PROJECT_STATUS.md), [entrega a dirección](docs/communication/HANDOFF.md) e [índice experimental](experiments/INDEX.md).
 - [Relevo entre Codex y Claude Code](docs/communication/AGENT_HANDOFF.md).
@@ -21,6 +22,7 @@ Laboratorio local para construir un LLM de propósito general con pesos iniciali
 - [CLI de tokenizador](docs/tokenizer.md) e [informe de FASE 03](docs/reports/phase-03.md).
 - [Model Engine](docs/model.md) e [informe de FASE 04](docs/reports/phase-04.md).
 - [Guía del motor de entrenamiento](docs/training.md), informes de [FASE 05](docs/reports/phase-05.md), [FASE 05.5](docs/reports/phase-05.5-audit.md) y [FASE 06](docs/reports/phase-06.md).
+- [Probar GEN-00 en local](docs/inference.md), [informe de FASE 07](docs/reports/phase-07.md) y [todas sus muestras](docs/reports/evaluation/phase-07-samples.md).
 - [Protocolo experimental](docs/04_research_methodology.md), [plantilla](experiments/TEMPLATE.md) y [decisiones](docs/adr/README.md).
 
 Los diagnósticos Python usan GPU AMD por defecto. Indica `--device cpu` para una ejecución independiente en CPU. Los resultados brutos se guardan en `artifacts/`; los informes revisados viven en `docs/reports/`.
