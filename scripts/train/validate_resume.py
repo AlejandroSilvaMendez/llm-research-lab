@@ -80,7 +80,8 @@ def main():
     work = args.output.resolve()
     work.mkdir(parents=True)
     cache = work / "fixture-cache"
-    manifest = build_fixture(cache, train=120 if args.device == "cpu" else 400, validation=40)
+    # The small CPU fixture makes the comparison cross an epoch boundary.
+    manifest = build_fixture(cache, train=8 if args.device == "cpu" else 400, validation=40)
     config = json.loads((ROOT / "configs/train/smoke.json").read_text())
     config.update(precision=args.precision, microbatch=args.microbatch)
     if args.device == "cpu":
@@ -89,7 +90,6 @@ def main():
         log_every=1, eval_every=max(1, args.split), checkpoint_every=args.steps
     )
     if args.device == "cpu":
-        # Short epochs make the comparison cross an epoch boundary.
         config["intervals"]["eval_batches"] = 2
     config_path = work / "config.json"
     config_path.write_text(json.dumps(config, indent=2))
