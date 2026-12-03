@@ -1,6 +1,6 @@
 # Instrucciones permanentes para agentes
 
-Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 03. FASE 04 requiere autorización explícita. Ubuntu en ext4 es el checkout canónico. GitHub privado es la referencia central. Usa la copia local de Windows como espejo mediante fast-forward.
+Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a modificar. Respeta la fase activa y espera autorización explícita antes de empezar una posterior. Actualmente el alcance llega a FASE 04. FASE 05 requiere autorización explícita. Ubuntu en ext4 es el checkout canónico. GitHub privado es la referencia central. Usa la copia local de Windows como espejo mediante fast-forward.
 
 - Escribe código, identificadores y configuración en inglés y documentación de proyecto principalmente en español.
 - Justifica dependencias nuevas y fija las versiones demostradas. Usa entornos aislados.
@@ -14,6 +14,10 @@ Lee README, PROJECT_CHARTER, ROADMAP y la documentación de la ruta que vas a mo
 ## Alternancia entre agentes
 
 Codex y Claude Code usan estas instrucciones canónicas. Antes de editar, sigue el [protocolo de relevo](docs/communication/AGENT_HANDOFF.md) para comprobar el estado del proyecto, el alcance autorizado y el SHA inicial, y adquirir el bloqueo del checkout. Reutiliza el entorno WSL validado. Justifica cualquier reinstalación o repetición de trabajo.
+
+## Autonomía operativa
+
+El propietario pidió, al autorizar FASE 04, que el agente responsable ejecute por sí mismo comandos, entornos, copias y comprobaciones, sin trasladarle pasos manuales. Cuando haga falta elevación, autenticación o permiso para una operación sensible, el agente inicia el procedimiento posible y pide solo la aprobación. Esto se mantiene en fases futuras sin ampliar su alcance ni eludir controles. Siguen vetados sin autorización: compras o servicios, pesos externos, operaciones destructivas, preentrenamiento real, la fase siguiente y automatizaciones recurrentes.
 
 ## Cierre y sincronización de cada fase
 

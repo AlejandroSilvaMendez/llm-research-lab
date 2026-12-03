@@ -13,4 +13,4 @@
 | 08 | Primer modelo conversacional | Postentrenamiento propio y evaluación diferenciada |
 | 09 | Revisión científica | Decisión basada en evidencia sobre GEN-01 |
 
-La FASE 02 completó su ejecución con DATASET-0001 y recibió aprobación de dirección técnica para investigación local GEN-00, con limitaciones. FASE 03 completó sus pruebas bajo autorización del propietario. FASE 04 requiere una nueva autorización explícita. Las metas de tamaño y las puertas de escalado están en [generaciones](docs/12_generation_roadmap.md).
+La FASE 02 completó su ejecución con DATASET-0001 y recibió aprobación de dirección técnica para investigación local GEN-00, con limitaciones. FASE 03 recibió aprobación de dirección técnica para investigación local GEN-00. FASE 04 completó sus pruebas bajo autorización del propietario y espera auditoría. FASE 05 requiere una nueva autorización explícita. Las metas de tamaño y las puertas de escalado están en [generaciones](docs/12_generation_roadmap.md).

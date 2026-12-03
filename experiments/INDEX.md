@@ -1,6 +1,6 @@
 # Índice de experimentos
 
-Todos los identificadores de commit abreviados corresponden a la historia saneada de colaboración. Los artefactos pesados residen en Ubuntu y los informes enlazados contienen configuración y limitaciones. Ninguna fila entrena pesos de GEN-00.
+Todos los identificadores de commit abreviados corresponden a la historia saneada de colaboración. Los artefactos pesados residen en Ubuntu y los informes enlazados contienen configuración y limitaciones. Ninguna fila preentrena GEN-00; los pasos de optimizador usan datos sintéticos y los pesos se descartan.
 
 | ID | Generación o destino | Hipótesis, configuración y datos | Resultados y métricas | Conclusión | Commit | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -12,3 +12,6 @@ Todos los identificadores de commit abreviados corresponden a la historia sanead
 | EXP-TOK-001 | Preparación GEN-00 | Fixtures UTF-8, control literal de especiales, save/load y aislamiento de splits | 26 casos en suite completa | La CLI y el backend preservan reversibilidad e impiden usar test para evaluar | 3c0a342 | Verificado. [Informe](../docs/reports/phase-03.md) |
 | EXP-TOK-002 | Preparación GEN-00 | BPE 4.096, 8.192 y 16.384 en orden idéntico de DATASET-0001 train | 1.799.652, 1.584.070 y 1.415.710 tokens en validation. Round-trip exacto para los tres modelos | Selección de 8.192 por compresión y coste teórico | 3c0a342 | Verificado. [Resultados](../docs/reports/tokenizer/phase-03-results.json) |
 | EXP-TOK-003 | Preparación GEN-00 | Repetición independiente de BPE 8.192 en el mismo corpus y configuración | Hash idéntico de vocabulario, merges y tokenizer.json | Reproducibilidad de ese candidato y entorno | 3c0a342 | Verificado. [Informe](../docs/reports/phase-03.md) |
+| EXP-MODEL-001 | Preparación GEN-00 | Decoder 6,9 M en CPU FP32, fixtures sintéticos y texto propio con BPE 8.192 | 86 pruebas en suite completa. Pérdida sin entrenar 9,013 en la integración | Conteo, causalidad, padding, pérdida, gradientes y contrato verificados | 239a5ac | Verificado. [Informe](../docs/reports/phase-04.md) |
+| EXP-MODEL-002 | Preparación GEN-00 | RX 9060 XT, lote sintético fijo [4,128], semilla 20261202, 30 pasos AdamW en FP32 y BF16 | Pérdida 9,057 → 1,140 (FP32) y 9,057 → 0,980 (BF16). Paridad CPU 2,4e-6 en FP32 | Forward, backward y optimizador correctos en HIP. No es preentrenamiento | 239a5ac | Verificado. [Informe](../docs/reports/phase-04.md) |
+| EXP-MODEL-003 | Preparación GEN-00 | Forward y paso completo, T 128–1024, lotes 1/4/8, FP32 y BF16, IDs sintéticos | 48 casos, 39,5 s de carga. T=512 B=8: 23,7 y 68,9 ktok/s. GPU máx. 55 °C | BF16 preferible a lotes medios. Térmica sostenida y CPU pendientes | 239a5ac | Verificado con limitaciones. [Informe](../docs/reports/phase-04.md) |

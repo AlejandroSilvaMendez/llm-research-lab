@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- Model Engine v0.1: decoder causal GEN-00 de 6.917.376 parámetros, contrato de secuencias, pruebas CPU, smoke HIP, benchmark acotado, muestreo de temperatura de GPU y ADR 0004. Registrada la aprobación de FASE 03 y la pauta de autonomía operativa del propietario.
+
 - Tokenizer Engine v0.1, evaluación bilingüe reproducible y elección de BPE de 8.192 IDs para GEN-00.
 
 - Referencia canónica para Claude Code y protocolo de relevo con Codex sobre el checkout WSL compartido.
