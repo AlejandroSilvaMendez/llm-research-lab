@@ -29,3 +29,20 @@ El [manifiesto](../configs/data/manifest.template.json) fija versiones, insumos,
 ## Contrato para FASE 03
 
 Usa `llm_lab.data.storage.documents(path, "train", language=None, columns=[...])` para iterar documentos secuencialmente. El segundo argumento se debe fijar a `train` en todos los consumidores que aprendan parámetros. La proyección admite `text`, `language`, `document_id`, `source_id`, `source_url`, `source_revision` y otros campos del esquema. `sample` permite estratificación por idioma con semilla y omite texto por defecto. `validation` se reserva para desarrollo de evaluaciones y `test` para evaluación final. Se conserva el ID completo del documento. Los bytes y caracteres solo informan tamaño de datos. El conteo real de tokens y la elección de vocabulario corresponden a una fase autorizada posterior.
+
+## Data Engine v0.2 para DATASET-0002
+
+En Ubuntu WSL, ejecutar desde el checkout canónico. La primera invocación debe contar con la autorización de la fase de datos.
+
+    scripts/linux/data-v02.sh start --detach
+    scripts/linux/data-v02.sh status
+    scripts/linux/data-v02.sh stop
+    scripts/linux/data-v02.sh resume --detach
+    scripts/linux/data-v02.sh report
+    scripts/linux/data-v02.sh verify
+
+La versión de datos usa la política y el plan de G1.2, la caché verificada del piloto y un único escritor. El arranque desacoplado conserva el diario y los logs en Ubuntu, y no instala servicios ni tareas periódicas. Un apagado de WSL requiere reanudar. Ante una parada entre trabajos se confirma el avance anterior y se conserva un snapshot validable. El código impide modificar cuotas o benchmarks al reanudar. La opción de refresco de código se reserva a reparaciones auditadas con la misma política y el mismo plan, y conserva ambas huellas de compilación.
+
+Los artefactos del corpus y las licencias por documento quedan en el directorio de trabajo excluido de Git. La salida pública agrega solo métricas y hashes. Los snapshots parciales carecen de aptitud para G1.3. La validación del ciego usa hashes y tamaños.
+
+[ADR 0009](adr/0009-incremental-data-engine.md) · [Informe G1.2](reports/g1.2-data-engine.md)

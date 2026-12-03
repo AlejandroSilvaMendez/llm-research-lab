@@ -226,9 +226,11 @@ def wiki_documents(record, data):
         )
 
 
-def intef_document(record, data):
+def intef_document(record, data, *, credits_data=None):
     source = data.decode("utf-8", "replace")
-    credits = (cache(record["rights"]) or b"").decode("utf-8", "replace")
+    if credits_data is None:
+        credits_data = cache(record["rights"]) or b""
+    credits = credits_data.decode("utf-8", "replace")
     page, licence = ExtractHTML("intef"), ExtractHTML("credits")
     page.feed(source)
     licence.feed(credits)
@@ -432,7 +434,9 @@ def uk_documents(record, data):
         yield details(record, raw="", reason="article_metadata_unavailable")
         return
     rights = ET.tostring(metadata, encoding="unicode")
-    rendered = (cache(record["rights"]) or b"").decode("utf-8", "replace")
+    rendered = (record.get("rights_html") or cache(record["rights"]) or b"").decode(
+        "utf-8", "replace"
+    )
     allowed = bool(cache(OGL)) and (
         "open-government-licence/version/3" in rights
         or (

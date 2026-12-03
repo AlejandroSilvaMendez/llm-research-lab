@@ -102,7 +102,7 @@ class Ledger:
             reserves[name] = amount
             save_json(self.path, state)
 
-    def fetch(self, url, cap, *, accept=None, refresh=False, byte_range=None):
+    def fetch(self, url, cap, *, accept=None, refresh=False, byte_range=None, ceiling=None):
         if urllib.parse.urlsplit(url).scheme != "https" or cap <= 0:
             raise ValueError("HTTPS URL and positive body limit required")
         if byte_range is not None:
@@ -132,7 +132,7 @@ class Ledger:
                 raise BudgetError("Cached response integrity or size does not match")
             # Reserve even for timeouts and interrupted requests, including an excess probe byte.
             reservation = 2 * (cap + 1) + WIRE_ALLOWANCE
-            if self.charged(state) + reservation > self.limit:
+            if self.charged(state) + reservation > min(self.limit, ceiling or self.limit):
                 raise BudgetError("G1.1 transfer limit would be exceeded")
             row = {
                 "url": url,

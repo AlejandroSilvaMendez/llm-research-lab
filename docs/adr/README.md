@@ -10,3 +10,5 @@ Crea un archivo numerado para cada decisión que afecte reproducibilidad, seguri
 - [0006 · Endurecimiento tras la auditoría FASE 05.5](0006-audit-hardening.md)
 - [0007 · Preentrenamiento supervisado sin agente en el circuito](0007-supervised-pretraining.md)
 - [0008 · Inferencia local y evaluación del conjunto reservado](0008-inference-and-reserved-evaluation.md)
+
+- [ADR 0009 · Adquisición incremental y separación de DATASET-0002](0009-incremental-data-engine.md)

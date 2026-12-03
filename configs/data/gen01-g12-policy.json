@@ -1,0 +1,99 @@
+{
+  "dataset": "DATASET-0002",
+  "schema": 2,
+  "seed": "dataset0002/groups/issue11/v1",
+  "split_weights": {
+    "train": 96,
+    "validation": 2,
+    "blind": 2
+  },
+  "blind_tokenizer": "none",
+  "quotas": {
+    "en": {
+      "encyclopedia": 29000000,
+      "prose": 19000000,
+      "science": 16000000,
+      "education": 6000000,
+      "government": 4000000,
+      "mathematics": 1000000
+    },
+    "es": {
+      "encyclopedia": 33000000,
+      "prose": 20000000,
+      "science": 10000000,
+      "education": 7000000,
+      "government": 4000000,
+      "mathematics": 1000000
+    }
+  },
+  "bpe_candidate_factor_floor": {
+    "numerator": 894,
+    "denominator": 1000
+  },
+  "budgets": {
+    "prior": 623527932,
+    "global": 60000000000,
+    "acquisition": 45000000000,
+    "evaluation": 3000000000,
+    "unallocated": 11376472068,
+    "documentation": 100000000,
+    "working_bytes": 120000000000,
+    "min_free": 300000000000
+  },
+  "milestones": [
+    {
+      "percent": 10,
+      "cap": 5000000000
+    },
+    {
+      "percent": 50,
+      "cap": 20000000000
+    },
+    {
+      "percent": 100,
+      "cap": 45000000000
+    }
+  ],
+  "diversity": {
+    "source_max": 0.45,
+    "encyclopedia_per_language_max": 0.6,
+    "work_per_language_max": 0.03,
+    "author_per_language_max": 0.08,
+    "science_journal_per_language_max": 0.33,
+    "min_groups_per_cell": 3,
+    "procedural_max_per_language": 250000,
+    "max_language_difference_fraction": 0.01
+  },
+  "blocked_hosts": [
+    "wikipedia.org",
+    "stackoverflow.com",
+    "stackexchange.com",
+    "openstax.org",
+    "europarl.europa.eu"
+  ],
+  "excluded_benchmark_sources": [
+    "wikipedia.org",
+    "SQuAD v1.1",
+    "FLORES-200",
+    "Belebele",
+    "XQuAD",
+    "Universal Dependencies",
+    "UniMorph",
+    "MultiBLiMP",
+    "PISA",
+    "held-out procedural families and namespaces"
+  ],
+  "benchmark_evidence": [
+    "https://github.com/google-deepmind/xquad",
+    "https://github.com/facebookresearch/belebele",
+    "https://huggingface.co/datasets/jumelet/multiblimp"
+  ],
+  "lsh": {
+    "permutations": 128,
+    "bands": 32,
+    "threshold": 0.8,
+    "word_ngram": 5
+  },
+  "min_document_bytes": 400,
+  "max_document_bytes": 262144
+}

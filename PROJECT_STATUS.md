@@ -1,6 +1,6 @@
 # Estado de llm-research-lab
 
-Actualizado el 2 de diciembre de 2026 con el cierre de G1.1b. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 2 de diciembre de 2026 con la parada de G1.2 en el primer hito autorizado. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
 
 ## Visión y objetivos
 
@@ -20,7 +20,8 @@ Construir un modelo de lenguaje general con pesos inicializados desde cero, dato
 | 08 · Modelo conversacional | Diferida por el propietario |
 | 09 · Revisión científica y diseño GEN-01 | [Aprobada como diseño provisional](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/8#issuecomment-7367362921) |
 | G1.1 · Piloto de datos GEN-01 | [Aceptado por dirección técnica](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/9#issuecomment-7367944150) como piloto. G1.2 requiere cerrar déficits de cobertura. [Informe](docs/reports/g1.1-data-pilot.md) |
-| G1.1b · Viabilidad de DATASET-0002 | Completada en CPU con 0,624 GB de cargo acumulado. NO-GO recomendado para G1.2 a 250 M con la mezcla actual. Se documentó una alternativa de 150 M pendiente de decisión. [Informe](docs/reports/g1.1b-data-viability.md) · [Issue #10](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/10) |
+| G1.1b · Viabilidad de DATASET-0002 | [Aceptada por dirección técnica](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/10#issuecomment-7368894378) y GO condicionado para G1.2 a 150 M, con hitos. [Informe](docs/reports/g1.1b-data-viability.md) |
+| G1.2 · Data Engine v0.2 | Implementada y ejecutada en CPU. Hito del 10 % incumplido. Parcial verificado de 6.430.216 tokens TRAIN BPE 8.192 y NO-GO para G1.3. [Informe](docs/reports/g1.2-data-engine.md) · [Issue #11](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/11) |
 
 La auditoría contrastó remotamente documentación, código y métricas publicadas. Las pruebas y la reconstrucción se ejecutaron en el laboratorio local. Dirección técnica no las reejecutó de forma independiente.
 
@@ -52,6 +53,6 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 ## Condiciones para la siguiente fase
 
-- G1.1 y G1.1b se completaron. G1.2 requiere una decisión sobre cuotas y escala, prueba de cobertura según los hitos del [informe G1.1b](docs/reports/g1.1b-data-viability.md#alternativa-explícita-y-reglas-de-parada) y una autorización nueva. G1.4a (runner y pruebas CPU) y G1.4b (arquitectura y benchmark GPU) tienen puertas separadas conforme a la [hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
+- G1.2 está detenida con un parcial. El objetivo vigente es 150 M de tokens equilibrados. Una revisión de fuentes, de las exclusiones de enciclopedia y del ciego debe preceder a la consolidación. La [alternativa de 60 M](docs/reports/g1.2-data-engine.md#decisión-y-entregables) queda pendiente de decisión. G1.3 sigue sin iniciarse. G1.4a (runner y pruebas CPU) y G1.4b (arquitectura y benchmark GPU) tienen puertas separadas conforme a la [hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
 - GEN-00 queda congelado como referencia: [inventario de hashes](docs/reports/design/gen00-baseline.json). Su test está consumido.
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

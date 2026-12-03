@@ -1,16 +1,16 @@
 # Entrega vigente a dirección técnica
 
-2 de diciembre de 2026 · G1.1b · Codex. Base d6e1b0f. La extensión fue autorizada por el propietario en el [issue #10](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/10). Dirección técnica [aceptó G1.1 como piloto](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/9#issuecomment-7367944150).
+2 de diciembre de 2026 · G1.2 · Codex. Base f814660. [Decisión a 150 M](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/10#issuecomment-7368894378) y [adquisición por hitos autorizada](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/11).
 
 ## Trabajo y resultados
 
-Se midió acceso por rangos en Common Corpus, muestreo por subconjunto en Common Pile y rutas alternativas para literatura, ciencia, educación y matemáticas. El cargo acumulado de ambos pilotos fue 623.527.932 B de 5 GB. GPU y servicios de pago en cero. GEN-00 conserva sus hashes. [Informe](../reports/g1.1b-data-viability.md) · [Métricas](../reports/data/g1.1b-results.json)
+El motor de datos v0.2 descargó y validó material real en CPU, sin costes de servicios. Se detuvo en el hito del 10 %. El corpus parcial contiene 6.430.216 tokens TRAIN BPE 8.192, con déficit de español y de varias celdas. Se consumieron 193.561.284 B conservadores adicionales. GEN-00 mantiene sus hashes. [Informe](../reports/g1.2-data-engine.md) · [Agregados](../reports/data/g1.2-results.json)
 
-La copia de cierre del libro original está en artifacts/data-pilot/g1.1/transfer-close-g1.1.json. El libro acumulado sigue en su ruta original. Los metadatos por rango y la procedencia por documento se conservan en artifacts/data-pilot/g1.1b/. La reproducción de métricas es local y offline.
+El catálogo, la caché, el libro y el snapshot parcial están en datasets/data-engine-v2/DATASET-0002-work/. El manifiesto lógico empieza por f0694f0e. Las asignaciones anteriores se preservaron al corregir alias de endpoints compartidos. La reconstrucción se validó sin red. El trabajador quedó detenido. [Guía del motor](../data-engine.md#data-engine-v02-para-dataset-0002)
 
 ## Pendiente de decisión
 
-El dictamen para iniciar G1.2 con las cuotas de 250 M es NO-GO. Se mantiene ese objetivo provisional y se presenta un escenario condicional de 150 M con paridad, reservas y puertas de parada. Requiere decisión explícita antes de adquirir material para construcción. G1.2, G1.4a, G1.4b y entrenamiento siguen fuera de la autorización de esta entrega. [Hoja de ruta](../../ROADMAP.md#gen-01)
+G1.2 no superó su puerta de cobertura, balance ni ciego. Acreditar un índice que excluya orígenes de benchmarks sin abrir ejemplos, cubrir celdas y resolver la eventual contingencia de 60 M. El alcance vigente sigue en 150 M. G1.3, G1.4a y entrenamiento siguen pendientes.
 
 ## Historial por fase
 
@@ -26,3 +26,4 @@ El dictamen para iniciar G1.2 con las cuotas de 250 M es NO-GO. Se mantiene ese 
 - [FASE 09 · Revisión y diseño de GEN-01](PHASE-09.md)
 - [G1.1 · Piloto de datos](../reports/g1.1-data-pilot.md)
 - [G1.1b · Viabilidad de DATASET-0002](../reports/g1.1b-data-viability.md)
+- [G1.2 · Data Engine v0.2](../reports/g1.2-data-engine.md)

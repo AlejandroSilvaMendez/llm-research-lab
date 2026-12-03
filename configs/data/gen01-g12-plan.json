@@ -1,0 +1,963 @@
+[
+  {
+    "adapter": "procedural",
+    "stage": 0
+  },
+  {
+    "adapter": "pilot",
+    "stage": 0
+  },
+  {
+    "adapter": "pilot_jats",
+    "stage": 0
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "charles-dickens/oliver-twist",
+    "year": 1838,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "charles-dickens/a-tale-of-two-cities",
+    "year": 1859,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "charles-dickens/hard-times",
+    "year": 1854,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "jane-austen/emma",
+    "year": 1815,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "jane-austen/sense-and-sensibility",
+    "year": 1811,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "louisa-may-alcott/little-women",
+    "year": 1868,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "stephen-crane/the-red-badge-of-courage",
+    "year": 1895,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "nathaniel-hawthorne/the-scarlet-letter",
+    "year": 1850,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "jack-london/the-call-of-the-wild",
+    "year": 1903,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "jack-london/white-fang",
+    "year": 1906,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "willa-cather/o-pioneers",
+    "year": 1913,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "willa-cather/my-antonia",
+    "year": 1918,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "edith-wharton/the-house-of-mirth",
+    "year": 1905,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "edith-wharton/ethan-frome",
+    "year": 1911,
+    "region": "US"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "robert-louis-stevenson/kidnapped",
+    "year": 1886,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "george-eliot/middlemarch",
+    "year": 1871,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "thomas-hardy/the-mayor-of-casterbridge",
+    "year": 1886,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "anthony-trollope/the-warden",
+    "year": 1855,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "oscar-wilde/the-picture-of-dorian-gray",
+    "year": 1891,
+    "region": "IE"
+  },
+  {
+    "adapter": "standard",
+    "stage": 0,
+    "work": "arthur-conan-doyle/the-hound-of-the-baskervilles",
+    "year": 1902,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 1,
+    "work": "bram-stoker/dracula",
+    "year": 1897,
+    "region": "IE"
+  },
+  {
+    "adapter": "standard",
+    "stage": 1,
+    "work": "kenneth-grahame/the-wind-in-the-willows",
+    "year": 1908,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 1,
+    "work": "h-g-wells/the-time-machine",
+    "year": 1895,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 1,
+    "work": "lewis-carroll/alices-adventures-in-wonderland",
+    "year": 1865,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 1,
+    "work": "frances-hodgson-burnett/the-secret-garden",
+    "year": 1911,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 2,
+    "work": "l-m-montgomery/anne-of-green-gables",
+    "year": 1908,
+    "region": "CA"
+  },
+  {
+    "adapter": "standard",
+    "stage": 2,
+    "work": "wilkie-collins/the-moonstone",
+    "year": 1868,
+    "region": "GB"
+  },
+  {
+    "adapter": "standard",
+    "stage": 2,
+    "work": "george-meredith/the-egoist",
+    "year": 1879,
+    "region": "GB"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/2"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/3"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/4"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/6"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/7"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/8"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/9"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/10"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/11"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/13"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/14"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/15"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Trafalgar",
+    "author": "Benito Pérez Galdós",
+    "year": 1873,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Trafalgar/16"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo II"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo III"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo IV"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo V"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo VII"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo VIII"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo IX"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo X"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo XI"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo XII"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo XIII"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "La Regenta",
+    "author": "Leopoldo Alas",
+    "year": 1900,
+    "death": 1901,
+    "region": "ES",
+    "chapter": "La Regenta/Capítulo XIV"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Marianela",
+    "author": "Benito Pérez Galdós",
+    "year": 1878,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Marianela"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Marianela",
+    "author": "Benito Pérez Galdós",
+    "year": 1878,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Marianela/Capítulo I"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Marianela",
+    "author": "Benito Pérez Galdós",
+    "year": 1878,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Marianela/Capítulo II"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Marianela",
+    "author": "Benito Pérez Galdós",
+    "year": 1878,
+    "death": 1920,
+    "region": "ES",
+    "chapter": "Marianela/Capítulo III"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/1"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/2"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/3"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/4"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/5"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/10"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Pasarse de listo",
+    "author": "Juan Valera",
+    "year": 1878,
+    "death": 1905,
+    "region": "ES",
+    "chapter": "Pasarse de listo/16"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Tradiciones peruanas",
+    "author": "Ricardo Palma",
+    "year": 1883,
+    "death": 1919,
+    "region": "PE",
+    "chapter": "Tradiciones peruanas"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Tradiciones peruanas",
+    "author": "Ricardo Palma",
+    "year": 1883,
+    "death": 1919,
+    "region": "PE",
+    "chapter": "Tradiciones peruanas/El alacrán de fray Gómez"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Tradiciones peruanas",
+    "author": "Ricardo Palma",
+    "year": 1883,
+    "death": 1919,
+    "region": "PE",
+    "chapter": "El alacrán de fray Gómez"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Amalia",
+    "author": "José Mármol",
+    "year": 1851,
+    "death": 1871,
+    "region": "AR",
+    "chapter": "Amalia"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Amalia",
+    "author": "José Mármol",
+    "year": 1851,
+    "death": 1871,
+    "region": "AR",
+    "chapter": "Amalia/Primera parte"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "Amalia",
+    "author": "José Mármol",
+    "year": 1851,
+    "death": 1871,
+    "region": "AR",
+    "chapter": "Amalia/Capítulo I"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "María",
+    "author": "Jorge Isaacs",
+    "year": 1867,
+    "death": 1895,
+    "region": "CO",
+    "chapter": "María (Jorge Isaacs)"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "María",
+    "author": "Jorge Isaacs",
+    "year": 1867,
+    "death": 1895,
+    "region": "CO",
+    "chapter": "María (Jorge Isaacs)/Capítulo I"
+  },
+  {
+    "adapter": "wikisource",
+    "stage": 0,
+    "work": "María",
+    "author": "Jorge Isaacs",
+    "year": 1867,
+    "death": 1895,
+    "region": "CO",
+    "chapter": "María (Jorge Isaacs)/Capítulo II"
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "álgebra lineal",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "geometría plana",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "probabilidad estadística",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "aritmética fracciones",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 1,
+    "language": "es",
+    "topic": "cálculo diferencial",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "linear algebra",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "geometry",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "probability",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "calculus",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 1,
+    "language": "en",
+    "topic": "number theory",
+    "domain": "mathematics",
+    "count": 6
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "física energía",
+    "domain": "education",
+    "count": 5
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "historia universal",
+    "domain": "education",
+    "count": 5
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "es",
+    "topic": "lengua castellana",
+    "domain": "education",
+    "count": 5
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "physics electricity",
+    "domain": "education",
+    "count": 5
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "writing style",
+    "domain": "education",
+    "count": 5
+  },
+  {
+    "adapter": "wikibooks",
+    "stage": 0,
+    "language": "en",
+    "topic": "world history",
+    "domain": "education",
+    "count": 5
+  },
+  {
+    "adapter": "scielo",
+    "stage": 0,
+    "issue": "0185-388020250001",
+    "journal": "ciemar",
+    "count": 20
+  },
+  {
+    "adapter": "scielo",
+    "stage": 0,
+    "issue": "0185-388020240001",
+    "journal": "ciemar",
+    "count": 20
+  },
+  {
+    "adapter": "scielo",
+    "stage": 0,
+    "issue": "0185-388020240002",
+    "journal": "ciemar",
+    "count": 20
+  },
+  {
+    "adapter": "scielo",
+    "stage": 0,
+    "issue": "2594-192520240002",
+    "journal": "recit",
+    "count": 20
+  },
+  {
+    "adapter": "scielo",
+    "stage": 0,
+    "issue": "2594-192520240004",
+    "journal": "recit",
+    "count": 20
+  },
+  {
+    "adapter": "scielo",
+    "stage": 1,
+    "issue": "2594-192520250001",
+    "journal": "recit",
+    "count": 20
+  },
+  {
+    "adapter": "scielo",
+    "stage": 1,
+    "issue": "2594-192520250004",
+    "journal": "recit",
+    "count": 20
+  },
+  {
+    "adapter": "edia",
+    "stage": 0,
+    "course": "matematicas/contenidos/detectives_estadisticos",
+    "lessons": [
+      "tabulamos_los_datos",
+      "recogida_de_datos",
+      "parmetros_y_grficos_estadsticos"
+    ],
+    "domain": "mathematics"
+  },
+  {
+    "adapter": "edia",
+    "stage": 0,
+    "course": "matematicas/contenidos/necesitamos_geometria_en_casa",
+    "lessons": [
+      "zona_pblica_y_de_servicios",
+      "la_zona_privada",
+      "el_informe_tcnico"
+    ],
+    "domain": "mathematics"
+  },
+  {
+    "adapter": "edia",
+    "stage": 0,
+    "course": "matematicas/contenidos/certamen_juegos_azar",
+    "lessons": [
+      "investigacin_y_lluvia_de_ideas",
+      "las_tarjetas_de_las_preguntas"
+    ],
+    "domain": "mathematics"
+  },
+  {
+    "adapter": "edia",
+    "stage": 0,
+    "course": "fisica_quimica/contenidos/investigando_energia",
+    "lessons": [
+      "cambios_y_formas_de_energa",
+      "fuentes_de_energa",
+      "transformacin_y_conservacin_de_la_energa"
+    ],
+    "domain": "education"
+  },
+  {
+    "adapter": "edia",
+    "stage": 0,
+    "course": "realengua/contenidos/lavidadelaspalabras",
+    "lessons": [
+      "construyendo_palabras",
+      "las_palabras_se_enredan",
+      "de_dnde_vienen_las_palabras"
+    ],
+    "domain": "education"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-2021-8447"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-2007-21490"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-2011-9617"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-2006-7899"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-1978-31229"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-2023-4513"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "ES",
+    "identity": "BOE-A-2022-5809"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "GB",
+    "identity": "2008/27"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "GB",
+    "identity": "2021/30"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "GB",
+    "identity": "1998/42"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "GB",
+    "identity": "2000/36"
+  },
+  {
+    "adapter": "government",
+    "stage": 0,
+    "region": "GB",
+    "identity": "2023/50"
+  }
+]

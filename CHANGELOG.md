@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- G1.2. Data Engine v0.2 en CPU con presupuesto por hitos, bloqueo exclusivo, reanudación, deduplicación por grupos y manifiesto local. Hito del 10 % incumplido. Corpus parcial verificable de 6.430.216 tokens TRAIN BPE 8.192. G1.3 queda pendiente. [Informe](docs/reports/g1.2-data-engine.md)
+
 - G1.1b. Reconocimiento selectivo de Common Corpus, Common Pile y alternativas, medición CPU de prosa y ciencia/educación ES, y evaluación bilingüe de matemáticas procedurales. El libro de G1.1 conserva su prefijo y el límite compartido. Dictamen NO-GO para G1.2 a 250 M con la mezcla actual. [Informe](docs/reports/g1.1b-data-viability.md) · [Métricas](docs/reports/data/g1.1b-results.json)
 
 - G1.1. Piloto CPU con transferencia acotada, verificación de permisos por documento y proyecciones bilingües de 250 M y 500 M. [Informe](docs/reports/g1.1-data-pilot.md) y [métricas](docs/reports/data/g1.1-results.json).
