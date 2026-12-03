@@ -1,14 +1,14 @@
 # Entrega vigente a dirección técnica
 
-2 de diciembre de 2026 · FASE 05.5 · Auditor Claude Code (sesión nueva, distinta de la implementadora de FASE 05). Base `3a42899`. El propietario autorizó la fase; criterios del [issue #5](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5). FASE 05 consta como aceptada para auditoría en el [issue #4](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/4).
+2 de diciembre de 2026 · FASE 06 · Claude Code. Base `00eba6a`; corrida con el código `78b0491`. El propietario autorizó la fase; criterios del [issue #6](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/6). FASE 05.5 consta como [aprobada con GO condicionado](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/5).
 
 ## Trabajo y resultados
 
-Auditoría integral de FASES 00–05. Se reprodujeron 10 defectos con sondas sobre el código original y se corrigieron: estado no finito guardado como checkpoint válido, lecturas térmicas `nan` o 0 aceptadas como seguras, error de lectura de telemetría sin checkpoint, evaluación sin guardas térmicas ni bloqueos, guarda de test que no veía PyArrow, caché publicada antes de validarse, huella sin identidad de código y `min_lr` sin validar. Se endurecieron el arranque concurrente y la exigencia de telemetría para el corpus en GPU. Nuevo lanzador del muestreador de Windows independiente del agente. 164 pruebas, Ruff y pip check; reanudación idéntica en CPU FP32 y GPU BF16. [Informe](../reports/phase-05.5-audit.md) · [ADR 0006](../adr/0006-audit-hardening.md) · [Resultados](../reports/audit/phase-05.5-results.json) · [Guía](../training.md)
+Primer preentrenamiento real de GEN-00 (EXP-PRETRAIN-001): 6.000 pasos, 76,9 M de tokens de entrada, validation completa de 9,042 a 3,445 nats (perplejidad 31,35), por debajo de unigrama (7,399) y bigrama (5,585). Mejor y último checkpoint: paso 6.000. 28 checkpoints locales, 24,4 minutos de GPU, máximo 61 °C. 173 pruebas, Ruff y pip check. [Informe](../reports/phase-06.md) · [ADR 0007](../adr/0007-supervised-pretraining.md) · [Resultados](../reports/training/phase-06-results.json) · [Guía](../training.md)
 
-## Dictamen y límites
+## Estado y límites
 
-**GO condicionado** para el preentrenamiento GEN-00: requiere autorización explícita de FASE 06, el muestreador independiente y el protocolo de calibración y prueba térmica del informe. No hubo entrenamiento con el corpus, apertura de test, pesos externos, dependencias nuevas ni tareas recurrentes. Carga HIP de la auditoría: unos 1,5 minutos. Sin cubrir: `wsl --shutdown`, suspensión, reinicio y temperatura de CPU. Decisión del propietario: aceptar la política de ejecución de ámbito de proceso del muestreador o preferir otra alternativa. FASE 06 requiere autorización explícita.
+No queda ningún proceso de entrenamiento, supervisor ni muestreador. Test sin abrir y sin muestras de generación. Sin cubrir: `wsl --shutdown`, suspensión manual, reinicio y temperatura de CPU. Pendiente: revisión de dirección técnica. FASE 07 requiere autorización explícita. Reanudar EXP-PRETRAIN-001 no forma parte de ninguna autorización vigente.
 
 [Protocolo de relevo entre agentes](AGENT_HANDOFF.md)
 
@@ -21,3 +21,4 @@ Auditoría integral de FASES 00–05. Se reprodujeron 10 defectos con sondas sob
 - [FASE 04 · Model Engine](PHASE-04.md)
 - [FASE 05 · Pretraining Engine](PHASE-05.md)
 - [FASE 05.5 · Auditoría integral](PHASE-05.5.md)
+- [FASE 06 · Preentrenamiento GEN-00](PHASE-06.md)

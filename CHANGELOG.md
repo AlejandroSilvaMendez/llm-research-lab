@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- FASE 06: primer preentrenamiento real de GEN-00 (EXP-PRETRAIN-001), 6.000 pasos, validation completa de 9,042 a 3,445 nats. Supervisor de tramos y puertas, evaluación y selección de checkpoints, retención de 40, muestreador con `RemoteSigned` de proceso autorizado, 9 pruebas nuevas, ADR 0007 e informe.
+
 - Auditoría integral FASE 05.5 con dictamen GO condicionado. Correcciones: checkpoints con estado no finito, lecturas térmicas `nan`, 0 o ilegibles, guardas térmicas y bloqueos en la evaluación, aislamiento de test frente a PyArrow, validación de la caché antes de publicarla, identidad de código en la huella de checkpoints (`--allow-code-change`), `min_lr` acotado, bloqueo de arranque y telemetría obligatoria para el corpus en GPU. Lanzador independiente del muestreador de Windows, scripts de reproducción y verificación de datos, 26 pruebas nuevas y ADR 0006. La propuesta de FASE 06 conserva 25 checkpoints y limita cada sesión a 2.400 s.
 
 - Pretraining Engine v0.1: caché local de tokens, fragmentos sin cruces de documento, AdamW con acumulación ponderada, checkpoints atómicos reanudables, CLI con proceso desacoplado, dry-run sin actualizar pesos, ADR 0005 y propuesta de configuración para FASE 06. El muestreador de GPU admite hasta 21.600 s. Registrada la aprobación de FASE 04.

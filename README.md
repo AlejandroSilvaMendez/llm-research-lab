@@ -9,7 +9,8 @@ Laboratorio local para construir un LLM de propósito general con pesos iniciali
 | 02 · Data Engine | Aprobada para investigación local GEN-00, con limitaciones. |
 | 03 · Tokenizador propio | Aprobada para investigación local GEN-00. BPE de 8.192 seleccionado. |
 | 04 · Transformer experimental | Aprobada para GEN-00 experimental. 6.917.376 parámetros. |
-| 05 · Motor de entrenamiento | Verificación técnica completa. Auditoría pendiente. Sin preentrenamiento real. |
+| 05 · Motor de entrenamiento | Verificado y auditado (FASE 05.5). |
+| 06 · Preentrenamiento GEN-00 | Completada. Validation 3,445 nats por objetivo; revisión pendiente. |
 
 - [Estado central](PROJECT_STATUS.md), [entrega a dirección](docs/communication/HANDOFF.md) e [índice experimental](experiments/INDEX.md).
 - [Relevo entre Codex y Claude Code](docs/communication/AGENT_HANDOFF.md).
@@ -19,7 +20,7 @@ Laboratorio local para construir un LLM de propósito general con pesos iniciali
 - [CLI de datos](docs/data-engine.md), [informe de FASE 02](docs/reports/phase-02.md) y [auditoría de DATASET-0001](docs/reports/dataset-0001-audit.md).
 - [CLI de tokenizador](docs/tokenizer.md) e [informe de FASE 03](docs/reports/phase-03.md).
 - [Model Engine](docs/model.md) e [informe de FASE 04](docs/reports/phase-04.md).
-- [Guía del motor de entrenamiento](docs/training.md) e [informe de FASE 05](docs/reports/phase-05.md).
+- [Guía del motor de entrenamiento](docs/training.md), informes de [FASE 05](docs/reports/phase-05.md), [FASE 05.5](docs/reports/phase-05.5-audit.md) y [FASE 06](docs/reports/phase-06.md).
 - [Protocolo experimental](docs/04_research_methodology.md), [plantilla](experiments/TEMPLATE.md) y [decisiones](docs/adr/README.md).
 
 Los diagnósticos Python usan GPU AMD por defecto. Indica `--device cpu` para una ejecución independiente en CPU. Los resultados brutos se guardan en `artifacts/`; los informes revisados viven en `docs/reports/`.
