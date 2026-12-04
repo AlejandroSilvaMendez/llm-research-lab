@@ -24,11 +24,14 @@ $identity = [ordered]@{
     keepalive_pid = $null
     samples = 0
     skipped_zero_readings = 0
+    last_valid_utc = $null
+    updated_utc = $null
     ended_utc = $null
     end_reason = 'running'
 }
 function Write-Identity {
     if ($IdentityPath) {
+        $identity.updated_utc = [DateTime]::UtcNow.ToString('o')
         $temporary = "$IdentityPath.tmp"
         ($identity | ConvertTo-Json) | Out-File -FilePath $temporary -Encoding ascii
         Move-Item -LiteralPath $temporary -Destination $IdentityPath -Force
@@ -139,22 +142,29 @@ try {
         Write-Identity
     }
     if ($OutputPath) { 'utc,temperature_c,fan_rpm,power_percent,memory_mhz' | Out-File -FilePath $OutputPath -Encoding ascii }
-    $deadline = (Get-Date).AddSeconds($DurationSeconds)
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $lastStatus = 0.0
     $culture = [Globalization.CultureInfo]::InvariantCulture
     $identity.end_reason = 'duration'
-    while ((Get-Date) -lt $deadline) {
+    while ($clock.Elapsed.TotalSeconds -lt $DurationSeconds) {
         if ($StopFile -and (Test-Path -LiteralPath $StopFile)) { $identity.end_reason = 'stop_file'; break }
         $sample = New-Object WddmSensors+PerfData
         if (-not [WddmSensors]::Read($handle, [ref]$sample)) { throw 'Sensor query failed' }
         if ($sample.TemperatureDeciCelsius -le 0) {
             $identity.skipped_zero_readings++
         } else {
+            $nowUtc = [DateTime]::UtcNow.ToString('o')
             $line = [string]::Format($culture, '{0},{1:F1},{2},{3:F1},{4:F0}',
-                (Get-Date).ToUniversalTime().ToString('o'), ($sample.TemperatureDeciCelsius / 10.0), $sample.FanRpm,
+                $nowUtc, ($sample.TemperatureDeciCelsius / 10.0), $sample.FanRpm,
                 ($sample.PowerTenthsPercent / 10.0), ($sample.MemoryFrequency / 1e6))
             # One call per complete line keeps partial lines to the very end of the file.
             if ($OutputPath) { [IO.File]::AppendAllText($OutputPath, "$line`r`n", [Text.Encoding]::ASCII) } else { $line }
             $identity.samples++
+            $identity.last_valid_utc = $nowUtc
+        }
+        if ($clock.Elapsed.TotalSeconds - $lastStatus -ge 5) {
+            Write-Identity
+            $lastStatus = $clock.Elapsed.TotalSeconds
         }
         Start-Sleep -Milliseconds $IntervalMilliseconds
     }
