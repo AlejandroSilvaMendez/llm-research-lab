@@ -1,14 +1,25 @@
-# Contribuir
+# Contributing
 
-Revisa la fase activa en README y limita los cambios a su alcance. Documenta las decisiones relevantes como ADR y conserva la trazabilidad de cada medición en la plantilla experimental. Mantén los datos y resultados voluminosos en las ubicaciones excluidas de Git.
+This repository develops a small, reproducible local language-model stack. Read the [project status](PROJECT_STATUS.md) and [roadmap](ROADMAP.md) before changing a research workflow. Use [Installation](docs/installation.md) for the CPU contributor environment and consult the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Desde la raíz y con el entorno activo, ejecuta `python -m ruff check` y `python -m pytest`. Para cambios de diagnóstico, ejecuta los puntos de entrada del backend que corresponda y registra los omitidos. Comprueba sintaxis PowerShell y Bash en cambios de scripts. Sigue el procedimiento y los límites de recursos del laboratorio. Actualiza el historial cuando cambie el comportamiento.
-Para ejecutar la suite completa junto con los tests de Data Engine, prepara el intérprete de datos indicado en la guía. Puedes reutilizar pytest del venv anterior para ejecutar las pruebas offline:
+## Propose a change
+
+1. Use an issue to describe a bug or proposal. Include the affected component, expected behavior, and a minimal reproduction using synthetic input.
+2. Keep the change focused. Update relevant tests, documentation, and the changelog for behavior changes. Record substantial design choices in an ADR.
+3. Report the commands and outcomes of your local checks. Describe the backend and its versions when a claim depends on it, and distinguish measurements from estimates.
+4. Explain the source and terms of any material that you did not create. Include the applicable attribution and notices for compatible third-party material. While project licensing is under review, coordinate substantial external contributions with the maintainer before sending code.
+
+## Check a change
+
+From the repository root, activate the [CPU environment](docs/installation.md) and run Ruff, pytest, and the data-script unit tests.
 
 ```bash
-PYTHONPATH=src:.venv/lib/python3.12/site-packages artifacts/.venv-data/bin/python -m pytest
-.venv/bin/ruff check
-artifacts/.venv-data/bin/python -m pip check
+export PYTHONPATH="$PWD/src"
+python -m ruff check .
+python -m pytest -q
+python -m unittest discover -s scripts/data
 ```
 
-Las pruebas de adquisición real se ejecutan por separado mediante el piloto. [CLI de datos](docs/data-engine.md)
+Use fixtures that are safe to share. Keep credentials, personal paths, corpus text, held-out material, checkpoints, and raw experiment logs out of commits, issues, and attachments. For sensitive findings, follow the [Security Policy](SECURITY.md).
+
+The local research environment has separate [handoff](docs/communication/AGENT_HANDOFF.md) and [synchronization](docs/communication/SYNC.md) rules. Active experiments use their own checkout and operating procedures.
