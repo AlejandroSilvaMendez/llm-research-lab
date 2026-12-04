@@ -34,6 +34,6 @@ El tope global provisional de 60 GB incluye el piloto acumulado, corpus y evalua
 
 ## GEN-02
 
-Decoder causal convencional de 111,7 M de parámetros e inicialización aleatoria. DATASET-0003 apunta a 1.000 M de tokens únicos TRAIN, con un primer hito de 500 M y equilibrio EN/ES. El benchmark sintético y la sonda de telemetría terminaron. La adquisición productiva y el entrenamiento con corpus dependen de decisiones separadas sobre fuentes, presupuestos y criterios. [Preparación y resultados](docs/reports/gen02-preparation.md)
+Decoder causal convencional de 111,7 M de parámetros e inicialización aleatoria. DATASET-0003 apunta a 1.000 M de tokens únicos TRAIN, con un primer hito de 500 M y equilibrio EN/ES. El benchmark sintético y la sonda de telemetría terminaron. El primer tramo de adquisición productiva está en ejecución. El hito de 500 M equilibrados necesita más fuentes verificadas no enciclopédicas. El entrenamiento con corpus requiere autorización separada. [Preparación y resultados](docs/reports/gen02-preparation.md)
 
 Los escalones posteriores de 250 M, 500 M y 1 B requieren volver a medir VRAM, velocidad y viabilidad de los datos. La meta de 20 B depende de infraestructura futura y de la reinversión ligada a una aplicación especializada.
