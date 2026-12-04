@@ -1,5 +1,6 @@
 """Reviewed Wikimedia adapter, host disk guard, and sealed GEN-01 TRAIN reuse."""
 
+import bz2
 import hashlib
 import json
 import os
@@ -7,8 +8,10 @@ import re
 import shutil
 import subprocess
 from array import array
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
+from xml.etree import ElementTree as ET
 
+from g11_extract import MODEL_DISCLOSURE, RIGHTS_ALERT
 from g12_catalog import canonical
 from g12_flex_bulk import LICENSE, REPO_URL
 from g12_sources import chunks, source_doc
@@ -86,6 +89,155 @@ def wikimedia(path, shard):
                     attribution=f"Wikipedia contributors; {url}",
                     alias=[f"wiki-id:{lang}:{identity}", canonical(url)],
                 )
+
+
+# Bulk exports contain wikitext and no template expansion. Keep conservative
+# prose, with explicit attribution to the revision and its page history.
+WIKIBOOKS_LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
+WIKIBOOKS_NOTICE = re.compile(
+    r"copyright|derechos reservados|\{\{[^{}\n]*(?:licen[cs]|copyright|"
+    r"fair[ _-]?use|permission|permiso|no libre|nonfree|non-commercial|by-nc)",
+    re.IGNORECASE,
+)
+WIKIBOOKS_TEMPLATE = re.compile(r"\{\{[^{}]*\}\}")
+
+
+def wikibooks_prose(raw):
+    if RIGHTS_ALERT.search(raw) or MODEL_DISCLOSURE.search(raw) or WIKIBOOKS_NOTICE.search(raw):
+        return ""
+    text = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+    for _ in range(8):
+        stripped = WIKIBOOKS_TEMPLATE.sub("", text)
+        if stripped == text:
+            break
+        text = stripped
+    if "{{" in text or "}}" in text:
+        return ""
+    text = re.sub(r"\[\[(?:[\w-]+:)[^\[\]]*\]\]", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\[\[(?:[^\[\]|]*\|)?([^\[\]]+)\]\]", r"\1", text)
+    text = re.sub(
+        r"<(?:ref|gallery|math|source|syntaxhighlight|blockquote|poem)\b[^>]*>.*?</[^>]+>",
+        "",
+        text,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    text = re.sub(r"<[^>]*>", "", text)
+    return re.sub(r"(?m)^([=*#;:]+)[ \t]*|=+[ \t]*$", "", text).replace("'''", "").replace("''", "")
+
+
+def wikibooks_dump(path, shard):
+    lang = shard["locale"]
+    host = f"{lang}.wikibooks.org"
+    parser = ET.XMLPullParser(("start", "end"))
+    root = None
+    project_checked = False
+    expanded = 0
+    prior_tail = b""
+    with bz2.open(path, "rb") as archive:
+        while data := archive.read(256 * 1024):
+            expanded += len(data)
+            if expanded > shard["max_expanded_bytes"]:
+                raise ValueError("Wikibooks export exceeds expansion limit")
+            if b"<!DOCTYPE" in prior_tail + data:
+                raise ValueError("Unexpected declaration in Wikimedia export")
+            prior_tail = data[-8:]
+            parser.feed(data)
+            for event, node in parser.read_events():
+                if root is None:
+                    if (
+                        not node.tag.endswith("}mediawiki")
+                        or node.get("{http://www.w3.org/XML/1998/namespace}lang") != lang
+                    ):
+                        raise ValueError("Wikibooks export identity differs")
+                    root = node
+                if event != "end":
+                    continue
+                if node.tag.endswith("}siteinfo"):
+                    base = node.findtext("{*}base", "")
+                    if urlsplit(base).hostname != host:
+                        raise ValueError("Wikibooks project differs")
+                    project_checked = True
+                if not node.tag.endswith("}page"):
+                    continue
+                if not project_checked:
+                    raise ValueError("Wikibooks export has no verified site information")
+                title = node.findtext("{*}title", "")
+                revision = node.find("{*}revision")
+                if (
+                    node.findtext("{*}ns") == "0"
+                    and node.find("{*}redirect") is None
+                    and title
+                    and revision is not None
+                ):
+                    rev = revision.findtext("{*}id", "")
+                    raw = revision.findtext("{*}text", "")
+                    if raw and len(raw) <= 256_000 and rev.isascii() and rev.isdecimal():
+                        url = f"https://{host}/w/index.php?oldid={rev}"
+                        history = f"https://{host}/w/index.php?" + urlencode(
+                            {"title": title, "action": "history"}
+                        )
+                        book = title.split("/", 1)[0].casefold()
+                        for body in chunks(wikibooks_prose(raw)):
+                            yield source_doc(
+                                "wikibooks-dump",
+                                lang,
+                                "education",
+                                url,
+                                body,
+                                license=WIKIBOOKS_LICENSE,
+                                proof=[
+                                    shard["archive_evidence"],
+                                    shard["rights_evidence"],
+                                    history,
+                                ],
+                                revision=rev,
+                                attribution=f"{title}; Wikibooks contributors; {history}",
+                                alias=f"wikibook:{host}:{book}",
+                                author="Wikibooks contributors by history",
+                            )
+                root.remove(node)
+        parser.close()
+        if not project_checked:
+            raise ValueError("Wikibooks export has no verified site information")
+
+
+ARXIV_CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
+ARXIV_LABEL = "Creative Commons - Attribution - " + ARXIV_CC_BY_4
+
+
+def arxiv_papers(rows, shard):
+    for row in rows:
+        identity = row["id"]
+        metadata = row["metadata"]
+        if not isinstance(identity, str) or not re.fullmatch(
+            r"(?:[0-9]{4}\.[0-9]{4,5}|[a-zA-Z.-]+/[0-9]{7})", identity
+        ):
+            continue
+        url = f"https://arxiv.org/abs/{identity}"
+        authors = metadata.get("authors")
+        if (
+            row["source"] != "arxiv-papers"
+            or metadata.get("url") != url
+            or metadata.get("license") != ARXIV_LABEL
+            or not isinstance(authors, str)
+            or not authors.strip()
+            or not row["text"]
+        ):
+            continue
+        for body in chunks(row["text"]):
+            yield source_doc(
+                "common-pile-arxiv",
+                "en",
+                "science",
+                url,
+                body,
+                license=ARXIV_CC_BY_4,
+                proof=[url, shard["url"], shard["rights_evidence"]],
+                revision=shard["revision"],
+                attribution=f"{authors}; arXiv:{identity}",
+                alias=[f"arxiv:{identity}", f"doi:10.48550/arxiv.{identity}"],
+                author=authors,
+            )
 
 
 def eligible(info):

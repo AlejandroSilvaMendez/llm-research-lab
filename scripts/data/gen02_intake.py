@@ -20,7 +20,8 @@ from g11_extract import clean
 from g11_transfer import BudgetError, Ledger, cache_key, save_json, utc
 from g12_catalog import Catalog, canonical, disk_guard, frozen_exclusions, token_words
 from g12_flex_bulk import BulkRedirect
-from gen02_sources import physical_disk, reuse_train, wikimedia
+from g12_sources import WIKI_RIGHTS
+from gen02_sources import arxiv_papers, physical_disk, reuse_train, wikibooks_dump, wikimedia
 from tokenizers import Tokenizer
 
 POLICY_ROOT = Path(__file__).resolve().parents[2]
@@ -51,6 +52,69 @@ def https(value):
     return u.hostname
 
 
+def shard_key(shard):
+    if shard.get("format") == "wikibooks-xml-bz2":
+        return "wikibooks-sha1:" + shard["sha1"]
+    return shard["sha256"]
+
+
+def reviewed_wikibooks(shard):
+    lang = shard["locale"]
+    project = f"{lang}wikibooks"
+    revision = shard["revision"]
+    directory = f"https://dumps.wikimedia.org/{project}/{revision}/"
+    filename = f"{project}-{revision}-pages-articles.xml.bz2"
+    return (
+        re.fullmatch(r"[0-9]{8}", revision)
+        and shard["source"] == "wikibooks-dump"
+        and shard["url"] == directory + filename
+        and shard["origin_path"] == filename
+        and shard["archive_evidence"] == directory + "dumpstatus.json"
+        and shard["origin_hosts"] == [f"{lang}.wikibooks.org"]
+        and shard["license"] == "CC-BY-SA-4.0"
+        and shard["rights_evidence"] == WIKI_RIGHTS
+        and re.fullmatch(r"[a-f0-9]{40}", shard["sha1"])
+        and re.fullmatch(r"[a-f0-9]{32}", shard["md5"])
+        and shard["size"] <= shard["max_expanded_bytes"] <= 4 * MAX_BODY
+    )
+
+
+ARXIV_REPO = "https://huggingface.co/datasets/common-pile/arxiv_papers_filtered"
+ARXIV_RIGHTS = "https://info.arxiv.org/help/license/index.html"
+
+
+def reviewed_arxiv(shard):
+    revision = shard["revision"]
+    name = shard["origin_path"]
+    return (
+        re.fullmatch(r"[a-f0-9]{40}", revision)
+        and re.fullmatch(r"arxiv-papers-[0-9]{4}\.json\.gz", name)
+        and shard["source"] == "common-pile-arxiv"
+        and shard["url"] == f"{ARXIV_REPO}/resolve/{revision}/{name}"
+        and shard["locale"] == "en"
+        and shard["origin_hosts"] == ["arxiv.org"]
+        and shard["license"] == "CC-BY-4.0"
+        and shard["rights_evidence"] == ARXIV_RIGHTS
+        and shard["size"] <= shard["max_expanded_bytes"] <= 4 * MAX_BODY
+    )
+
+
+def verify_archive(path, shard):
+    if path.stat().st_size != shard["size"]:
+        raise ValueError("Pinned shard size differs")
+    if shard.get("format") == "wikibooks-xml-bz2":
+        with path.open("rb") as stream:
+            sha1 = hashlib.file_digest(stream, "sha1").hexdigest()
+            stream.seek(0)
+            md5 = hashlib.file_digest(
+                stream, lambda: hashlib.md5(usedforsecurity=False)
+            ).hexdigest()
+        if sha1 != shard["sha1"] or md5 != shard["md5"]:
+            raise ValueError("Wikimedia publisher checksums differ")
+    elif sha(path) != shard["sha256"]:
+        raise ValueError("Pinned shard SHA-256 differs")
+
+
 def preflight(plan):
     if plan["dataset"] != "DATASET-0003" or plan["target"] != 1_000_000_000:
         raise ValueError("Unexpected GEN-02 dataset or target")
@@ -71,13 +135,19 @@ def preflight(plan):
         if (
             s["locale"] not in plan["languages"]
             or s["license"] not in SPDX
-            or not HEX.fullmatch(s["sha256"])
-            or s["sha256"] in seen
+            or shard_key(s) in seen
             or not s["revision"]
             or not s["reviewed_by"]
             or not s["origin_hosts"]
             or not 0 < s["size"] <= MAX_BODY
-            or s.get("format", "jsonl-gzip") not in {"jsonl-gzip", "wikimedia-parquet"}
+            or s.get("format", "jsonl-gzip")
+            not in {"jsonl-gzip", "wikimedia-parquet", "wikibooks-xml-bz2", "arxiv-jsonl-gzip"}
+            or (
+                not reviewed_wikibooks(s)
+                if s.get("format") == "wikibooks-xml-bz2"
+                else not HEX.fullmatch(s["sha256"])
+            )
+            or (s.get("format") == "arxiv-jsonl-gzip" and not reviewed_arxiv(s))
             or (
                 s.get("format", "jsonl-gzip") == "jsonl-gzip"
                 and not s["size"] <= s["max_expanded_bytes"] <= 4 * MAX_BODY
@@ -94,7 +164,7 @@ def preflight(plan):
             )
         ):
             raise ValueError("Unreviewed, repeated or unbounded shard")
-        seen.add(s["sha256"])
+        seen.add(shard_key(s))
     if (
         type(plan.get("metadata_reserve_bytes")) is not int
         or not 0 <= plan["metadata_reserve_bytes"] <= b["transfer_bytes"]
@@ -135,36 +205,40 @@ def seed_protected(catalog, expected):
         catalog.db.execute("DETACH DATABASE old")
 
 
-def docs(path, shard):
+def gzip_rows(path, shard):
     expanded = 0
     with gzip.open(path, "rb") as f:
         while raw := f.readline(MAX_LINE + 1):
             expanded += len(raw)
             if len(raw) > MAX_LINE or expanded > shard["max_expanded_bytes"]:
                 raise ValueError("Compressed dataset exceeds expansion limits")
-            d = json.loads(raw)
-            if (
-                https(d["url"]) not in shard["origin_hosts"]
-                or d["license"] != shard["license"]
-                or d["language"] != shard["locale"]
-                or not d.get("attribution")
-                or not d.get("proof")
-                or not isinstance(d["proof"], list)
-                or not d.get("aliases")
-                or not isinstance(d["aliases"], list)
-                or not all(isinstance(a, str) and a.strip() for a in d["aliases"])
-                or not d.get("text")
-            ):
-                raise ValueError("Document provenance or license differs from reviewed shard")
-            for proof in d["proof"]:
-                https(proof)
-            yield {
-                **d,
-                "source": shard["source"],
-                "revision": shard["revision"],
-                "proof": [*d["proof"], shard["rights_evidence"]],
-                "aliases": sorted(set(d["aliases"]) | {canonical(d["url"])}),
-            }
+            yield json.loads(raw)
+
+
+def docs(path, shard):
+    for d in gzip_rows(path, shard):
+        if (
+            https(d["url"]) not in shard["origin_hosts"]
+            or d["license"] != shard["license"]
+            or d["language"] != shard["locale"]
+            or not d.get("attribution")
+            or not d.get("proof")
+            or not isinstance(d["proof"], list)
+            or not d.get("aliases")
+            or not isinstance(d["aliases"], list)
+            or not all(isinstance(a, str) and a.strip() for a in d["aliases"])
+            or not d.get("text")
+        ):
+            raise ValueError("Document provenance or license differs from reviewed shard")
+        for proof in d["proof"]:
+            https(proof)
+        yield {
+            **d,
+            "source": shard["source"],
+            "revision": shard["revision"],
+            "proof": [*d["proof"], shard["rights_evidence"]],
+            "aliases": sorted(set(d["aliases"]) | {canonical(d["url"])}),
+        }
 
 
 def authorize_extension(catalog, root, plan, digest):
@@ -323,7 +397,7 @@ def work(plan, digest, root, *, pilot=False, resume=False):
             publish("reusing_verified_train")
             reuse_train(catalog, plan, LAB, LEGACY, stop)
             publish("acquiring")
-            pending = [s for s in plan["shards"] if catalog.meta("done:" + s["sha256"]) is None]
+            pending = [s for s in plan["shards"] if catalog.meta("done:" + shard_key(s)) is None]
             if pilot:
                 previous_http = LEGACY.parent.parent / "transfer/http"
                 fresh = [s for s in pending if not (previous_http / cache_key(s["url"])).exists()]
@@ -354,14 +428,14 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                         else eligible[x["locale"]],
                         counts[x["locale"]],
                         x["size"],
-                        x["sha256"],
+                        shard_key(x),
                     ),
                 )
                 pending.remove(s)
-                key = "done:" + s["sha256"]
+                key = "done:" + shard_key(s)
                 started = time.monotonic()
                 old_charge = ledger.charged(ledger.load())
-                publish("downloading", shard=s.get("origin_path", s["sha256"]))
+                publish("downloading", shard=s.get("origin_path", shard_key(s)))
                 old_cache = LEGACY.parent.parent / "transfer/http" / cache_key(s["url"])
                 if s.get("format") == "wikimedia-parquet" and old_cache.is_file():
                     # Immutable legacy cache, verified below against the same pinned object.
@@ -378,16 +452,20 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                         catalog.set_meta(key, "unavailable")
                     publish("source_unavailable")
                     continue
-                if path.stat().st_size != s["size"] or sha(path) != s["sha256"]:
-                    raise ValueError("Pinned shard integrity failed")
-                cursor_key = "cursor:" + s["sha256"]
+                verify_archive(path, s)
+                cursor_key = "cursor:" + shard_key(s)
                 cursor = catalog.meta(cursor_key, 0)
                 scanned = admitted = 0
                 exhausted = True
-                records = (
-                    wikimedia(path, s) if s.get("format") == "wikimedia-parquet" else docs(path, s)
-                )
-                publish("processing", shard=s.get("origin_path", s["sha256"]))
+                format_name = s.get("format", "jsonl-gzip")
+                adapter = {
+                    "wikimedia-parquet": wikimedia,
+                    "wikibooks-xml-bz2": wikibooks_dump,
+                    "arxiv-jsonl-gzip": lambda p, shard: arxiv_papers(gzip_rows(p, shard), shard),
+                    "jsonl-gzip": docs,
+                }[format_name]
+                records = adapter(path, s)
+                publish("processing", shard=s.get("origin_path", shard_key(s)))
                 for i, doc in enumerate(records, 1):
                     if i <= cursor:
                         continue
@@ -396,8 +474,8 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                         ok = catalog.ingest(
                             doc, wiki_policy if s.get("format") == "wikimedia-parquet" else policy
                         )
-                        if ok and s.get("format") == "wikimedia-parquet":
-                            # This archive lacks complete EN/ES equivalence metadata.
+                        if ok and format_name != "jsonl-gzip":
+                            # The archives lack complete EN/ES equivalence metadata.
                             # Admit only in TRAIN; conflicts are quarantined below.
                             fingerprint = hashlib.sha256(
                                 " ".join(token_words(clean(doc["text"]))).encode()
@@ -412,7 +490,7 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                     if time.monotonic() - last_progress > 30:
                         publish(
                             "processing",
-                            shard=s.get("origin_path", s["sha256"]),
+                            shard=s.get("origin_path", shard_key(s)),
                             current_row=i,
                             admitted_current_shard=admitted,
                         )
@@ -428,7 +506,7 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                 metrics.append(
                     {
                         "locale": s["locale"],
-                        "shard": s.get("origin_path", s["sha256"]),
+                        "shard": s.get("origin_path", shard_key(s)),
                         "body_bytes": s["size"],
                         "download_seconds": round(download, 3),
                         "metered_delta": ledger.charged(ledger.load()) - old_charge,
