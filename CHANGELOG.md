@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- DATASET-0003. Adquisición recuperada con una tarea de Windows de inicio manual. Tercer tramo de narrativa española preparado con ELTeC y candidatos masivos condicionados por derechos. [Recuperación](docs/reports/gen02-data-tranche-02.md#recuperación-y-activación) · [Tramo 3](docs/reports/gen02-data-tranche-03.md).
+
 - DATASET-0003. Segundo manifiesto preparado con Wikilibros ES/EN y un archivo de arXiv de texto completo. [Revisión y presupuestos](docs/reports/gen02-data-tranche-02.md).
 
 ## 2026-12-03

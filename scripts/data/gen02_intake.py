@@ -21,7 +21,16 @@ from g11_transfer import BudgetError, Ledger, cache_key, save_json, utc
 from g12_catalog import Catalog, canonical, disk_guard, frozen_exclusions, token_words
 from g12_flex_bulk import BulkRedirect
 from g12_sources import WIKI_RIGHTS
-from gen02_sources import arxiv_papers, physical_disk, reuse_train, wikibooks_dump, wikimedia
+from gen02_sources import (
+    ELTEC_NAME,
+    ELTEC_RECORD,
+    arxiv_papers,
+    eltec_novels,
+    physical_disk,
+    reuse_train,
+    wikibooks_dump,
+    wikimedia,
+)
 from tokenizers import Tokenizer
 
 POLICY_ROOT = Path(__file__).resolve().parents[2]
@@ -141,13 +150,33 @@ def preflight(plan):
             or not s["origin_hosts"]
             or not 0 < s["size"] <= MAX_BODY
             or s.get("format", "jsonl-gzip")
-            not in {"jsonl-gzip", "wikimedia-parquet", "wikibooks-xml-bz2", "arxiv-jsonl-gzip"}
+            not in {
+                "jsonl-gzip",
+                "wikimedia-parquet",
+                "wikibooks-xml-bz2",
+                "arxiv-jsonl-gzip",
+                "eltec-tei-zip",
+            }
             or (
                 not reviewed_wikibooks(s)
                 if s.get("format") == "wikibooks-xml-bz2"
                 else not HEX.fullmatch(s["sha256"])
             )
             or (s.get("format") == "arxiv-jsonl-gzip" and not reviewed_arxiv(s))
+            or (
+                s.get("format") == "eltec-tei-zip"
+                and not (
+                    s["url"] == f"{ELTEC_RECORD}/files/{ELTEC_NAME}?download=1"
+                    and s["source"] == "eltec-spa"
+                    and s["locale"] == "es"
+                    and s["origin_hosts"] == ["github.com"]
+                    and s["license"] == "CC-BY-4.0"
+                    and s["rights_evidence"] == ELTEC_RECORD
+                    and s["revision"] == "v0.9.1"
+                    and s["origin_path"] == ELTEC_NAME
+                    and s["size"] <= s["max_expanded_bytes"] <= 128 * 1024**2
+                )
+            )
             or (
                 s.get("format", "jsonl-gzip") == "jsonl-gzip"
                 and not s["size"] <= s["max_expanded_bytes"] <= 4 * MAX_BODY
@@ -485,6 +514,7 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                     "wikimedia-parquet": wikimedia,
                     "wikibooks-xml-bz2": wikibooks_dump,
                     "arxiv-jsonl-gzip": lambda p, shard: arxiv_papers(gzip_rows(p, shard), shard),
+                    "eltec-tei-zip": eltec_novels,
                     "jsonl-gzip": docs,
                 }[format_name]
                 records = adapter(path, s)
