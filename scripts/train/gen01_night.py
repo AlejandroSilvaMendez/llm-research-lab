@@ -142,7 +142,7 @@ def publish(run, label, reason=None):
     ckpt = next((r["name"] for r in reversed(events) if r["event"] == "checkpoint"), None)
     plan = load(OUT / "plan.json")
     if ckpt is None and "start_step" in plan:
-        ckpt = checkpoint.name_for(plan["start_step"])
+        ckpt = checkpoint.name_for(plan.get("checkpoint_seed_step", plan["start_step"]))
     sealed = {}
     if ckpt:
         sealed = load(run.checkpoints / ckpt / "manifest.json")["counters"]
