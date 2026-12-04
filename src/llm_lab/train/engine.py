@@ -2,7 +2,9 @@
 
 import errno
 import hashlib
+import json
 import math
+import os
 import platform
 import random
 import shutil
@@ -399,13 +401,33 @@ class Trainer:
             guard=lambda: self.interruption(signals),
         )
 
+    def supervisor_reason(self):
+        """GEN-01 runs and their probes fail closed if the supervisor disappears."""
+        path = os.environ.get("LLM_LAB_GEN01_LEASE")
+        required = self.manifest["provenance"].get("dataset_id") == "DATASET-0002"
+        if not required and path is None:
+            return None
+        try:
+            lease = json.loads(Path(path).read_text())
+            remaining = lease["deadline"] - time.time()
+            age = time.clock_gettime(time.CLOCK_BOOTTIME) - lease["heartbeat"]
+            if lease["run"] != str(self.run.path) or lease["parent"] != os.getppid():
+                return "supervisor_identity"
+            if not 0 <= age <= 8:
+                return "supervisor_lost"
+            if not remaining > 0:
+                return "supervisor_deadline"
+        except (OSError, ValueError, TypeError, KeyError):
+            return "supervisor_unavailable"
+        return None
+
     def interruption(self, signals):
         """Stop conditions that also apply inside an evaluation: requests, signals, heat."""
         if signals.received:
             return f"signal_{signals.received}"
         if self.run.requested(STOP_REQUEST):
             return "stop_request"
-        return self.thermal.check()[0]
+        return self.supervisor_reason() or self.thermal.check()[0]
 
     def stop_reason(self, signals, session_started):
         limits = self.config.limits
@@ -425,7 +447,7 @@ class Trainer:
             and time.monotonic() - session_started >= limits.max_seconds
         ):
             return "max_seconds"
-        return self.thermal.check()[0]
+        return self.supervisor_reason() or self.thermal.check()[0]
 
     def _pause(self, signals):
         """Idle at a step boundary, after a checkpoint, until the request is withdrawn."""
@@ -487,7 +509,7 @@ class Trainer:
                 self.run.event("checkpoint_rejected", reason=reason, moved_to=moved.name)
         elif checkpoint.listing(self.run.checkpoints):
             raise ValueError("Run already has checkpoints; use resume")
-        blocked = self.thermal.check()[0]
+        blocked = self.supervisor_reason() or self.thermal.check()[0]
         if blocked:
             raise TrainingAbort(blocked, "refusing to start")
         self.run.event(
