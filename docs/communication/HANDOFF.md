@@ -1,10 +1,10 @@
 # Entrega vigente a dirección técnica
 
-4 de diciembre de 2026 · Codex · Transferencia de responsabilidad técnica de GEN-01.
+4 de diciembre de 2026 · Codex · Cierre de evaluación de GEN-01 sobre VALIDATION.
 
-La recuperación de GEN-01 estaba activa durante el relevo. El supervisor local conserva el mejor checkpoint y controla temperatura, presupuesto y deterioro de VALIDATION. Se conserva su configuración. El corte de progreso y la evaluación de cierre se guardan en los artefactos locales de las corridas. Consultar el estado operativo antes de proponer una nueva fase.
+La recuperación terminó por pérdida de telemetría y guardó el paso 69.643. Se verificaron ese checkpoint y el mejor, 69.097. Quedan registrados resultados por idioma, comparación con la primera época y diagnóstico factual con GEN-00 como referencia. La corrección de telemetría conserva las protecciones y registra el cierre normal y la terminación abrupta del muestreador. Las muestras, datos y pesos permanecen en el laboratorio.
 
-Al cierre, comparar el mejor checkpoint con el inicial y con la prueba de recuperación usando el subconjunto fijo y VALIDATION completa. Evaluar muestras y hechos básicos por idioma. La propuesta se presenta a dirección técnica para aprobación. La meta estratégica sigue siendo crecer por etapas hacia 20.000 millones de parámetros con entrenamiento establecido. Los datos, pesos y muestras permanecen locales.
+Se propone congelar el 69.097, cerrar el preentrenamiento y revisar el diseño GEN-02 de aproximadamente 110 M de parámetros. El ciego, los nuevos datos y el entrenamiento requieren aprobación. [Evaluación](../reports/g1.7-gen01-review.md) · [Propuesta](../reports/g1.7-gen02-proposal.md)
 
 ## Historial por fase
 
