@@ -42,3 +42,12 @@ jobs:
 
       - name: Run data-script tests
         run: python -m unittest discover -s scripts/data
+
+      - name: Smoke-test the installed wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/llm-wheel" .
+          python -m pip install --no-deps "$RUNNER_TEMP"/llm-wheel/*.whl
+          cd "$RUNNER_TEMP"
+          unset PYTHONPATH
+          python -m llm_lab.tokenizer --help
+          python -c 'from importlib.resources import files; assert files("llm_lab.inference").joinpath("page.html").is_file()'

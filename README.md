@@ -12,7 +12,7 @@ The first experimental model, **GEN-00**, has approximately 6.9 million paramete
 
 ## Quick start
 
-Python 3.12 on Linux or WSL is the reference environment for the contributor CPU workflow. Follow [Installation](docs/installation.md) to create an isolated environment, then run the small [offline examples](docs/examples.md). The examples build a tokenizer from hand-written fixtures and run a single inference pass with synthetic input. They require no corpus, checkpoint, GPU, or model service.
+Python 3.12 on Linux or WSL is the reference environment. Follow [Installation](docs/installation.md) for the installable package and the separate contributor workflow, then run the small [offline examples](docs/examples.md). The examples build a tokenizer from hand-written fixtures and run a single inference pass with synthetic input. They require no corpus, checkpoint, GPU, or model service.
 
 ```bash
 export PYTHONPATH="$PWD/src"
@@ -34,4 +34,4 @@ The repository contains source code, configurations, and selected research repor
 
 ## Contributing and licensing
 
-Read [Contributing](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the [Security Policy](SECURITY.md). The project’s source license is pending maintainer approval. Third-party assets and dependencies carry their own terms.
+Read [Contributing](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the [Security Policy](SECURITY.md). Project-owned source code and documentation are licensed under [Apache 2.0](LICENSE). The [NOTICE](NOTICE) describes the scope and third-party attributions.

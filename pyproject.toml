@@ -1,8 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "llm-research-lab"
 version = "0.1.0"
-description = "Local reproducibility and compute diagnostics for language model research"
+description = "Reproducible local tooling for small language-model research"
+readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "numpy>=2.5.5",
+    "psutil>=7.2.2",
+    "pyarrow>=26.0.1",
+    "tokenizers>=0.23.3",
+]
+
+[project.optional-dependencies]
+model = ["torch>=2.9.1,<3"]
+
+[project.urls]
+Repository = "https://github.com/AlejandroSilvaMendez/llm-research-lab"
+Issues = "https://github.com/AlejandroSilvaMendez/llm-research-lab/issues"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm_lab", "llm_lab.*"]
+
+[tool.setuptools.package-data]
+"llm_lab.inference" = ["page.html"]
 
 [tool.ruff]
 line-length = 100

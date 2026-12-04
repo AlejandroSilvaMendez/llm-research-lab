@@ -1,0 +1,7 @@
+prune tests
+prune artifacts
+prune checkpoints
+prune datasets
+prune logs
+prune experiments
+global-exclude *.py[cod]

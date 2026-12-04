@@ -1,0 +1,15 @@
+LLM Research Lab
+Copyright 2026 the LLM Research Lab contributors, for their respective contributions.
+
+Apache License 2.0 covers the original project code and documentation that
+the respective rights holders are authorized to license. Third-party material
+retains its existing terms and attribution.
+
+PyTorch, NumPy, PyArrow, psutil and Hugging Face Tokenizers are separate
+dependencies distributed under their respective terms. This package does not
+bundle those distributions.
+
+Wikimedia sources retain their declared licenses and contributor attribution.
+See docs/research/data-sources.md and docs/research/gen01-data-sources.md in
+the repository for source-specific terms and credits. Corpora, trained weights,
+checkpoints and private evaluation material are outside this distribution.

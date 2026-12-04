@@ -1,6 +1,6 @@
 # Reproducible CPU examples
 
-Run the following snippets from the repository root after completing [Installation](installation.md). Both use only synthetic input and write no artifacts.
+Run the tokenizer snippet after installing the base [package](installation.md). The decoder snippet also needs the `model` extra. Both run outside a source checkout, use only synthetic input, and write no artifacts.
 
 ## Byte-level tokenizer round-trip
 
@@ -21,16 +21,17 @@ PY
 
 ```bash
 python - <<'PY'
-from dataclasses import replace
-from pathlib import Path
-
 import torch
 
 from llm_lab.model import Decoder, DecoderConfig
 
 torch.manual_seed(7)
-config = DecoderConfig.from_json(Path("configs/model/gen00.json"))
-config = replace(config, vocab_size=97, d_model=32, layers=2, heads=4, d_ff=48, max_context=24)
+config = DecoderConfig(
+    vocab_size=97, pad_id=0, bos_id=1, eos_id=2, reserved_id=3,
+    d_model=32, layers=2, heads=4, d_ff=48, max_context=24, dropout=0.0,
+    rope_theta=10000.0, rms_epsilon=1e-5, init_std=0.02, seed=7,
+    tokenizer_sha256="0" * 64,  # Placeholder for this synthetic example.
+)
 model = Decoder(config).eval()
 with torch.inference_mode():
     logits = model(torch.tensor([[1, 42, 17, 2]])).logits

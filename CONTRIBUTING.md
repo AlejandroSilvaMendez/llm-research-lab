@@ -7,7 +7,7 @@ This repository develops a small, reproducible local language-model stack. Read 
 1. Use an issue to describe a bug or proposal. Include the affected component, expected behavior, and a minimal reproduction using synthetic input.
 2. Keep the change focused. Update relevant tests, documentation, and the changelog for behavior changes. Record substantial design choices in an ADR.
 3. Report the commands and outcomes of your local checks. Describe the backend and its versions when a claim depends on it, and distinguish measurements from estimates.
-4. Explain the source and terms of any material that you did not create. Include the applicable attribution and notices for compatible third-party material. While project licensing is under review, coordinate substantial external contributions with the maintainer before sending code.
+4. Explain the source and terms of any material that you did not create. Include the applicable attribution and notices for compatible third-party material. Submit only work you have permission to contribute under the project's [license](LICENSE) or under the compatible terms you identify. Preserve existing attributions and third-party terms.
 
 ## Check a change
 
