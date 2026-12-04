@@ -140,6 +140,9 @@ def publish(run, label, reason=None):
     last = steps[-1] if steps else {}
     end = next((r for r in reversed(events) if r["event"] in {"completed", "stopped"}), {})
     ckpt = next((r["name"] for r in reversed(events) if r["event"] == "checkpoint"), None)
+    plan = load(OUT / "plan.json")
+    if ckpt is None and "start_step" in plan:
+        ckpt = checkpoint.name_for(plan["start_step"])
     sealed = {}
     if ckpt:
         sealed = load(run.checkpoints / ckpt / "manifest.json")["counters"]
@@ -151,7 +154,7 @@ def publish(run, label, reason=None):
         "reason": reason,
         "updated_utc": utc_now(),
         "trainer": run.read_status(),
-        "plan": load(OUT / "plan.json"),
+        "plan": plan,
         "tokens_processed": (end or sealed).get("input_tokens")
         if label != "training"
         else sealed.get("input_tokens", 0) + sum(r["input_tokens"] for r in later),
@@ -168,6 +171,17 @@ def publish(run, label, reason=None):
         "latest_checkpoint": ckpt,
         "budget": load(LEDGER),
     }
+    if "start_step" in plan:
+        step = payload["trainer"].get("step") or plan["start_step"]
+        payload["epochs_completed"] = step // plan["start_step"]
+        payload["epochs_completed_additional"] = payload["epochs_completed"] - 1
+        payload["epoch_progress"] = step / plan["start_step"]
+        payload["validation_loss"] = [
+            {key: r[key] for key in ("step", "loss", "perplexity", "targets")} for r in vals
+        ]
+        payload["best_checkpoint"] = load(OUT / "best.json")
+        payload["baseline_validation"] = load(OUT / "baseline.json")["validation"]
+        payload["budget_limits"] = load(OUT / "budget-limits.json")
     write_json_atomic(OUT / "report.json", payload)
 
 
@@ -183,6 +197,7 @@ def segment(
     production=False,
     min_speed=0,
     lose_heartbeat=False,
+    review=None,
 ):
     ledger = load(LEDGER) if LEDGER.exists() else []
     spent = sum(x.get("seconds", x["reserve"]) for x in ledger)
@@ -269,6 +284,8 @@ def segment(
                         if speed < min_speed:
                             reason = reason or "low_throughput"
                     publish(run, "training", reason)
+                if review is not None:
+                    reason = reason or review()
                 if reason:
                     run.request("stop.request")
                     if clock() - changed > 65 or clock() - start_clock > seconds + 42:
@@ -281,6 +298,8 @@ def segment(
         if rejected:
             return "checkpoint_invalid"
         checkpoint.verify(latest)
+        if review is not None:
+            reason = reason or review()
         if lose_heartbeat:
             return terminal.get("reason")
         return reason or terminal.get("reason") or "missing_terminal_reason"

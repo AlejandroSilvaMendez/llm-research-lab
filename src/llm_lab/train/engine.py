@@ -544,7 +544,12 @@ class Trainer:
                     extra["peak_reserved_bytes"] = torch.cuda.max_memory_reserved(self.device)
                 self.run.event("step", **metrics, **extra)
             self.run.status("running", step=step, loss=metrics["loss"])
-            if intervals.eval_every and step % intervals.eval_every == 0:
+            stage_start = self.config.schedule.stage_start
+            evaluate_now = intervals.eval_every and (
+                (step - stage_start) % intervals.eval_every == 0
+                or (stage_start and step == self.config.limits.max_steps)
+            )
+            if evaluate_now:
                 try:
                     result = self.run_evaluation(signals)
                 except EvaluationInterrupted as interrupted:
@@ -552,7 +557,7 @@ class Trainer:
                     self.run.event("evaluation_interrupted", step=step, reason=reason)
                     break
                 self.run.event("evaluation", step=step, **result)
-            if step % intervals.checkpoint_every == 0:
+            if step % intervals.checkpoint_every == 0 or (stage_start and evaluate_now):
                 self.save("interval")
         self.save(reason)
         state = "completed" if reason in COMPLETED else "stopped"
