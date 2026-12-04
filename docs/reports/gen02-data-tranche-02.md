@@ -29,3 +29,21 @@ Para Wikilibros se verificaron la política del sitio, el tamaño por HTTPS y lo
 El último corte reconciliado contiene 72,05 M EN y 49,75 M ES. El máximo equilibrado aplicando el techo enciclopédico es 20,93 M. Para 500 M equilibrados, cada idioma necesita al menos 100 M no enciclopédicos. Antes de este tramo faltan 95,81 M EN y 76,46 M ES. El mayor déficit tras esta ampliación probablemente será ES. Las fuentes que aún requieren verificación permanecen fuera del manifiesto activable.
 
 La consulta final mostró `stopped` con el bloqueo libre. Esta tarea no escribió en el catálogo ni en la solicitud de parada. Se verificaron el prefijo inmutable, la persistencia de los cursores y cargos en un catálogo temporal, el rechazo de controles incorrectos y la lectura de muestras públicas. La activación queda separada y usa el supervisor y la misma raíz operativa, con ruta y SHA exacto del manifiesto cuando se autorice.
+
+## Recuperación y activación
+
+El PID 8276 terminó con estado `stopped` y una marca `stop.request` a las 12:57:57 (hora de Chicago). El código antiguo usaba la misma marca para una parada solicitada y para SIGTERM, SIGINT o SIGHUP. El registro también contiene un intento posterior rechazado por el bloqueo exclusivo, pero no consigna su PID. El diario del sistema mantuvo actividad tras las 12:57 y sitúa el apagado de WSL a las 13:11. El motivo original de la solicitud de parada no es recuperable a partir de esos registros.
+
+SQLite devolvió `quick_check: ok`. Antes de reanudar había 180.550 registros TRAIN con 121.804.272 tokens, 3.792 registros en cuarentena, cuatro cursores persistidos y 1,555 GB ya contabilizados. Se verificaron los 50 archivos del prefijo y el SHA-256 aprobado del nuevo manifiesto, `fb4870475d70e20862960ac0be925ba2b74525e12b6c8b3214cd5dd062c979c9`. Se activó sobre el mismo catálogo. El cursor de Wikibooks EN avanzó de 1.188 a 4.600 en dos lecturas directas; el único trabajador tenía el PID 360.
+
+Windows mantiene un cliente WSL mientras corre la tarea manual `LLMResearchLab-DATASET0003`, sin disparadores periódicos, elevación ni cambios globales. El trabajador corre en primer plano de ese cliente local y conserva su bloqueo exclusivo. El registro distingue una orden de parada de una señal del sistema. `status` muestra el PID anterior como histórico cuando el bloqueo está libre. Los servicios systemd por sí solos no mantienen activa la instancia de WSL. [Microsoft Learn](https://learn.microsoft.com/en-us/windows/wsl/systemd/)
+
+Desde PowerShell, con la sesión de Windows abierta:
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- bash -lc '~/src/llm-research-lab-tranche02/scripts/linux/data-gen02.sh status'
+wsl.exe -d Ubuntu-24.04 -- bash -lc '~/src/llm-research-lab-tranche02/scripts/linux/data-gen02.sh stop'
+Start-ScheduledTask -TaskName 'LLMResearchLab-DATASET0003'
+```
+
+La reanudación es manual tras una parada, un cierre de sesión de Windows o un reinicio. La tarea utiliza el manifiesto aprobado con su SHA exacto. Una futura ampliación se registra en el mismo catálogo cuando el trabajador cede el bloqueo.

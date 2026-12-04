@@ -352,6 +352,7 @@ def work(plan, digest, root, *, pilot=False, resume=False):
         initial = min(host_free, footprint["free_bytes"])
         if initial < b["free_floor_bytes"] + b["working_bytes"] - footprint["work_logical_bytes"]:
             raise ValueError("Physical or virtual disk cannot support the work envelope")
+        boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
         last_host = time.monotonic()
         stage_started = time.monotonic()
         metrics = []
@@ -364,8 +365,12 @@ def work(plan, digest, root, *, pilot=False, resume=False):
         )
         ledger.opener = urllib.request.build_opener(BulkRedirect())
 
+        stop_signal = None
+
         def stop():
             nonlocal host_free, last_host
+            if stop_signal is not None:
+                raise InterruptedError(f"Received {stop_signal}")
             if (root / "stop.request").exists():
                 raise InterruptedError("Stop requested")
             if time.monotonic() - last_host >= 15:
@@ -384,6 +389,8 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                 catalog,
                 ledger,
                 state,
+                boot_id=boot_id,
+                plan_sha256=digest,
                 physical_free_bytes=host_free,
                 working_bytes_estimate=footprint["work_logical_bytes"]
                 + max(0, initial - min(host_free, shutil.disk_usage(root).free)),
@@ -391,8 +398,24 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                 **extra,
             )
 
+        def request_signal_stop(signum, _frame):
+            nonlocal stop_signal
+            stop_signal = signal.Signals(signum).name
+
         for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-            signal.signal(sig, lambda *_: (root / "stop.request").touch())
+            signal.signal(sig, request_signal_stop)
+        print(
+            json.dumps(
+                {
+                    "event": "worker_started",
+                    "pid": os.getpid(),
+                    "boot_id": boot_id,
+                    "plan_sha256": digest,
+                    "utc": utc(),
+                }
+            ),
+            flush=True,
+        )
         try:
             publish("reusing_verified_train")
             reuse_train(catalog, plan, LAB, LEGACY, stop)
@@ -527,10 +550,21 @@ def work(plan, digest, root, *, pilot=False, resume=False):
                 publish("pilot_passed", pilot=metrics)
             else:
                 publish("manifest_exhausted")
-        except InterruptedError:
+        except InterruptedError as error:
             # Reconcile splits before publishing a clean stop.
             catalog.split_groups(policy, tokenizer)
-            publish("stopped")
+            publish("stopped", reason=str(error))
+            print(
+                json.dumps(
+                    {
+                        "event": "worker_stopped",
+                        "pid": os.getpid(),
+                        "reason": str(error),
+                        "utc": utc(),
+                    }
+                ),
+                flush=True,
+            )
         except BudgetError as error:
             publish("budget_exhausted", reason=str(error))
         except Exception as error:
