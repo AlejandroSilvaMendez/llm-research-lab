@@ -11,12 +11,10 @@ from pathlib import Path
 
 from filelock import FileLock, Timeout
 
+from .authorization import require_corpus_authorization, require_published_code
 from .cache import build_corpus, build_fixture, verify_cache
 from .config import ROOT, TrainConfig
 from .control import PAUSE_REQUEST, STOP_REQUEST, RunDirectory, write_json_atomic
-
-# Training on corpus tokens updates real weights and belongs to a later authorized phase.
-CORPUS_AUTHORIZATION = "FASE-06"
 
 
 def emit(payload):
@@ -27,17 +25,6 @@ def prepare(args):
     if args.fixture:
         return build_fixture(args.output, seed=args.seed)
     return build_corpus(args.output, args.tokenizer_config, args.artifact, args.model_config)
-
-
-def require_corpus_authorization(manifest, value):
-    expected = ({"DATASET-0002": "GEN-01-NIGHT"}.get(
-        manifest.get("provenance", {}).get("dataset_id"), CORPUS_AUTHORIZATION
-    ))
-    if manifest["kind"] == "corpus" and value != expected:
-        raise ValueError(
-            "Weight updates on corpus data are not authorized. They require the owner's approval "
-            f"of the next phase and --authorize-corpus-training {expected}"
-        )
 
 
 def require_thermal_protection(manifest, device, config, telemetry):
@@ -82,6 +69,8 @@ def run_settings(run, args):
         manifest, args.authorize_corpus_training or settings["corpus_authorization"]
     )
     require_thermal_protection(manifest, settings["device"], config, args.telemetry)
+    if manifest["kind"] == "corpus":
+        require_published_code()
     return settings, config
 
 

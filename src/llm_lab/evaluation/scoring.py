@@ -90,6 +90,13 @@ def interval(nll, targets, *, resamples, seed):
     return [float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))]
 
 
+def bits_per_byte(nll, utf8_bytes):
+    """Normalize total loss in nats by a shared UTF-8 byte denominator."""
+    if not math.isfinite(nll) or nll < 0 or utf8_bytes <= 0:
+        raise ValueError("Bits per byte requires finite loss and nonempty text")
+    return nll / math.log(2) / utf8_bytes
+
+
 def summarize(docs, fragments, nll, targets, *, resamples, seed):
     """Target-weighted loss, perplexity and bits per byte, overall and per language.
 
@@ -112,7 +119,7 @@ def summarize(docs, fragments, nll, targets, *, resamples, seed):
             "utf8_bytes": size,
             "loss": loss,
             "perplexity": math.exp(loss),
-            "bits_per_byte": float(total / math.log(2) / size),
+            "bits_per_byte": bits_per_byte(float(total), size),
             "loss_95ci": interval(
                 document_nll[mask], document_targets[mask], resamples=resamples, seed=seed
             ),

@@ -37,6 +37,7 @@ TRAJECTORY_SOURCES = (
     "train/batching.py",
     "train/config.py",
     "train/engine.py",
+    "train/schedules.py",
 )
 
 
@@ -403,7 +404,7 @@ class Trainer:
 
     def supervisor_reason(self):
         """GEN-01 runs and their probes fail closed if the supervisor disappears."""
-        path = os.environ.get("LLM_LAB_GEN01_LEASE")
+        path = os.environ.get("LLM_LAB_SUPERVISOR_LEASE", os.environ.get("LLM_LAB_GEN01_LEASE"))
         required = self.manifest["provenance"].get("dataset_id") == "DATASET-0002"
         if not required and path is None:
             return None

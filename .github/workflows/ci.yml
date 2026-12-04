@@ -38,10 +38,13 @@ jobs:
         run: python -m ruff check .
 
       - name: Run project tests
-        run: python -m pytest -q
+        run: python -m coverage run --source=llm_lab.data.v2 -m pytest -q
 
       - name: Run data-script tests
-        run: python -m unittest discover -s scripts/data
+        run: python -m coverage run --append --source=llm_lab.data.v2 -m unittest discover -s scripts/data
+
+      - name: Enforce the data engine coverage gate
+        run: python -m coverage report --fail-under=80
 
       - name: Smoke-test the installed wheel
         run: |

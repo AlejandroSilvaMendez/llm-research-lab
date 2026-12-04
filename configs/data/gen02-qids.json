@@ -1,0 +1,19 @@
+{
+  "revision": "20261101",
+  "files": {
+    "es": {
+      "url": "https://dumps.wikimedia.org/eswiki/20261101/eswiki-20261101-page_props.sql.gz",
+      "size": 61402832,
+      "sha1": "3e3915a5606e803368e42823ec4da23ead7b9cc8",
+      "md5": "1d3b8984a579c871e9d74ffbddf96bf5",
+      "publisher_manifest": "https://dumps.wikimedia.org/eswiki/20261101/dumpstatus.json"
+    },
+    "en": {
+      "url": "https://dumps.wikimedia.org/enwiki/20261101/enwiki-20261101-page_props.sql.gz",
+      "size": 485846941,
+      "sha1": "65eb3775a0333eade1cac2024f9a23a17e2786ee",
+      "md5": "238cd2a4ceb1c83f5eec5cfd5e645171",
+      "publisher_manifest": "https://dumps.wikimedia.org/enwiki/20261101/dumpstatus.json"
+    }
+  }
+}

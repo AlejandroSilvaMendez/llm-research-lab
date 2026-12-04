@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "authorizations": [
+    {
+      "id": "gen00-phase06",
+      "issue": 6,
+      "scope": {"action": "weight-update", "dataset_id": "DATASET-0001"},
+      "legacy_receipt": "FASE-06"
+    },
+    {
+      "id": "gen01-night",
+      "issue": null,
+      "scope": {"action": "weight-update", "dataset_id": "DATASET-0002"},
+      "legacy_receipt": "GEN-01-NIGHT"
+    }
+  ]
+}

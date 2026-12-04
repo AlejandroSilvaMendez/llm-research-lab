@@ -6,6 +6,10 @@ La recuperación terminó por pérdida de telemetría y guardó el paso 69.643. 
 
 El cierre está aprobado y el paso 69.097 quedó fijado. El protocolo y el recibo del único acceso ciego se conservaron; el ejecutor falló en el primer lote sin métricas. En GEN-02 terminó el benchmark sintético de 111,7 M y pasó la prueba de parada con checkpoint por telemetría caducada. El propietario aprobó 80 GB de transferencia, 200 GB de trabajo y reserva física de 300 GB. El piloto real pasó y la última lectura muestra el primer tramo detenido en WSL. Codex preparó el [segundo manifiesto](../reports/gen02-data-tranche-02.md) desde 00a3496, en el checkout de revisión. El segundo manifiesto fue activado bajo la tarea local de inicio manual después de verificar la integridad y la conservación de los cursores del catálogo. [Operación y alcance](../reports/gen02-data-tranche-01.md). [Preparación GEN-02](../reports/gen02-preparation.md). [Evaluación](../reports/g1.7-gen01-review.md) · [Propuesta](../reports/g1.7-gen02-proposal.md)
 
+## GEN-02 · issue #14
+
+Codex realizó la integración en `integration/gen02-prep`. El trabajador sigue en el checkout fijado del tramo 2. El [informe](../reports/gen02-issue14-integration.md) registra las pruebas G-1 a G-3 y los requisitos pendientes para la ventana exclusiva.
+
 ## Historial por fase
 
 - [FASE 00 · Fundación](PHASE-00.md)

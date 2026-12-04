@@ -5,6 +5,8 @@ import math
 from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 
+from .schedules import learning_rate
+
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_VERSION = 1
 
@@ -42,13 +44,15 @@ class Optimizer:
 
 @dataclass(frozen=True)
 class Schedule:
-    """Linear warmup followed by cosine decay. The step counts optimizer updates."""
+    """Learning-rate configuration. The step counts optimizer updates."""
 
     warmup_steps: int
     total_steps: int
     min_lr: float
     stage_start: int = 0
     start_lr: float = 0.0
+    kind: str = "cosine"
+    decay_steps: int = 0
 
     def __post_init__(self):
         _positive_int("warmup_steps", self.warmup_steps, minimum=0)
@@ -56,18 +60,22 @@ class Schedule:
         _number("min_lr", self.min_lr)
         _positive_int("stage_start", self.stage_start, minimum=0)
         _number("start_lr", self.start_lr)
+        _positive_int("decay_steps", self.decay_steps, minimum=0)
+        if self.kind not in {"cosine", "wsd", "constant"}:
+            raise ValueError("Unknown learning rate schedule")
         if self.warmup_steps >= self.total_steps:
             raise ValueError("warmup_steps must be smaller than total_steps")
+        if self.kind == "wsd":
+            if not 0 < self.decay_steps <= self.total_steps - self.warmup_steps:
+                raise ValueError("WSD decay must fit after warmup")
+        elif self.decay_steps:
+            raise ValueError("decay_steps is only used by WSD")
+        if self.kind == "constant" and (self.warmup_steps or self.start_lr):
+            raise ValueError("Constant learning rate has no warmup")
 
     def lr(self, step, peak):
         """Learning rate for the update that follows `step` completed updates."""
-        step = max(0, step - self.stage_start)
-        if self.stage_start and step < self.warmup_steps:
-            return self.start_lr + (peak - self.start_lr) * step / self.warmup_steps
-        if step < self.warmup_steps:
-            return peak * (step + 1) / self.warmup_steps
-        progress = min(1.0, (step - self.warmup_steps) / (self.total_steps - self.warmup_steps))
-        return self.min_lr + 0.5 * (peak - self.min_lr) * (1 + math.cos(math.pi * progress))
+        return learning_rate(self, step, peak)
 
 
 @dataclass(frozen=True)
@@ -184,6 +192,10 @@ class TrainConfig:
         if self.schedule.stage_start == 0 and self.schedule.start_lr == 0:
             data["schedule"].pop("stage_start")
             data["schedule"].pop("start_lr")
+        if self.schedule.kind == "cosine":
+            data["schedule"].pop("kind")
+        if self.schedule.decay_steps == 0:
+            data["schedule"].pop("decay_steps")
         return json.loads(json.dumps(data))
 
     def with_limits(self, **changes):

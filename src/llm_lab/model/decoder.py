@@ -32,6 +32,7 @@ class CausalAttention(nn.Module):
         self.heads = config.heads
         self.head_dim = config.head_dim
         self.dropout = config.dropout
+        self.backend = SDPBackend.MATH
         self.qkv = nn.Linear(config.d_model, 3 * config.d_model, bias=False)
         self.out = nn.Linear(config.d_model, config.d_model, bias=False)
 
@@ -41,7 +42,7 @@ class CausalAttention(nn.Module):
         query, key, value = projected.permute(2, 0, 3, 1, 4).unbind(0)
         # MATH is the only SDPA kernel that runs on the validated HIP build, and pinning it
         # keeps CPU and GPU on the same documented path.
-        with sdpa_kernel(SDPBackend.MATH):
+        with sdpa_kernel(self.backend):
             attended = F.scaled_dot_product_attention(
                 apply_rope(query, cos, sin),
                 apply_rope(key, cos, sin),
@@ -80,12 +81,16 @@ class Block(nn.Module):
 
 class Decoder(nn.Module):
     def __init__(
-        self, config: DecoderConfig, *, device=None, dtype: torch.dtype = torch.float32
+        self, config: DecoderConfig, *, device=None, dtype: torch.dtype = torch.float32,
+        causal_padding: bool = False, attention_backend=SDPBackend.MATH,
     ):
         super().__init__()
         if not dtype.is_floating_point:
             raise ValueError("Decoder parameters require a floating-point dtype")
         self.config = config
+        self.causal_padding = causal_padding
+        if attention_backend != SDPBackend.MATH and not causal_padding:
+            raise ValueError("An experimental attention backend requires causal trailing padding")
         # Constructor defaults are overwritten below, and do not consume caller RNG state.
         with torch.random.fork_rng(devices=[]):
             self.embedding = nn.Embedding(
@@ -93,6 +98,8 @@ class Decoder(nn.Module):
             )
             self.blocks = nn.ModuleList(Block(config) for _ in range(config.layers))
             self.final_norm = nn.RMSNorm(config.d_model, eps=config.rms_epsilon)
+        for block in self.blocks:
+            block.attention.backend = attention_backend
         self._initialize()
         self.to(device=device, dtype=dtype)
         frequency = config.rope_theta ** (
@@ -164,7 +171,7 @@ class Decoder(nn.Module):
             raise ValueError("Inputs and decoder must be on the same device")
         valid, has_padding = self._padding(input_ids)
         mask = None
-        if has_padding:
+        if has_padding and not self.causal_padding:
             causal_keys = self.causal[:length, :length] & valid[:, None, None, :]
             # Padded queries attend to their own dummy position. Their logits are masked below.
             mask = torch.where(

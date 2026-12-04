@@ -101,6 +101,29 @@ class StopSignals:
             signal.signal(number, handler)
 
 
+def resolve_telemetry(path):
+    """Resolve a rotation pointer strictly inside its run directory."""
+    if path is None:
+        return None
+    path = Path(path)
+    if path.suffix != ".pointer":
+        return path
+    try:
+        with path.open("r", encoding="ascii") as stream:
+            target = Path(stream.read(513).strip())
+        if target.is_absolute() or len(target.parts) != 2 or target.name != "gpu.csv":
+            return None
+        generation = target.parts[0]
+        if not generation.startswith("sampler-") or not generation[8:].isdecimal():
+            return None
+        resolved = (path.parent / target).resolve()
+        if not resolved.is_relative_to(path.parent.resolve()):
+            return None
+        return resolved
+    except (OSError, UnicodeError, ValueError):
+        return None
+
+
 class Thermal:
     """Read GPU temperature from the CSV written by the Windows sampler."""
 
@@ -113,12 +136,11 @@ class Thermal:
 
     def latest(self):
         """Newest complete sample, or None. Read errors count as missing telemetry."""
-        if self.path is None:
+        path = resolve_telemetry(self.path)
+        if path is None:
             return None
         try:
-            if not self.path.is_file():
-                return None
-            with self.path.open("rb") as stream:
+            with path.open("rb") as stream:
                 stream.seek(0, os.SEEK_END)
                 stream.seek(max(0, stream.tell() - 4096))
                 lines = stream.read().decode("ascii", errors="replace").splitlines()
