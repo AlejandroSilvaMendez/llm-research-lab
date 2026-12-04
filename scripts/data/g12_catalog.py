@@ -358,6 +358,8 @@ class Catalog:
                 if split == "train" and count is None:
                     text = (self.blobs / row["id"]).read_text(encoding="utf-8")
                     count = len(tokenizer.encode(text, add_special_tokens=False).ids)
+                if (group, split, count) == (row["group_id"], row["split"], row["tokens"]):
+                    continue
                 self.db.execute(
                     "UPDATE documents SET group_id=?, split=?, tokens=? WHERE id=?",
                     (group, split, count, row["id"]),

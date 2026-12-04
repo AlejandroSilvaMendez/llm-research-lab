@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Issue #13. Consolidación flexible con adquisición autónoma en CPU y Wikimedia de texto completo por shards fijados. Objetivo 150 M y mínimo experimental 60 M equilibrados. [Operación](docs/data-engine.md#consolidación-flexible-de-dataset-0002)
+
 - G1.2r. Adquisición adaptativa en CPU por déficit con catálogos paginados. Wikipedia recuperada con procedencia y licencia por revisión, migración auditada y ciego nuevo por grupos. 6.212.689 tokens TRAIN BPE 8.192, 3.106.345 EN y 3.106.344 ES. NO-GO para G1.3. [Informe](docs/reports/g1.2r-data-recovery.md)
 
 ## 2026-12-02

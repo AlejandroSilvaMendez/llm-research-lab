@@ -102,7 +102,19 @@ class Ledger:
             reserves[name] = amount
             save_json(self.path, state)
 
-    def fetch(self, url, cap, *, accept=None, refresh=False, byte_range=None, ceiling=None):
+    def fetch(
+        self,
+        url,
+        cap,
+        *,
+        accept=None,
+        refresh=False,
+        byte_range=None,
+        ceiling=None,
+        as_path=False,
+        deadline_seconds=REQUEST_DEADLINE_S,
+        stop=None,
+    ):
         if urllib.parse.urlsplit(url).scheme != "https" or cap <= 0:
             raise ValueError("HTTPS URL and positive body limit required")
         if byte_range is not None:
@@ -117,7 +129,13 @@ class Ledger:
             fcntl.flock(lock, fcntl.LOCK_EX)
             state = self.load()
             if path.exists() and not refresh:
-                data = path.read_bytes()
+                if as_path:
+                    with path.open("rb") as stream:
+                        checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+                    size = path.stat().st_size
+                else:
+                    data = path.read_bytes()
+                    checksum, size = digest(data), len(data)
                 expected = next(
                     (
                         row["sha256"]
@@ -127,8 +145,8 @@ class Ledger:
                     ),
                     None,
                 )
-                if digest(data) == expected and len(data) <= cap:
-                    return data
+                if checksum == expected and size <= cap:
+                    return path if as_path else data
                 raise BudgetError("Cached response integrity or size does not match")
             # Reserve even for timeouts and interrupted requests, including an excess probe byte.
             reservation = 2 * (cap + 1) + WIRE_ALLOWANCE
@@ -157,9 +175,13 @@ class Ledger:
             if byte_range is not None:
                 request.add_header("Range", f"bytes={start}-{end}")
             received = bytearray()
+            count = 0
+            checksum = hashlib.sha256()
+            temporary = path.with_suffix(".tmp")
+            stream = temporary.open("wb") if as_path else None
             try:
-                deadline = time.monotonic() + REQUEST_DEADLINE_S
-                with self.opener.open(request, timeout=8) as response:
+                deadline = time.monotonic() + deadline_seconds
+                with self.opener.open(request, timeout=30 if as_path else 8) as response:
                     if byte_range is not None:
                         value = response.headers.get("Content-Range", "")
                         match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", value)
@@ -180,24 +202,38 @@ class Ledger:
                     while True:
                         if time.monotonic() > deadline:
                             raise TimeoutError("Request deadline exceeded")
-                        block = response.read1(min(65536, cap + 1 - len(received)))
+                        if stop:
+                            stop()
+                        block = response.read1(
+                            min(1024 * 1024 if as_path else 65536, cap + 1 - count)
+                        )
                         if not block:
                             break
-                        received.extend(block)
-                        if len(received) > cap:
+                        count += len(block)
+                        if count > cap:
                             raise ValueError("Response exceeds per-response cap")
-                    if length is not None and int(length) != len(received):
+                        if stream is not None:
+                            stream.write(block)
+                        else:
+                            received.extend(block)
+                        checksum.update(block)
+                    if length is not None and int(length) != count:
                         raise ValueError("Partial response")
                     if response.headers.get("Content-Encoding", "identity") != "identity":
                         raise ValueError("Expected an uncompressed response")
-                    if byte_range is not None and len(received) != cap:
+                    if byte_range is not None and count != cap:
                         raise ValueError("Partial range body")
-                data = bytes(received)
-                temporary = path.with_suffix(".tmp")
-                temporary.write_bytes(data)
+                if stream is not None:
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                    stream.close()
+                else:
+                    temporary.write_bytes(received)
                 temporary.replace(path)
-                row.update(status="ok", sha256=digest(data), charged=2 * len(data) + WIRE_ALLOWANCE)
-                return data
+                row.update(
+                    status="ok", sha256=checksum.hexdigest(), charged=2 * count + WIRE_ALLOWANCE
+                )
+                return path if as_path else bytes(received)
             except (OSError, ValueError, http.client.HTTPException) as error:
                 row.update(status="error", error=type(error).__name__)
                 if isinstance(error, urllib.error.HTTPError):
@@ -210,7 +246,10 @@ class Ledger:
                     row["reason"] = str(error)[:180]
                 return None
             finally:
-                row.update(finished=utc(), body_bytes=len(received))
+                if stream is not None:
+                    stream.close()
+                    temporary.unlink(missing_ok=True)
+                row.update(finished=utc(), body_bytes=count)
                 save_json(self.path, state)
 
 

@@ -184,7 +184,17 @@ def route_queue(registry, state, demand):
 
 
 class Recovery(Worker):
-    def __init__(self, base, settings, policy, prior, migration, *, repair=False):
+    def __init__(
+        self,
+        base,
+        settings,
+        policy,
+        prior,
+        migration,
+        *,
+        repair=False,
+        build_namespace="recovery_build",
+    ):
         self.settings = settings
         self.base = base
         self.root = base / "recovery"
@@ -265,7 +275,7 @@ class Recovery(Worker):
                     )
                 self.catalog.set_meta("recovery_origin_indexed", True)
         self.build_hashes = {x: sha_file(Path(__file__).with_name(x)) for x in ARCHIVE_FILES}
-        old = self.catalog.meta("recovery_build")
+        old = self.catalog.meta(build_namespace)
         if old is not None and old != self.build_hashes:
             if not repair:
                 raise ValueError("Recovery implementation hash changed after preflight")
@@ -313,7 +323,7 @@ class Recovery(Worker):
                             "UPDATE adaptive_routes SET value=? WHERE id=?",
                             (json.dumps(previous), "boe-es"),
                         )
-        self.catalog.set_meta("recovery_build", self.build_hashes)
+        self.catalog.set_meta(build_namespace, self.build_hashes)
         self.catalog.db.commit()
 
     def allowed(self, url):
@@ -423,11 +433,14 @@ class Recovery(Worker):
             for r in self.catalog.db.execute("SELECT id,value FROM adaptive_routes ORDER BY id")
         }
 
+    def page(self, lane, cursor):
+        return page(self, lane, cursor)
+
     def acquire_page(self, lane, state):
         self.check_stop()
         start_charge = Ledger.charged(self.ledger.load())
         with self.catalog.db:
-            docs, cursor, outcome = page(self, lane, state["cursor"])
+            docs, cursor, outcome = self.page(lane, state["cursor"])
             admitted = 0
             for doc in docs:
                 self.check_stop()
@@ -697,6 +710,8 @@ def runtime(*, repair=False):
     root = base / "recovery"
     with (base / "worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (root / "flex/migration.json").exists():
+            raise ValueError("Use the flexible acquisition profile for the migrated catalog")
         migration = migrate(base, (settings, policy, read_json(ORIGINAL_REPORT)), root)
         operator = Recovery(base, settings, policy, prior, migration, repair=repair)
         (root / "stop.request").unlink(missing_ok=True)

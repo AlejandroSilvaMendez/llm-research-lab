@@ -1,16 +1,10 @@
 # Entrega vigente a dirección técnica
 
-3 de diciembre de 2026 · G1.2r · Codex · Base `3079cdd`. [Decisión técnica](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/11#issuecomment-7380841582) · [Issue #12](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/12)
+3 de diciembre de 2026 · Codex · Consolidación flexible de DATASET-0002 · Base `12defd2`. [Issue #13](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/13) · [Decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/12#issuecomment-7396697754)
 
-## Trabajo y resultados
+Adquisición desacoplada en WSL CPU. El archivo español de Wikipedia se verificó por tamaño y SHA-256. El primer lote incorporó 155 documentos. Se corrigió la lista de servidores oficiales de descarga tras observar la redirección. Los intentos y cargos anteriores siguen en el diario. Se reutilizan el catálogo y la caché, con respaldo versionado del catálogo, manifiesto y diario originales. [Operación y criterios](../data-engine.md#consolidación-flexible-de-dataset-0002)
 
-6.212.689 tokens TRAIN BPE 8.192, 3.106.345 EN y 3.106.344 ES. NO-GO para G1.3. Se admitieron 330 entradas nuevas de Wikipedia con evidencia por revisión. G1.2r cargó 1.468.928.284 B y la adquisición acumulada asciende a 1.662.489.568 B. Cero GPU y costes. [Informe](../reports/g1.2r-data-recovery.md) · [Agregados](../reports/data/g1.2r-results.json)
-
-El trabajador terminó y dejó un manifiesto con SHA-256 lógico `ef4efdfdaea859284f7706070cae0df0d89a962e2976c3761b87a19b6bd95ce3`. Conservar el catálogo, los snapshots, las evidencias y el libro compartido en `datasets/data-engine-v2/DATASET-0002-work/`. La recuperación y su respaldo versionado están en `recovery/`. Se verificaron el parcial original, GEN-00 y la reconstrucción sin red. [Guía del motor](../data-engine.md)
-
-## Pendiente de decisión
-
-El hito del 10 % es el último registrado. El objetivo sigue siendo 150 M y los cambios de tamaño, mezcla y arquitectura requieren aprobación explícita. G1.3, G1.4a y el entrenamiento siguen pendientes. El informe incluye déficits por celda, cobertura de las particiones, motivos de cierre por ruta y un escenario cuantificado para revisión. El contenido reservado permanece sellado y cualquier benchmark externo exige origen independiente documentado.
+El trabajador mantiene su propio bloqueo de datos. Consultar `scripts/linux/data-flex.sh status` antes de modificar datos o configuración. Los terminales, informes y registros quedan en el directorio local `datasets/data-engine-v2/DATASET-0002-work/recovery/flex/`. El objetivo es 150 M y el mínimo experimental 60 M, ambos equilibrados. G1.3 y el entrenamiento siguen pendientes.
 
 ## Historial por fase
 

@@ -63,3 +63,18 @@ La migración conserva el catálogo y el snapshot de G1.2. El diario de adquisic
 La adquisición reanuda los cursores por fuente. Usa cuotas y déficit de TRAIN, licencia, procedencia, costes, cobertura y diversidad para decidir el siguiente hito. La opción de diagnóstico de reparación de código conserva el historial y no cambia la política ni el registro firmado por hash. En el parcial, conservar las decisiones y las particiones previas. Consultar solo metadatos y hashes del ciego tras sellar. No relanzar la adquisición para ignorar una puerta científica fallida.
 
 [ADR 0010](adr/0010-adaptive-data-recovery.md) · [Informe G1.2r](reports/g1.2r-data-recovery.md)
+
+
+## Consolidación flexible de DATASET-0002
+
+Desde PowerShell, consultar el estado y los bytes de la descarga activa con:
+
+```powershell
+wsl.exe -- bash -lc 'cd ~/src/llm-research-lab && scripts/linux/data-flex.sh status'
+```
+
+En WSL, el mismo lanzador acepta `stop`, `resume --detach`, `report` y `verify`. El estado en vivo se consulta con `status`. `report` muestra el último informe al cierre o pausa. El informe final clasifica la salida como objetivo alcanzado, propuesta experimental para revisión o parcial. El proceso corre en CPU bajo el bloqueo compartido. La sesión desacoplada no prueba supervivencia ante cierre de WSL o reinicio del equipo.
+
+La política congela tres dominios sustanciales por idioma, cada uno con al menos 1 M de tokens conservadores y 20 grupos TRAIN. Mantiene un máximo enciclopédico del 60 % por idioma y una diferencia entre idiomas de hasta un punto porcentual del total. Los objetivos por dominio y concentraciones quedan como indicadores. Validación y ciego exigen, cada uno y por idioma, 20 grupos, 256 KiB y dos dominios con al menos tres grupos y 16 KiB. Los dominios de evaluación insuficiente se identifican usando solo metadatos. El ciego nuevo conserva la regla de hash de grupos con sal versionada.
+
+La adquisición prioriza shards de texto completo de la misma revisión de Wikimedia, excluye los cuatro shards históricos y respeta las exclusiones por origen. Los shards se reservan antes de descargar, se verifican por tamaño y SHA-256 y se confirman por lotes con cursor. Se registran atribución y licencia. Los nuevos textos Parquet se admiten solo en TRAIN porque el archivo carece de metadatos completos de equivalencias entre idiomas. Prosa, ciencia y educación reutilizan las rutas autorizadas y los controles del motor. El diario acumulado mantiene su límite de 45 GB y las reservas previas. [Política congelada](../configs/data/gen01-g12-flex.json) · [Fuente Wikimedia](https://huggingface.co/datasets/wikimedia/wikipedia) · [Servidores de descarga](https://huggingface.co/docs/hub/datasets-downloading)
