@@ -10,6 +10,7 @@ import subprocess
 from array import array
 from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 from g11_extract import MODEL_DISCLOSURE, RIGHTS_ALERT
 from g12_catalog import canonical
@@ -238,6 +239,124 @@ def arxiv_papers(rows, shard):
                 alias=[f"arxiv:{identity}", f"doi:10.48550/arxiv.{identity}"],
                 author=authors,
             )
+
+
+ELTEC_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+ELTEC_RECORD = "https://zenodo.org/records/4662603"
+ELTEC_NAME = "ELTeC-spa-0.9.1.zip"
+ELTEC_GIT = "https://github.com/COST-ELTeC/ELTeC-spa/blob/6c0160ea2524cead72904b11992959748434aa57"
+ELTEC_MEMBER = re.compile(r"ELTeC-spa-0\.9\.1/level1/(SPA[0-9]{4}_[^/]+\.xml)")
+
+
+def eltec_public_body(root):
+    ns = {"t": "http://www.tei-c.org/ns/1.0"}
+    if root.tag != "{http://www.tei-c.org/ns/1.0}TEI":
+        return None
+    if root.get("{http://www.w3.org/XML/1998/namespace}lang") != "es":
+        return None
+    header = root.find("t:teiHeader/t:fileDesc", ns)
+    if header is None:
+        return None
+    license_node = header.find("t:publicationStmt/t:availability/t:licence", ns)
+    if license_node is None or license_node.get("target") != ELTEC_LICENSE:
+        return None
+    title = header.findtext("t:titleStmt/t:title", "", ns).strip()
+    authors = [
+        node.text.strip() for node in header.findall("t:titleStmt/t:author", ns) if node.text
+    ]
+    credits = [
+        node.text.strip()
+        for node in header.findall("t:titleStmt/t:respStmt/t:name", ns)
+        if node.text
+    ]
+    dates = [re.search(r"\([0-9]{4}[-–]([0-9]{4})\)$", author) for author in authors]
+    pub = header.findtext("t:sourceDesc/t:bibl[@type='firstEdition']/t:date", "", ns).strip()
+    if (
+        not title
+        or not authors
+        or not credits
+        or any(date is None or not 1500 <= int(date[1]) <= 1945 for date in dates)
+        or not re.fullmatch(r"[0-9]{4}", pub)
+        or not 1500 <= int(pub) <= 1929
+    ):
+        return None
+    # Reject modern printed editions and credits that identify a translation.
+    for entry in header.findall("t:sourceDesc/t:bibl", ns):
+        if entry.get("type") not in {"printSource", "unspecified"}:
+            continue
+        date = entry.find("t:date", ns)
+        if date is None:
+            return None
+        date_text = " ".join((date.get("when", ""), "".join(date.itertext())))
+        years = re.findall(r"(?<![0-9])[0-9]{4}", date_text)
+        if not years or any(int(year) > 1929 for year in years):
+            return None
+    for entry in header.findall(".//t:resp", ns):
+        if re.search(r"traduc|translat", "".join(entry.itertext()), flags=re.I):
+            return None
+    body = root.find("t:text/t:body", ns)
+    if body is None:
+        return None
+    for parent in list(body.iter()):
+        for child in list(parent):
+            if child.tag.rsplit("}", 1)[-1] in {"note", "figure", "table", "fw"}:
+                # Preserve intervening prose attached to the removed annotation.
+                if child.tail:
+                    previous = list(parent).index(child) - 1
+                    if previous < 0:
+                        parent.text = (parent.text or "") + child.tail
+                    else:
+                        sibling = parent[previous]
+                        sibling.tail = (sibling.tail or "") + child.tail
+                parent.remove(child)
+    paragraphs = ["".join(node.itertext()).strip() for node in body.findall(".//t:p", ns)]
+    return title, authors, credits, pub, "\n".join(paragraphs)
+
+
+def eltec_novels(path, shard):
+    with ZipFile(path) as archive:
+        members = archive.infolist()
+        if (
+            len(members) > 500
+            or sum(entry.file_size for entry in members) > shard["max_expanded_bytes"]
+        ):
+            raise ValueError("ELTeC ZIP exceeds expansion limits")
+        for entry in members:
+            match = ELTEC_MEMBER.fullmatch(entry.filename)
+            if match is None:
+                continue
+            if entry.file_size > 8 * 1024**2:
+                raise ValueError("ELTeC TEI member exceeds limit")
+            raw = archive.read(entry)
+            if b"<!DOCTYPE" in raw:
+                raise ValueError("Unexpected declaration in ELTeC TEI")
+            root = ET.fromstring(raw)
+            result = eltec_public_body(root)
+            if result is None:
+                continue
+            title, authors, credits, year, text = result
+            name = match[1]
+            identity = name.split("_", 1)[0]
+            if root.get("{http://www.w3.org/XML/1998/namespace}id") != identity:
+                raise ValueError("ELTeC TEI identity differs")
+            url = f"{ELTEC_GIT}/level1/{name}"
+            author = "; ".join(authors)
+            credit = "; ".join(credits)
+            for body in chunks(text):
+                yield source_doc(
+                    "eltec-spa",
+                    "es",
+                    "prose",
+                    url,
+                    body,
+                    license=ELTEC_LICENSE,
+                    proof=[url, ELTEC_RECORD],
+                    revision=shard["revision"],
+                    attribution=f"{author}; {title}; Spanish Novel Corpus, ELTeC; {credit}",
+                    alias=f"eltec:{identity}",
+                    author=author,
+                    era=year,
+                )
 
 
 def eligible(info):
