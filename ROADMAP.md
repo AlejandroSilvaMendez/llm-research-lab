@@ -30,3 +30,10 @@ La FASE 02 completó su ejecución con DATASET-0001 y recibió aprobación de di
 **Requisito permanente de ejecución.** La adquisición, el entrenamiento y su supervisión deben ser locales, deterministas e independientes de Codex, Claude Code y cualquier agente de IA. G1.4a debe demostrar latido bidireccional, parada segura ante pérdida del supervisor o de controles obligatorios, presupuesto persistente con reserva y conciliación conservadora, identidad de corrida e intento y bloqueo exclusivo. Las decisiones científicas imprevistas exigen revisión humana tras la parada segura. El futuro Training Center empezará leyendo estado y evidencia locales. La activación de servicios, tareas persistentes, elevación o cambios de política requiere autorización específica.
 
 El tope global provisional de 60 GB incluye el piloto acumulado, corpus y evaluación. El objetivo de adquisición vigente es 150 M (75 M por idioma). Los 250 M quedan como ampliación posterior. Los cambios de tamaño, mezcla y arquitectura requieren decisión separada y ciego operativo. [Cobertura y decisión](docs/reports/g1.2r-data-recovery.md)
+
+
+## GEN-02
+
+Decoder causal convencional de 111,7 M de parámetros e inicialización aleatoria. DATASET-0003 apunta a 1.000 M de tokens únicos TRAIN, con un primer hito de 500 M y equilibrio EN/ES. El benchmark sintético y la sonda de telemetría terminaron. La adquisición productiva y el entrenamiento con corpus dependen de decisiones separadas sobre fuentes, presupuestos y criterios. [Preparación y resultados](docs/reports/gen02-preparation.md)
+
+Los escalones posteriores de 250 M, 500 M y 1 B requieren volver a medir VRAM, velocidad y viabilidad de los datos. La meta de 20 B depende de infraestructura futura y de la reinversión ligada a una aplicación especializada.

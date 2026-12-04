@@ -1,0 +1,10 @@
+{
+  "dataset": "DATASET-0003",
+  "target": 1000000000,
+  "milestone": 500000000,
+  "languages": ["en", "es"],
+  "legacy_sha256": null,
+  "tokenizer_sha256": null,
+  "budget": null,
+  "shards": []
+}

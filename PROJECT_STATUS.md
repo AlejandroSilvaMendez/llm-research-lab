@@ -2,7 +2,7 @@
 
 Actualizado el 4 de diciembre de 2026. GEN-01 experimental tiene 20.453.760 parámetros, BPE de 16.384 IDs y un corpus DATASET-0002 de 98.399.827 tokens TRAIN equilibrados. La recuperación a 0,00002 terminó con un checkpoint válido tras perder telemetría, con 432.606.618 tokens de entrada y 4,3803 épocas.
 
-El paso 69.097 es el candidato para congelar. Logró 3,43189 nats en VALIDATION completa, frente a 3,53788 en la primera época. El paso terminal 69.643 es estadísticamente equivalente en esa medición. Se propone cerrar el preentrenamiento experimental. El resultado ciego, el salto conversacional y la ejecución de GEN-02 quedan pendientes de aprobación. [Evaluación y telemetría G1.7](docs/reports/g1.7-gen01-review.md) · [Propuesta GEN-02](docs/reports/g1.7-gen02-proposal.md)
+El paso 69.097 quedó congelado como candidato definitivo. Logró 3,43189 nats en VALIDATION completa, frente a 3,53788 en la primera época. El paso terminal 69.643 es estadísticamente equivalente en esa medición. Dirección técnica aprobó el cierre experimental. El acceso ciego se interrumpió sin métricas y su recibo quedó preservado. GEN-02 tiene piloto sintético de cómputo y precomprobación de datos; faltan aprobar el manifiesto y los límites de recursos. [Evaluación y telemetría G1.7](docs/reports/g1.7-gen01-review.md) · [Propuesta GEN-02](docs/reports/g1.7-gen02-proposal.md)
 
 ## Visión y objetivos
 
@@ -56,6 +56,6 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 ## Condiciones para la siguiente fase
 
-- El objetivo de ampliación del corpus sigue en 150 M. La evaluación sobre VALIDATION completa está terminada. Falta aprobar el cierre, congelar el protocolo y autorizar por separado la apertura del ciego. Cualquier entrenamiento adicional y el inicio de GEN-02 requieren aprobación explícita. [Informe](docs/reports/g1.2r-data-recovery.md) · [Hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
+- El objetivo de ampliación del corpus sigue en 150 M. La evaluación sobre VALIDATION completa está terminada. El cierre está aprobado. No se repetirá el acceso ciego sin una nueva decisión. [Preparación GEN-02](docs/reports/gen02-preparation.md) Cualquier entrenamiento adicional y el inicio de GEN-02 requieren aprobación explícita. [Informe](docs/reports/g1.2r-data-recovery.md) · [Hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
 - GEN-00 queda congelado como referencia: [inventario de hashes](docs/reports/design/gen00-baseline.json). Su test está consumido.
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente de DATASET-0001. DATASET-0002 registra sus fuentes y licencias por documento. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

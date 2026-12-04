@@ -1,10 +1,10 @@
 # Entrega vigente a dirección técnica
 
-4 de diciembre de 2026 · Codex · Cierre de evaluación de GEN-01 sobre VALIDATION.
+4 de diciembre de 2026 · Codex · Cierre de GEN-01 y preparación de GEN-02.
 
 La recuperación terminó por pérdida de telemetría y guardó el paso 69.643. Se verificaron ese checkpoint y el mejor, 69.097. Quedan registrados resultados por idioma, comparación con la primera época y diagnóstico factual con GEN-00 como referencia. La corrección de telemetría conserva las protecciones y registra el cierre normal y la terminación abrupta del muestreador. Las muestras, datos y pesos permanecen en el laboratorio.
 
-Se propone congelar el 69.097, cerrar el preentrenamiento y revisar el diseño GEN-02 de aproximadamente 110 M de parámetros. El ciego, los nuevos datos y el entrenamiento requieren aprobación. [Evaluación](../reports/g1.7-gen01-review.md) · [Propuesta](../reports/g1.7-gen02-proposal.md)
+El cierre está aprobado y el paso 69.097 quedó fijado. El protocolo y el recibo del único acceso ciego se conservaron; el ejecutor falló en el primer lote sin métricas. En GEN-02 terminó el benchmark sintético de 111,7 M y pasó la prueba de parada con checkpoint por telemetría caducada. Está pendiente la aprobación de manifiesto y presupuesto antes de adquirir datos a escala o entrenar con corpus. [Preparación GEN-02](../reports/gen02-preparation.md). [Evaluación](../reports/g1.7-gen01-review.md) · [Propuesta](../reports/g1.7-gen02-proposal.md)
 
 ## Historial por fase
 
