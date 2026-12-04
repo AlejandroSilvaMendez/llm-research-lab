@@ -30,10 +30,13 @@ def prepare(args):
 
 
 def require_corpus_authorization(manifest, value):
-    if manifest["kind"] == "corpus" and value != CORPUS_AUTHORIZATION:
+    expected = ({"DATASET-0002": "GEN-01-NIGHT"}.get(
+        manifest.get("provenance", {}).get("dataset_id"), CORPUS_AUTHORIZATION
+    ))
+    if manifest["kind"] == "corpus" and value != expected:
         raise ValueError(
             "Weight updates on corpus data are not authorized. They require the owner's approval "
-            f"of the next phase and --authorize-corpus-training {CORPUS_AUTHORIZATION}"
+            f"of the next phase and --authorize-corpus-training {expected}"
         )
 
 

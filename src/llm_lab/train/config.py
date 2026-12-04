@@ -47,16 +47,23 @@ class Schedule:
     warmup_steps: int
     total_steps: int
     min_lr: float
+    stage_start: int = 0
+    start_lr: float = 0.0
 
     def __post_init__(self):
         _positive_int("warmup_steps", self.warmup_steps, minimum=0)
         _positive_int("total_steps", self.total_steps)
         _number("min_lr", self.min_lr)
+        _positive_int("stage_start", self.stage_start, minimum=0)
+        _number("start_lr", self.start_lr)
         if self.warmup_steps >= self.total_steps:
             raise ValueError("warmup_steps must be smaller than total_steps")
 
     def lr(self, step, peak):
         """Learning rate for the update that follows `step` completed updates."""
+        step = max(0, step - self.stage_start)
+        if self.stage_start and step < self.warmup_steps:
+            return self.start_lr + (peak - self.start_lr) * step / self.warmup_steps
         if step < self.warmup_steps:
             return peak * (step + 1) / self.warmup_steps
         progress = min(1.0, (step - self.warmup_steps) / (self.total_steps - self.warmup_steps))
@@ -173,7 +180,11 @@ class TrainConfig:
         return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
     def to_dict(self):
-        return json.loads(json.dumps(asdict(self)))
+        data = asdict(self)
+        if self.schedule.stage_start == 0 and self.schedule.start_lr == 0:
+            data["schedule"].pop("stage_start")
+            data["schedule"].pop("start_lr")
+        return json.loads(json.dumps(data))
 
     def with_limits(self, **changes):
         changes = {key: value for key, value in changes.items() if value is not None}
