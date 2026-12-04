@@ -2,12 +2,12 @@
 
 ## Install the package
 
-Use Python 3.12. From a release directory containing the verified wheel:
+Use Python 3.12 and install the verified wheel from the GitHub release.
 
 ```bash
 python3.12 -m venv .venv-llm
 . .venv-llm/bin/activate
-python -m pip install ./llm_research_lab-0.1.0-py3-none-any.whl
+python -m pip install 'https://github.com/AlejandroSilvaMendez/llm-research-lab/releases/download/v0.1.0/llm_research_lab-0.1.0-py3-none-any.whl'
 python -m llm_lab.data --help
 python -m llm_lab.tokenizer --help
 ```
@@ -16,7 +16,7 @@ The base install provides the data and tokenizer components. For decoder, infere
 
 ```bash
 python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu'
-python -m pip install './llm_research_lab-0.1.0-py3-none-any.whl[model]'
+python -m pip install 'llm-research-lab[model] @ https://github.com/AlejandroSilvaMendez/llm-research-lab/releases/download/v0.1.0/llm_research_lab-0.1.0-py3-none-any.whl'
 python -m llm_lab.inference --help
 ```
 

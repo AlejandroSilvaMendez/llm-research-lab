@@ -12,13 +12,16 @@ The first experimental model, **GEN-00**, has approximately 6.9 million paramete
 
 ## Quick start
 
-Python 3.12 on Linux or WSL is the reference environment. Follow [Installation](docs/installation.md) for the installable package and the separate contributor workflow, then run the small [offline examples](docs/examples.md). The examples build a tokenizer from hand-written fixtures and run a single inference pass with synthetic input. They require no corpus, checkpoint, GPU, or model service.
+Install the published v0.1.0 wheel in an isolated Python 3.12 environment on Linux or WSL.
 
 ```bash
-export PYTHONPATH="$PWD/src"
-python -m pytest -q
-python -m unittest discover -s scripts/data
+python3.12 -m venv .venv-llm
+. .venv-llm/bin/activate
+python -m pip install 'https://github.com/AlejandroSilvaMendez/llm-research-lab/releases/download/v0.1.0/llm_research_lab-0.1.0-py3-none-any.whl'
+python -m llm_lab.tokenizer --help
 ```
+
+The base package provides the data and tokenizer tools. The [installation guide](docs/installation.md) covers the optional PyTorch CPU setup and the source-checkout contributor workflow. The [offline examples](docs/examples.md) use hand-written tokenizer fixtures and a synthetic decoder input. [Release downloads and checksums](https://github.com/AlejandroSilvaMendez/llm-research-lab/releases/tag/v0.1.0)
 
 The repository contains source code, configurations, and selected research reports. Corpus downloads, held-out examples, local caches, and model checkpoints are stored separately. See [Data governance](docs/07_data_governance.md) for asset-specific terms and [the project status](PROJECT_STATUS.md) for current experiments.
 

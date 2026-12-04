@@ -1,0 +1,125 @@
+name: Publish v0.1.0 to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload the verified v0.1.0 files to production PyPI
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: pypi-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the published distributions
+        shell: bash
+        run: |
+          mkdir dist
+          base=https://github.com/AlejandroSilvaMendez/llm-research-lab/releases/download/v0.1.0
+          wheel=llm_research_lab-0.1.0-py3-none-any.whl
+          sdist=llm_research_lab-0.1.0.tar.gz
+          for name in "$wheel" "$sdist"; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --max-time 60 "$base/$name" --output "dist/$name"
+          done
+          cd dist
+          sha256sum -c <<'SUMS'
+          05e99a57c35172bdf28986532af2685f0e589a90ce5f32bf5aebda985e968ca7  llm_research_lab-0.1.0-py3-none-any.whl
+          b6bf49958c102281194f9f3e5f624c6462ceec6647898a427c30179879e1c72c  llm_research_lab-0.1.0.tar.gz
+          SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi-v0.1.0
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.publish
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-v0.1.0
+          path: dist/
+      - name: Check the exact upload inputs
+        run: |
+          cd dist
+          test "$(find . -type f | wc -l)" -eq 2
+          sha256sum -c <<'SUMS'
+          05e99a57c35172bdf28986532af2685f0e589a90ce5f32bf5aebda985e968ca7  llm_research_lab-0.1.0-py3-none-any.whl
+          b6bf49958c102281194f9f3e5f624c6462ceec6647898a427c30179879e1c72c  llm_research_lab-0.1.0.tar.gz
+          SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify the PyPI files and install from the index
+        run: |
+          python - <<'PY'
+          import json
+          import time
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
+
+          expected = {
+              "llm_research_lab-0.1.0-py3-none-any.whl":
+                  "05e99a57c35172bdf28986532af2685f0e589a90ce5f32bf5aebda985e968ca7",
+              "llm_research_lab-0.1.0.tar.gz":
+                  "b6bf49958c102281194f9f3e5f624c6462ceec6647898a427c30179879e1c72c",
+          }
+          for attempt in range(6):
+              try:
+                  with urlopen("https://pypi.org/pypi/llm-research-lab/0.1.0/json", timeout=10) as response:
+                      files = json.load(response)["urls"]
+                  actual = {entry["filename"]: entry["digests"]["sha256"] for entry in files}
+                  if actual == expected:
+                      break
+                  if any(name not in expected or value != expected[name] for name, value in actual.items()):
+                      raise ValueError("PyPI files differ from the approved release")
+              except HTTPError as error:
+                  if error.code != 404:
+                      raise
+              time.sleep(10)
+          else:
+              raise SystemExit("PyPI did not index both approved files")
+          PY
+          python -m venv "$RUNNER_TEMP/pypi-check"
+          python="$RUNNER_TEMP/pypi-check/bin/python"
+          "$python" -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
+            --only-binary=llm-research-lab 'llm-research-lab==0.1.0'
+          "$python" -m pip check
+          "$python" -m llm_lab.data --help
+          "$python" -m llm_lab.tokenizer --help
+          "$python" - <<'PY'
+          from importlib import metadata, resources
+          from llm_lab.tokenizer.core import ByteLevelBPE
+
+          assert metadata.version("llm-research-lab") == "0.1.0"
+          assert resources.files("llm_lab").joinpath("inference", "page.html").is_file()
+          sample = "Café y té."
+          tokenizer = ByteLevelBPE.fit([sample], vocab_size=290, min_frequency=1)
+          assert tokenizer.decode(tokenizer.encode(sample)) == sample
+          PY
