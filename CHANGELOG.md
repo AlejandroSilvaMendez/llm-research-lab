@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-04
+
+- DATASET-0003. Segundo manifiesto preparado con Wikilibros ES/EN y un archivo de arXiv de texto completo. [Revisión y presupuestos](docs/reports/gen02-data-tranche-02.md).
+
 ## 2026-12-03
 
 - Preparación de la primera distribución de código. Apache 2.0 para el material propio, contribución y seguridad, pruebas CPU en GitHub Actions y paquete con instalación base y opción `model`. Los recursos del laboratorio conservan sus condiciones y almacenamiento separado.

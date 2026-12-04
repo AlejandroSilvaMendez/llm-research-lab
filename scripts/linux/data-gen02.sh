@@ -13,52 +13,68 @@ import json
 from pathlib import Path
 import sys
 
-root=Path(sys.argv[1])
-status=root/"status.json"
+root = Path(sys.argv[1])
+status = root / "status.json"
 if not status.exists():
     print('{"state":"not_started","worker_active":false}')
     sys.exit()
-info=json.loads(status.read_text())
-with (root/"worker.lock").open("rb") as lock:
+with (root / "worker.lock").open("rb") as lock:
     try:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
-        info["worker_active"]=True
+        active = True
     else:
-        info["worker_active"]=False
-if not info["worker_active"] and info["state"] in {
-    "reusing_verified_train","acquiring","downloading","processing","source_unavailable"
-}:
-    info["state"]="interrupted_checkpoint_available"
-print(json.dumps(info,ensure_ascii=False,indent=2))
+        active = False
+    info = json.loads(status.read_text())
+info["worker_active"] = active
+if not active:
+    if info.get("pid") is not None:
+        info["last_worker_pid"] = info.pop("pid")
+    if info["state"] in {
+        "reusing_verified_train", "acquiring", "downloading", "processing", "source_unavailable"
+    }:
+        info["state"] = "interrupted_checkpoint_available"
+print(json.dumps(info, ensure_ascii=False, indent=2))
 PY
     ;;
   stop)
     test -f "$work/worker.lock"
     touch -- "$work/stop.request"
     ;;
-  resume)
+  resume|foreground)
     if [[ $# == 1 ]]; then
-      plan="$repo/configs/data/gen02-intake.json"
-      digest="$("$python" - "$work/catalog.sqlite" <<'PY'
-import json,sqlite3,sys
-with sqlite3.connect(f"file:{sys.argv[1]}?mode=ro",uri=True) as db:
-    value,=db.execute("SELECT value FROM meta WHERE key='active_manifest'").fetchone()
-print(json.loads(value)["digest"])
+      read -r plan digest < <("$python" - "$work/catalog.sqlite" "$repo/configs/data" <<'PY'
+import hashlib, json, sqlite3, sys
+from pathlib import Path
+
+with sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True) as db:
+    value, = db.execute("SELECT value FROM meta WHERE key='active_manifest'").fetchone()
+digest = json.loads(value)["digest"]
+for path in Path(sys.argv[2]).glob("gen02-intake*.json"):
+    if hashlib.sha256(path.read_bytes()).hexdigest() == digest:
+        print(path, digest)
+        break
+else:
+    sys.exit("The registered manifest was not found in this checkout")
 PY
-)"
+)
     elif [[ $# == 3 ]]; then
       plan="$2"
       digest="$3"
     else
-      printf '%s\n' 'Usage: data-gen02.sh resume [reviewed-manifest exact-approved-sha256]' >&2
+      printf '%s\n' 'Usage: data-gen02.sh {resume|foreground} [reviewed-manifest exact-approved-sha256]' >&2
       exit 2
     fi
-    exec "$python" "$repo/scripts/data/gen02_intake.py" "$plan" \
-      --execute-approved-sha256 "$digest" --resume --detach
+    args=("$repo/scripts/data/gen02_intake.py" "$plan" --execute-approved-sha256 "$digest" --resume)
+    if [[ "$1" == foreground ]]; then
+      umask 077
+      mkdir -p -- "$work"
+      exec "$python" "${args[@]}" >>"$work/worker.log" 2>&1
+    fi
+    exec "$python" "${args[@]}" --detach
     ;;
   *)
-    printf '%s\n' 'Usage: data-gen02.sh {status|stop|resume}' >&2
+    printf '%s\n' 'Usage: data-gen02.sh {status|stop|resume|foreground}' >&2
     exit 2
     ;;
 esac
