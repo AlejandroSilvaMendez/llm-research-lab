@@ -1,8 +1,8 @@
 # Estado de llm-research-lab
 
-Actualizado el 3 de diciembre de 2026 con la entrega de G1.2r. 6.212.689 tokens TRAIN BPE 8.192, 3.106.345 EN y 3.106.344 ES. NO-GO para G1.3. Último cierre técnico de datos en `f1861dd` y código de construcción en `4ff470a`, referencias de la historia saneada. Dirección técnica aprobó FASE 02 para investigación local GEN-00, con limitaciones. [Decisión en el issue #1](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/1#issuecomment-7361687467)
+Actualizado el 4 de diciembre de 2026 durante la recuperación de GEN-01. DATASET-0002 quedó consolidado para el experimento con 98.399.827 tokens TRAIN (49.086.798 ES y 49.313.029 EN), BPE propio de 16.384 IDs y un decoder de 20.453.760 parámetros. Los informes de G1.2 y G1.2r de abajo documentan las entregas previas a la consolidación experimental del issue #13.
 
-La consolidación flexible autorizada en el issue #13 está en ejecución local en CPU. El objetivo sigue en 150 M de tokens TRAIN y el umbral experimental es 60 M, con reparto equilibrado. Los resultados de G1.2r que figuran abajo corresponden al snapshot anterior. [Progreso y relevo](docs/communication/HANDOFF.md) · [Issue #13](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/13)
+GEN-01 completó una época desde cero. La continuación con un pico de learning rate de 0,00020 paró por deterioro en VALIDATION. Las dos pruebas posteriores partieron del mismo checkpoint y favorecieron 0,00002. En el último corte del relevo, la recuperación seguía en marcha y el mejor paso verificado por el supervisor era 34.161, con pérdida fija 3,57727 (perplejidad 35,78). La evaluación final y cualquier decisión sobre entrenamiento adicional quedan pendientes del cierre de esta corrida. [Entrega vigente](docs/communication/HANDOFF.md)
 
 ## Visión y objetivos
 
@@ -56,6 +56,6 @@ Codex y Claude Code comparten las instrucciones canónicas, el checkout WSL y lo
 
 ## Condiciones para la siguiente fase
 
-- El hito del 10 % es el último registrado. El objetivo sigue siendo 150 M y los cambios de tamaño, mezcla y arquitectura requieren aprobación explícita. G1.3, G1.4a y el entrenamiento siguen pendientes. Una alternativa con ciego operativo requiere decisión. [Informe](docs/reports/g1.2r-data-recovery.md) · [Hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
+- El objetivo de ampliación del corpus sigue en 150 M. El cierre experimental de GEN-01 espera la evaluación sobre VALIDATION completa y la decisión de dirección técnica. Cualquier entrenamiento adicional y el inicio de GEN-02 requieren aprobación explícita. [Informe](docs/reports/g1.2r-data-recovery.md) · [Hoja de ruta](ROADMAP.md#gen-01). FASE 08 sigue diferida.
 - GEN-00 queda congelado como referencia: [inventario de hashes](docs/reports/design/gen00-baseline.json). Su test está consumido.
 - El corpus, la caché de tokens y los checkpoints permanecen privados y locales. Wikipedia 2023 es la única fuente de DATASET-0001. DATASET-0002 registra sus fuentes y licencias por documento. Los filtros lingüísticos y de privacidad son heurísticos y el sketch monolingüe de 24 hashes puede omitir paráfrasis y equivalencias multilingües. La licencia CC BY-SA 3.0 es la declarada por el derivado y la atribución se conserva por artículo. Revisar los derechos aplicables al corpus y a los pesos antes de cualquier distribución o comercialización. [Gobernanza](docs/07_data_governance.md) · [Riesgos](docs/10_risk_register.md) · [Entrega vigente](docs/communication/HANDOFF.md)

@@ -1,10 +1,10 @@
 # Entrega vigente a dirección técnica
 
-3 de diciembre de 2026 · Codex · Consolidación flexible de DATASET-0002 · Base `12defd2`. [Issue #13](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/13) · [Decisión](https://github.com/AlejandroSilvaMendez/llm-research-lab/issues/12#issuecomment-7396697754)
+4 de diciembre de 2026 · Codex · Transferencia de responsabilidad técnica de GEN-01.
 
-Adquisición desacoplada en WSL CPU. El archivo español de Wikipedia se verificó por tamaño y SHA-256. El primer lote incorporó 155 documentos. Se corrigió la lista de servidores oficiales de descarga tras observar la redirección. Los intentos y cargos anteriores siguen en el diario. Se reutilizan el catálogo y la caché, con respaldo versionado del catálogo, manifiesto y diario originales. [Operación y criterios](../data-engine.md#consolidación-flexible-de-dataset-0002)
+La recuperación de GEN-01 estaba activa durante el relevo. El supervisor local conserva el mejor checkpoint y controla temperatura, presupuesto y deterioro de VALIDATION. Se conserva su configuración. El corte de progreso y la evaluación de cierre se guardan en los artefactos locales de las corridas. Consultar el estado operativo antes de proponer una nueva fase.
 
-El trabajador mantiene su propio bloqueo de datos. Consultar `scripts/linux/data-flex.sh status` antes de modificar datos o configuración. Los terminales, informes y registros quedan en el directorio local `datasets/data-engine-v2/DATASET-0002-work/recovery/flex/`. El objetivo es 150 M y el mínimo experimental 60 M, ambos equilibrados. G1.3 y el entrenamiento siguen pendientes.
+Al cierre, comparar el mejor checkpoint con el inicial y con la prueba de recuperación usando el subconjunto fijo y VALIDATION completa. Evaluar muestras y hechos básicos por idioma. La propuesta se presenta a dirección técnica para aprobación. La meta estratégica sigue siendo crecer por etapas hacia 20.000 millones de parámetros con entrenamiento establecido. Los datos, pesos y muestras permanecen locales.
 
 ## Historial por fase
 
