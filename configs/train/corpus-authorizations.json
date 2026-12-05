@@ -12,6 +12,11 @@
       "issue": null,
       "scope": {"action": "weight-update", "dataset_id": "DATASET-0002"},
       "legacy_receipt": "GEN-01-NIGHT"
+    },
+    {
+      "id": "dataset-0003-control",
+      "issue": 14,
+      "scope": {"action": "weight-update", "dataset_id": "DATASET-0003"}
     }
   ]
 }
