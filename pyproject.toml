@@ -37,7 +37,7 @@ include = ["llm_lab", "llm_lab.*"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = [".venv*"]
+extend-exclude = [".venv*", "gen02/control"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

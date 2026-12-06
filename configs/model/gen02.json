@@ -1,0 +1,18 @@
+{
+  "bos_id": 1,
+  "d_ff": 2048,
+  "d_model": 768,
+  "dropout": 0,
+  "eos_id": 2,
+  "heads": 12,
+  "init_std": 0.02,
+  "layers": 14,
+  "max_context": 512,
+  "pad_id": 0,
+  "reserved_id": 3,
+  "rms_epsilon": 1e-05,
+  "rope_theta": 10000,
+  "seed": 20261206,
+  "tokenizer_sha256": "1f676a25f594728fcd2c13c8d764cdd9702f47274d96f1cd2d48f179605d7c42",
+  "vocab_size": 16384
+}

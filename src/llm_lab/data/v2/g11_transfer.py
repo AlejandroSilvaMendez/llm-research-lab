@@ -14,13 +14,18 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+try:
+    from .identity import PURPOSE, user_agent
+except ImportError:  # run as a script from this directory
+    from identity import PURPOSE, user_agent
+
 LIMIT = 5_000_000_000
 WIRE_ALLOWANCE = 131_072
 # External discovery (official pages searched in the browser) has no exposed byte meter.
 DISCOVERY_RESERVE = 100_000_000
 ROOT = Path("artifacts/data-pilot/g1.1")
-CONTACT = "https://github.com/AlejandroSilvaMendez"
-USER_AGENT = f"LLMResearchLab-G11/0.1 ({CONTACT})"
+PRODUCT = "LLMResearchLab-G11/0.1"
+USER_AGENT = f"{PRODUCT} ({PURPOSE})"
 REQUEST_DEADLINE_S = 20
 
 
@@ -167,7 +172,7 @@ class Ledger:
             request = urllib.request.Request(
                 url,
                 headers={
-                    "User-Agent": USER_AGENT,
+                    "User-Agent": user_agent(PRODUCT, urllib.parse.urlsplit(url).hostname or ""),
                     "Accept-Encoding": "identity",
                     "Accept": accept or "*/*",
                 },

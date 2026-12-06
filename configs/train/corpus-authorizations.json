@@ -17,6 +17,11 @@
       "id": "dataset-0003-control",
       "issue": 14,
       "scope": {"action": "weight-update", "dataset_id": "DATASET-0003"}
+    },
+    {
+      "id": "gen02-500m",
+      "issue": 14,
+      "scope": {"action": "weight-update", "dataset_id": "DATASET-0003-R2/GEN-02-500M"}
     }
   ]
 }
